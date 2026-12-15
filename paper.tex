@@ -1,0 +1,310 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace,booktabs,tikz}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=5000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fed}{\mathrm{F}}
+\newcommand{\usd}{\mathrm{USD}}
+\newcommand{\bp}{\mathrm{bp}}
+\newcommand{\one}{\mathbf{1}}
+\hypersetup{pdftitle={Recovering the interest premium on First Republic's emergency loans},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Recovering the interest premium on\\First Republic's emergency loans\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+16 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+The Federal Reserve discloses the extra 100 basis points charged on First Republic's Bank Term Funding Program advances in receivership. How closely could an observer recover that rate from the accounts alone? The loan file gives the last repayment date and omits interim principal payments. We combine that file with weekly balance sheets and 26 reports to Congress. If cumulative program receipts measure interest through the preceding day and the two transferred advances carry a common nonnegative premium, the feasible whole basis points are exactly 98 through 102. Five repayment schedules reproduce the reports with daily interest rounded on each advance. Two linear inequalities exclude every other integer and remain decisive with \$11,000 of additional error in each cumulative receipt. At the disclosed rate the implied incremental charge lies between \$73.798 million and \$75.384 million. Principal observations alone allow \$63.34 million to \$76.27 million. The exercise measures a contractual charge conditional on an accounting convention. It leaves the incidence of the bank failure open.
+
+\section{A loan on two ledgers}
+On Wednesday, May 31, 2023, the Bank Term Funding Program (BTFP) had two published balances. The Federal Reserve's H.4.1 release put the figure at \$93.615 billion. Its report to Congress put it at \$107.376686 billion \cite{h41,may}. Kelly \cite{kelly} explained the difference. The Federal Deposit Insurance Corporation (FDIC) had become receiver for First Republic on May 1 \cite{fdic}. The Federal Reserve moved the surviving loans to \emph{Other credit extensions} in H.4.1. The program reports continued to count them.
+
+The loan file released later identifies two relevant advances. One began on March 15 at 4.39\% for \$5.723 billion. The other began on April 5 at 4.66\% for \$8,121,140,619.78. Both show November 30 as their final repayment date. Keeping their entire principal outstanding from May 1 through November 29, a span of 213 days, would put the extra charge at
+\[
+   \$13{,}844{,}140{,}619.78\,\frac{0.01\cdot213}{365}
+       \simeq \$80.79\text{ million}.
+\]
+Already on May 31, the difference between the two ledgers, allowing for both rounding units, was between \$13,761,185,500 and \$13,762,186,500. At least \$81.95 million of the original face amount was gone by then. The last-payment date misses the change. On most other reporting dates even this subtraction is unavailable, since Wednesday seldom ends the month.
+
+There is a second difficulty. The published rates in the transaction file are the initial rates. The Board separately reports that the loans in receivership accrued an additional 100 basis points until final repayment \cite{other}. Nelson, Parkinson, Plassman and Rosa \cite{nelson} emphasize the missing change of rate and obligor in the transaction data and discuss the collateral behind the loans. We use the FDIC closing date and the Board's classification. The numerical rate is known throughout this retrospective study. We remove it from the restrictions in one calculation to test the information content of the public accounts.
+
+Our question concerns the price charged on principal that remained outstanding. Arseneau, Klee, Kotidis and Siemer \cite{feds} document the scale of borrowing, the frequency of refinancing and the terms of the program. The distinction between an origination and an increment to outstanding credit matters just as much on the repayment side. When partial payments are missing on thousands of advances, a difference in aggregate interest could reflect which loans stayed outstanding. Inferring a rate on two loans requires allowing all the others to change their repayment dates within the evidence.
+
+The method is a finite moment problem in the spirit of \cite{bp}. Assign a repayment date to each cent of an original advance. A choice of prices on the published totals then gives a bound valid for every allocation of those cents. The key simplification here is that the unknown rate affects the price of a repayment date through an affine function. A single list of prices can therefore rule out an entire interval of rates. The converse calculation provides complete, integer repayment schedules.
+
+\section{What the releases measure}
+\subsection{Advances and balances}
+The Board's workbook \cite{book} lists 9,812 advances totaling \$759,593,841,689.01. Each row $i$ supplies a principal $V_i$ in cents, an origination date $o_i$, a scheduled maturity, a final repayment date $f_i$ and an annual rate $r_i$ in basis points. We take the displayed rates as contractual, retaining the differences between advances made on the same day. The workbook's second sheet expressly allows partial repayments before $f_i$. Every $f_i$ in the file is later than $o_i$ and at or before scheduled maturity.
+
+Let $T_i$ consist of the business days $t$ with $o_i<t\le f_i$. We use weekdays other than the 21 holidays listed in the replication file, following the Reserve Bank calendar \cite{hol}. Every observed origination and final payment is on this calendar. A schedule satisfies
+\begin{equation}\label{eq:plan}
+ x_{it}\in\mathbb Z_{\ge0},\qquad
+ \sum_{t\in T_i}x_{it}=V_i,\qquad x_{i f_i}\ge 1.
+\end{equation}
+Here $x_{it}$ is principal repaid on day $t$. The last inequality keeps the reported final payment date meaningful. In cents, the close used for day $d$ is
+\[
+ X_i(d)=\sum_{t\in T_i}x_{it}\one\{o_i\le d<t\}.
+\]
+An advance earns interest on its origination day. A repaid cent earns no further interest on the payment day. Weekend days count toward accrual.
+
+Write $B_d=\sum_i X_i(d)$, $s=$ May 1, 2023, and $F$ for the two transferred advances. Define
+\[
+ P_d=\one\{d\ge s\}\sum_{i\in F}X_i(d),\qquad H_d=B_d-P_d .
+\]
+For each of the 105 Wednesdays from March 15, 2023 to March 12, 2025, the H.4.1 BTFP observations constrain $H_d$ and the mean of $H_{d-6},\ldots,H_d$, each within \$500,000 of the published million-dollar value. Before the first advance the balance is zero. For each of the 26 reports under section 13(3), the closing principal constrains $B_d$ within \$500 of the reported amount. These dates are March 15, 2023 and every month end from March 2023 through March 2025 \cite{reports}. We use closed bands, clipped at zero, and call these the \emph{principal restrictions}.
+
+The calculation concerns the disclosed national series. It imposes no ordering on intraday transactions, no restrictions from borrower balance sheets and no collateral constraints between observations. The transaction file reports par values pledged. Inferring a borrower's continuous collateral path from those figures would require additional timing assumptions. Our constructed schedules establish compatibility with the specified measurements.
+
+\subsection{The receipt clock}
+Write $b\ge0$ for the extra annual basis points during receivership and $D=365\cdot10{,}000$. The daily charge in cents on advance $i$ is
+\begin{equation}\label{eq:daily}
+ J_i(d;b)=\operatorname{round}\left(
+       \frac{X_i(d)}{D}\bigl(r_i+b\,\one\{i\in F,\ d\ge s\}\bigr)\right).
+\end{equation}
+We use the Board's daily simple-interest convention \cite{faq}. The rounded witnesses have no half-cent ties. The bounds admit either choice at a tie. A transfer on May 1 changes the reporting line and the rate simultaneously. It creates no new principal.
+
+Let $R_j$ be cumulative receipts in cents in report $j$, dated $d_j$. The series covers interest, fees and other value on an accrual basis. The program FAQ says there was no participation fee and no prepayment penalty. Our \emph{receipt hypothesis} is that this series records only the interest in \eqref{eq:daily} through the preceding calendar day, so
+\begin{equation}\label{eq:receipts}
+  \left|\sum_{d<d_j}\sum_i J_i(d;b)-R_j\right|\le 50{,}000.
+\end{equation}
+The terminal report gives \$9,043,416,000 \cite{final}. The $R_j$ are accruals. Cash can be collected on a partial payment date or at maturity.
+
+The first report helps pin down timing. At the March 15 close at least \$11,942,527,500 was outstanding. All 41 advances through that date carried at least 439 basis points. That day's interest alone exceeded \$1.436 million after the most adverse rounding. The first report showed cumulative receipts of \$662,000 \cite{initial}. Including the full report day throughout is inconsistent with these data under the interest-only hypothesis. The preceding-day convention fits every report, as shown below. Other accounting lags or offsets remain possible. We quantify how much additional measurement error the rate result can absorb.
+
+\section{Pricing the missing repayment dates}
+\subsection{Linear observations}
+For a single cent assigned to $(i,t)$, let $M_{it}(b)$ denote its vector of contributions to the measured quantities before daily rounding. The first 105 coordinates are its contributions to Wednesday $H_d$. The next 105 are contributions to the seven-day \emph{sums} of $H$, with both ends of the published average bands multiplied by seven. The next 26 are contributions to the $B_{d_j}$. For a cent on a transferred loan the weekly coordinates stop at $\min(t,s)$, while the program coordinates continue until $t$.
+
+For each receipt coordinate multiply the observation by $D$. In these units the contribution is
+\begin{equation}\label{eq:income}
+ r_i[\min(t,d_j)-o_i]_+
+  + b\,\one\{i\in F\}[\min(t,d_j)-s]_+ ,
+\end{equation}
+where $[z]_+=\max(z,0)$ and a difference of dates counts days. Both transferred advances were originated before $s$. If $N_j=\sum_i[\min(f_i,d_j)-o_i]_+$, then \eqref{eq:receipts} implies a band centered at $D R_j$ with half-width
+\[
+ D(50{,}000+N_j/2).
+\]
+Indeed each advance contributes at most half a cent of rounding discrepancy per day. The total count over the entire program is 981,402 advance-days. Keeping the rounding allowance outside the optimization permits a simple necessary condition. For sufficiency we compute every individual rounded charge.
+
+Let $[l,u]$ be the box of these bands and set $M_{it}(b)=a_{it}+b\,h_{it}$. A vector $p$ assigns signed weights to the coordinates. Define
+\[
+ L(p)=\sum_k\min(p_k l_k,p_k u_k),\qquad
+ G_p(b)=L(p)-\sum_i V_i\max_{t\in T_i}p^\top M_{it}(b).
+\]
+\begin{proposition}\label{prop:exclude}
+Every feasible $b$ satisfies $G_p(b)\le0$ for every $p$. Positive values at two rates exclude the entire closed interval between them. If
+\[
+ -\sum_i V_i\max_{t\in T_i}p^\top h_{it}\ge0,
+\]
+a positive value at one rate excludes that rate and every larger rate.
+\end{proposition}
+\begin{proof}
+The weighted total of the unrounded measurements must be at least $L(p)$. Assigning all cents in each row to its most valuable date gives an upper bound on that same total, even if the assignments violate other constraints. Subtraction gives the first claim. The maximum of affine functions is convex, so $G_p$ is concave. For a rate increase $\Delta>0$, the increase in each maximum is at most $\Delta\max_t p^\top h_{it}$. This gives the last claim.
+\end{proof}
+
+This argument also supplies an exact test for the continuous outer model. If the compact sum of the scaled row convex hulls misses the measurement box, a strictly separating hyperplane supplies a $p$ with $G_p(b)>0$. The integer and daily-rounding requirements are stronger. A zero separation gap leaves those two requirements to be checked.
+
+\subsection{How the weights and schedules are found}
+For a fixed trial rate we first allow divisible principal. Put a slack of each sign on each measurement equation and minimize the sum of scaled slacks, keeping the row masses exact. Dual row prices from this auxiliary linear program suggest separating weights. For feasible trials, reserve a cent on each final date, solve for the remaining masses and round within each row. We accept a schedule only after replaying it against the original reporting units. The linear programs guide the search. The proofs below use integer arithmetic on the saved weights and allocations.
+
+A useful way to economize on columns is to difference stocks. If $L_w$ is Wednesday's close, $A_w$ the preceding seven-day sum and $h_w(t)$ the days remaining in the week including $t$, then
+\[
+ \begin{aligned}
+ L_w-L_{w-1}&=\sum_{t\in w}q_t,\\
+ A_w-7L_{w-1}&=\sum_{t\in w}h_w(t)q_t ,
+ \end{aligned}
+\]
+where $q_t$ is the day's net flow into the measured line. Moving a loan to another line is an exit from the first. A payment contributes to at most two such weekly equations. For receipts, take differences of successive average daily accruals. A constant daily charge beginning between two reporting dates contributes only to the two adjacent changes in averages, in proportion to the days on either side. The same rule with opposite sign handles a termination. We used restricted linear programs and added improving payment dates. The verifier returns to levels and examines every date, including dates absent from the restricted programs.
+
+\section{The identified whole basis points}
+\begin{theorem}\label{thm:set}
+Under the principal restrictions, \eqref{eq:plan} and the receipt hypothesis \eqref{eq:daily}--\eqref{eq:receipts}, the feasible nonnegative integer spreads are exactly
+\[
+ \{98,99,100,101,102\}\ \text{basis points}.
+\]
+Every feasible real spread lies strictly between $97.5$ and $102.6$ basis points. The integer set is unchanged if one allows up to \$11,000 of additional discrepancy, of either sign, in each cumulative receipt.
+\end{theorem}
+\begin{proof}
+The replication directory \texttt{prices} contains two vectors, one for each exclusion. Their entries are signed integers divided by $10^{15}$. Table~\ref{tab:gap} gives values of $G_p$ divided by $10^8$ under this normalization. These are weighted certificate units. The signs in the verification use exact integers.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Vector & $b_1$ & $G_p(b_1)/10^8$ & $b_2$ & $G_p(b_2)/10^8$\\
+\midrule
+Lower & 0 & 787.883139 & 97.5 & 1.125340\\
+Upper & 102.6 & 1.128993 & 103 & 14.654528\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:gap}\par
+{\small Table \thetable. Two separating inequalities for the common premium.}
+\end{center}
+
+The lower vector excludes $[0,97.5]$ by concavity. The upper vector gives exactly zero for the slope bound in Proposition~\ref{prop:exclude}, excluding $[102.6,\infty)$. Neither vector uses the amount of other credit extensions.
+
+To reproduce the signs, for each vector form $L(p)$, then for each group of identical measurement columns scan the possible dates. Accumulate a cent's daily stock weights and its interest weight from all reports with cutoff later than that day. For each possible payment date take the sum accumulated through the previous day. Subtract the largest sum times the group principal from $L(p)$. Grouping by $(o_i,f_i,r_i)$ and the First Republic indicator leaves 3,486 groups and 325,581 group-date choices. This is the entire calculation implemented in \texttt{separate.py}.
+
+For the reverse inclusion, Table~\ref{tab:fit} gives the maximum error of each schedule across the 26 report dates. The replication archive stores the four schedules indexed by 98, 99, 101 and 102 and uses the lower premium witness for 100. Each schedule is a list of integer dates and payment amounts in cents for each group. To split it, reserve one cent per original row at its final date. Fill the remaining row masses in workbook order from the remaining payments in chronological order, splitting a payment when a row fills. All members of a group have the same admissible dates. This preserves the linear totals. Now compute daily interest \emph{after} splitting. The resulting individual schedules satisfy \eqref{eq:plan}, every weekly band, every program balance and \eqref{eq:receipts}. The check includes holdovers across weekends and leap day.
+
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+Premium (bp) & Largest balance error (\$) & Largest receipt error (\$)\\
+\midrule
+98 & 460.10 & 490.85\\
+99 & 460.53 & 499.53\\
+100 & 460.02 & 490.38\\
+101 & 462.43 & 497.70\\
+102 & 460.12 & 491.05\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:fit}\par
+{\small Table \thetable. Absolute deviations from rounded congressional reports.}
+\end{center}
+
+Finally, widening each cumulative receipt band by $E$ dollars reduces the separation gap by at most
+\[
+ 100 D E\sum_{k\in\mathcal R}|p_k|,
+\]
+where $\mathcal R$ indexes the receipt coordinates. For the lower vector divide the smaller of $G_p(0)$ and $G_p(97)$ by the coefficient of $E$. For the upper vector use $G_p(103)$. The respective tolerances exceed \$24,485 and \$11,204. The same witnesses still fit when the bands widen. This proves the integer claim with additional error.
+\end{proof}
+
+The five schedules also satisfy a stricter check. After May 3, require the part of H.4.1 \emph{Other credit extensions} outside the two transferred loans to be nonnegative and weakly decreasing, with changes only on business days. We fit its sum with $P_d$ to 31 Wednesday closes from May 3 through November 29 and to the 30 intervening weekly averages. Each witness supplies a separate residual runoff schedule. Its remaining principal disappears on November 30, consistent with the Board's account \cite{other}. Imposing this check leaves the five integer possibilities intact, since the exclusions already hold without it.
+
+The granularity matters. If the candidate spreads were restricted in advance to multiples of five basis points, only 100 would survive. At one-basis-point resolution the records admit four alternatives to the disclosed rate. The real-valued statement in Theorem~\ref{thm:set} is an enclosure. We make no interpolation claim between integer witnesses, since rounding and the spread times the outstanding principal both enter the receipts.
+
+\section{How much interest was at stake?}
+\subsection{Information in balances alone}
+Fix the spread at 100 basis points. Define the base charge $C_0$ and the extra charge $S$ in dollars, before daily cent rounding, by
+\begin{equation}\label{eq:money}
+ C_0=\frac{1}{100D}\sum_{d,i}r_i X_i(d),
+ \qquad S=\frac{1}{D}\sum_d P_d.
+\end{equation}
+Thus $C_0+S$ is the full program coupon and $S$ is the effect of the rate change at fixed realized principal. For example, reducing the outstanding principal by \$1 billion one month earlier cuts the 100-basis-point increment by about \$822,000 over 30 days. The loan file leaves that margin open.
+
+We use a direct extension of the preceding bound. Let $c_{it}$ be an additive cost in cent-basis-point-days per assigned cent. For sign $\sigma\in\{-1,1\}$,
+\begin{equation}\label{eq:dual}
+ \sigma\sum_{it}c_{it}x_{it}\ \ge\
+ L(p)+\sum_i V_i\min_{t\in T_i}
+       \{\sigma c_{it}-p^\top M_{it}\}.
+\end{equation}
+To prove it, subtract the weighted observations from the signed cost, minimize within each row, and add back their lower bound $L(p)$. Taking $\sigma=-1$ gives an upper certificate. A feasible schedule on the other side of each bound measures the remaining numerical gap.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Charge & All principal held to $f_i$ & Lower & Upper\\
+\midrule
+Base $C_0$ & 9,363.368 & 8,885.692 & 8,991.440\\
+Increment $S$ & 80.789 & 63.343 & 76.264\\
+Total $C_0+S$ & 9,444.157 & 8,949.035 & 9,067.704\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:stock}\par
+{\small Table \thetable. Principal restrictions alone, millions of dollars, nearest thousand.}
+\end{center}
+
+Each endpoint in Table~\ref{tab:stock} has a feasible schedule and a bound from \eqref{eq:dual} less than \$1 apart. We optimize the total directly. Holding every cent to final repayment overstates even the maximum full coupon by more than \$376 million. Dropping the premium altogether leaves at most \$8,991,440,043 in base interest. Even after allowing \$4,907.01 of daily rounding and \$500 of final reporting uncertainty, this falls more than \$51.97 million short of the reported cumulative amount. With the premium, the terminal receipt lies inside the wider principal-only range. Theorem~\ref{thm:set} shows that the intervening receipts fit jointly as well.
+
+\subsection{Information in the path of receipts}
+For the rest of this section apply the receipt hypothesis and the residual runoff check. Alongside $S$, consider total interest on the two transferred advances from May 1 until their respective payoffs, including their base coupons. We again report the unrounded economic amounts on principal paths consistent with rounded receipts.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & Lower bound & Witness & Witness & Upper bound\\
+\midrule
+Increment & 73.7987 & 73.8008 & 75.3825 & 75.3835\\
+Transferred interest & 410.4756 & 410.4865 & 418.8584 & 418.8640\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:money}\par
+{\small Table \thetable. Millions of dollars, displayed to the nearest \$100.}
+\end{center}
+
+For \eqref{eq:dual} the residual runoff is one extra zero-cost row. Give it \$228,218 million of artificial mass, above the May 3 close even at its upper rounding limit. Allow a drawdown on May 3 so that its remaining amount equals the required outside balance, then allow further payments through November 30. Its only contributions are to the extra line's levels and day sums. This represents any permissible residual without fixing its initial value.
+
+The outer bounds in Table~\ref{tab:money} allow the full half-cent envelope in each receipt. Every witness instead uses individual daily cent rounding. The gaps are below \$2,032 for the increment and \$10,901 for transferred interest. In particular the incremental charge is between \$73,798,000 and \$75,384,000. The same-principal comparison does not describe what the receiver would have repaid at a different price. An assessment of losses to the FDIC or the Treasury would also require collateral proceeds, other claims, recoveries and a funding benchmark.
+
+\section{What a public reconciliation can establish}
+Kelly's same-day subtraction identifies one stock. It cannot determine the price of carrying that stock for the next six months. The weekly averages restrict how much principal could have disappeared early within each week. The receipt differences then restrict the mix of rates on the remaining principal. A premium outside the certified range would require the other advances to generate interest incompatible with at least one of these observations.
+
+The accounting premise matters more than the final decimal places. The tolerance in Theorem~\ref{thm:set} applies to the discrepancy in each \emph{cumulative} observation, not to a new allowance that accumulates every month. A separate revenue stream, a different posting clock or an unrecorded change in another coupon could invalidate the receipt calculation. Table~\ref{tab:stock} remains available without it. A disclosure of cumulative interest separate from other receipts, with an explicit through-date, would remove the most consequential assumption. Publishing interim principal payments would address the remaining dispersion directly.
+
+\section*{Acknowledgment}
+Zirun Nie proposed a program of empirical finance research with public data and independent checks. Astra, an OpenAI Codex assistant, selected this question, identified the reporting distinction in the source materials, developed the argument, assembled the data, wrote and ran the numerical searches and certificate checks, and drafted the manuscript. Kelly's earlier explanation of the balance difference and the Board's published account of the surcharge motivated the reconciliation.
+
+\begin{thebibliography}{99}
+\bibitem{feds}
+D.~M. Arseneau, E. Klee, A. Kotidis and M. Siemer.
+\href{https://doi.org/10.17016/FEDS.2025.099}{The Federal Reserve's response to the 2023 banking turmoil: The Bank Term Funding Program}.
+Finance and Economics Discussion Series 2025-099, section 4.1 and Table 2.
+\bibitem{bp}
+D. Bertsimas and I. Popescu.
+\href{https://doi.org/10.1137/S1052623401399903}{Optimal inequalities in probability theory: A convex optimization approach}.
+\emph{SIAM Journal on Optimization} 15 (2005), 780--804.
+\bibitem{faq}
+Board of Governors of the Federal Reserve System.
+\href{https://www.federalreserve.gov/financial-stability/files/bank-term-funding-program-faqs.pdf}{Bank Term Funding Program frequently asked questions}.
+January 24, 2024, questions D.4--D.10.
+\bibitem{other}
+Board of Governors.
+\href{https://www.federalreserve.gov/monetarypolicy/additional-information-on-other-credit-extensions.htm}{Additional information on other credit extensions}.
+January 4, 2024.
+\bibitem{book}
+Board of Governors.
+\href{https://www.federalreserve.gov/publications/files/section-11s-btfp-transaction-specific-disclosures-03-12-25.xlsx}{Bank Term Funding Program transaction-specific disclosures under section 11(s)}.
+March 12, 2025, advance data and definitions.
+\bibitem{h41}
+Board of Governors.
+\href{https://www.federalreserve.gov/datadownload/Choose.aspx?rel=H41}{Factors affecting reserve balances, H.4.1}.
+Consolidated Wednesday levels and weekly averages, BTFP and Other credit extensions.
+\bibitem{reports}
+Board of Governors.
+\href{https://www.federalreserve.gov/publications/reports-to-congress-pursuant-to-section-13-3-btfp.htm}{Reports to Congress under section 13(3), Bank Term Funding Program}.
+Complete series. The replication file identifies each report by date, URL and hash.
+\bibitem{initial}
+Board of Governors.
+\href{https://www.federalreserve.gov/publications/files/13-3-report-btfp-20230316.pdf}{Initial report to Congress on the Bank Term Funding Program}.
+March 16, 2023, figures as of March 15.
+\bibitem{may}
+Board of Governors.
+\href{https://www.federalreserve.gov/publications/files/13-3-report-btfp-20230613.pdf}{Periodic report on the Bank Term Funding Program}.
+June 12, 2023, figures as of May 31.
+\bibitem{final}
+Board of Governors.
+\href{https://www.federalreserve.gov/publications/files/13-3-report-btfp-20250411.pdf}{Final periodic report on the Bank Term Funding Program}.
+April 10, 2025, figures as of March 31.
+\bibitem{fdic}
+Federal Deposit Insurance Corporation.
+\href{https://www.fdic.gov/resources/resolutions/bank-failures/failed-bank-list/first-republic-publication-notice-10543.pdf}{Publication notice to creditors and depositors of First Republic Bank, San Francisco, CA}.
+Receivership 10543, May 1, 2023.
+\bibitem{hol}
+Federal Reserve Financial Services.
+\href{https://www.frbservices.org/about/holiday-schedules/}{Holiday schedules}. Reserve Bank operating calendar.
+\bibitem{kelly}
+S. Kelly.
+\href{https://som.yale.edu/story/2024/how-fdic-sourced-crisis-time-fed-funding-through-failed-banks-2023}{How the FDIC sourced crisis-time Fed funding through the failed banks of 2023}.
+Yale Program on Financial Stability, August 20, 2024, discussion following Figure 4.
+\bibitem{nelson}
+B. Nelson, P. Parkinson, L.~S. Plassman and F. Rosa.
+\href{https://bpi.com/bank-term-funding-program-experience-and-lessons-learned/}{Bank Term Funding Program: Experience and lessons learned}.
+Bank Policy Institute, April 1, 2025, section on First Republic Bank.
+\end{thebibliography}
+\end{document}

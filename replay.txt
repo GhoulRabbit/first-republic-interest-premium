@@ -1,0 +1,8 @@
+98 bp 46010 49085 cents
+99 bp 46053 49953 cents
+100 bp 46002 49038 cents
+101 bp 46243 49770 cents
+102 bp 46012 49105 cents
+97.0 strict grid exclusion and USD 11000 allowance verified
+103.0 strict grid exclusion and USD 11000 allowance verified
+Independent replay passed.

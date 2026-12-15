@@ -1,0 +1,31 @@
+advance rows, principal cents, loan days 9812 75959384168901 981402
+H41 weeks, section 13(3) reports, other credit weeks 105 26 31
+May 31, 2023 H41 and 13(3) face values USD 93615000000 107376686000
+certificate, endpoint spreads, strict gaps, asymptotic numerator slope
+97.0 0 195/2 787.883139 1.125340 -4815353259074378294829240 USD perturbation 1093.327186
+grid robustness USD 24485.173777
+103.0 513/5 103 1.128993 14.654528 0 USD perturbation 863.180203
+grid robustness USD 11204.231013
+full_base_hi primal USD 8991440041.914711 dual USD 8991440042.202206 gap USD 0.287496
+full_base_lo primal USD 8885691927.242899 dual USD 8885691926.958891 gap USD 0.284010
+full_coupon_hi primal USD 9067704372.125116 dual USD 9067704372.459444 gap USD 0.334327
+full_coupon_lo primal USD 8949035298.490858 dual USD 8949035298.163361 gap USD 0.327499
+full_premium_hi primal USD 76264330.210442 dual USD 76264330.257246 gap USD 0.046804
+full_premium_lo primal USD 63343371.247726 dual USD 63343371.204469 gap USD 0.043257
+runrounded_101 primal USD 0.000000 dual USD 0.000000 gap USD 0.000000
+  spread bp 101 max stock and revenue errors (cents) 46243 49770
+runrounded_102 primal USD 0.000000 dual USD 0.000000 gap USD 0.000000
+  spread bp 102 max stock and revenue errors (cents) 46012 49105
+runrounded_98 primal USD 0.000000 dual USD 0.000000 gap USD 0.000000
+  spread bp 98 max stock and revenue errors (cents) 46010 49085
+runrounded_99 primal USD 0.000000 dual USD 0.000000 gap USD 0.000000
+  spread bp 99 max stock and revenue errors (cents) 46053 49953
+runrounded_FRtotal_hi primal USD 418858426.568811 dual USD 418864027.406106 gap USD 5600.837295
+  spread bp 100 max stock and revenue errors (cents) 46125 49038
+runrounded_FRtotal_lo primal USD 410486506.769263 dual USD 410475606.676392 gap USD 10900.092872
+  spread bp 100 max stock and revenue errors (cents) 46002 49671
+runrounded_premium_hi primal USD 75382469.049359 dual USD 75383469.713359 gap USD 1000.664001
+  spread bp 100 max stock and revenue errors (cents) 46002 49826
+runrounded_premium_lo primal USD 73800764.954198 dual USD 73798733.183944 gap USD 2031.770254
+  spread bp 100 max stock and revenue errors (cents) 46002 49038
+Spread grid exactly {98, 99, 100, 101, 102} bp. All checks passed.
