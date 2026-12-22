@@ -26,10 +26,26 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Recovering the interest premium\\ on First Republic's emergency loans\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 16 December 2026
+\vspace{3pt}Version 2.0, 22 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-The Federal Reserve discloses the extra 100 basis points charged on First Republic's Bank Term Funding Program advances in receivership. How closely could an observer recover that rate from the accounts alone? The loan file gives the last repayment date and omits interim principal payments. We combine that file with weekly balance sheets and 26 reports to Congress. If cumulative program receipts measure interest through the preceding day and the two transferred advances carry a common nonnegative premium, the feasible whole basis points are exactly 98 through 102. Five repayment schedules reproduce the reports with daily interest rounded on each advance. Two linear inequalities exclude every other integer and remain decisive with \$11,000 of additional error in each cumulative receipt. At the disclosed rate the implied incremental charge lies between \$73.798 million and \$75.384 million. Principal observations alone allow \$63.34 million to \$76.27 million. The exercise measures a contractual charge conditional on an accounting convention. It leaves the incidence of the bank failure open.
+First Republic's emergency loans remained on one Federal Reserve ledger
+when they moved to a different line on another. The Fed discloses a
+100-basis-point surcharge. Can the accounts distinguish the rate from
+the day it began? We treat reported cumulative program revenue as
+interest through the preceding day and allow partial repayments on
+9,812 advances. With the rate withheld, exactly four pairs of start
+date and whole basis points fit the specified accounts. They are
+May 1 at 99, 100 or 101, and May 2 at 104. At the disclosed rate,
+the discount-window accounts put the start for First Republic's
+other surviving loan one day later. The implied incremental interest
+across three failures is between \$915.76 million and \$916.09 million.
+Even the exact path of daily totals would leave open which failure
+accounted for a majority, if any. We exhibit two allocations with
+identical daily totals and characterize the repayment calendars on
+which a ranking alone suffices to compute extreme allocations.
+The identification statements are conditional on the reporting rules.
+We give separate tests for conflicting disclosures.
 
 \section{A loan on two ledgers}
 On Wednesday, May 31, 2023, the Bank Term Funding Program (BTFP) had two published balances. The Federal Reserve's H.4.1 release put the figure at \$93.615 billion. Its report to Congress put it at \$107.376686 billion \cite{h41,may}. Kelly \cite{kelly} explained the difference. The Federal Deposit Insurance Corporation (FDIC) had become receiver for First Republic on May 1 \cite{fdic}. The Federal Reserve moved the surviving loans to \emph{Other credit extensions} in H.4.1. The program reports continued to count them.
@@ -45,10 +61,43 @@ There is a second difficulty. The published rates in the transaction file are th
 
 Our question concerns the price charged on principal that remained outstanding. Arseneau, Klee, Kotidis and Siemer \cite{feds} document the scale of borrowing, the frequency of refinancing and the terms of the program. The distinction between an origination and an increment to outstanding credit matters just as much on the repayment side. When partial payments are missing on thousands of advances, a difference in aggregate interest could reflect which loans stayed outstanding. Inferring a rate on two loans requires allowing all the others to change their repayment dates within the evidence.
 
-The method is a finite moment problem in the spirit of \cite{bp}. Assign a repayment date to each cent of an original advance. A choice of prices on the published totals then gives a bound valid for every allocation of those cents. The key simplification here is that the unknown rate affects the price of a repayment date through an affine function. A single list of prices can therefore rule out an entire interval of rates. The converse calculation provides complete, integer repayment schedules.
+The same bank also borrowed at the discount window. Its last two
+window balances going into the weekend of April 29 were \$60.9 billion
+and \$18.5 billion. The latter advance was paid in full on Monday,
+May 1. In a calculation based on daily closes, it contributes nothing
+to the extra interest. Changing the day the surcharge starts on the
+surviving amount can change the bill by more than \$1.3 million.
+The date question is economically meaningful even when the rate is public.
 
-\section{What the releases measure}
-\subsection{Advances and balances}
+The objective of this paper is to establish what a reconciliation can
+recover and where it stops. Three features of the data make this possible.
+First, quarterly \emph{average} program credit and weekly averages on
+the original line measure different sums of daily balances. Second, a
+change in the primary credit rate occurs at a boundary of the Fed's
+reporting week. A change of reference rate then puts a short block of
+missing dates under the control of a long accounting period. Third,
+two large borrowers pay the same floating rate to the same Reserve Bank.
+Reassigning their repayments can preserve the earnings of every
+Reserve Bank, even with separate maturity tables.
+
+Hill \cite{hill} put the extra interest from the three failures at
+roughly \$1 billion. We bound the contractual increment on the
+outstanding principal, holding repayment behavior fixed. How much the
+FDIC might have saved with a different source of funds is a separate
+counterfactual. The construction also gives a way to assess the
+information value of publishing additional balances. An extra aggregate
+can be enough to exclude a rate. Even publishing every day's aggregate
+can fail to identify who paid the most.
+
+\section{Following the principal}\label{sec:accounts}
+\subsection{Two reporting systems}
+
+Let $K=10^8$ be the number of cents in a million dollars and
+$D=365\cdot 10{,}000$. A rate of $r$ annual basis points on a close of
+$x$ for one day gives $rx/D$ units of interest in the same money units
+as $x$. Amounts in the text are in millions of dollars unless marked
+otherwise. We use 2023 dates except where a year is shown.
+
 The Board's workbook \cite{book} lists 9,812 advances totaling \$759,593,841,689.01. Each row $i$ supplies a principal $V_i$ in cents, an origination date $o_i$, a scheduled maturity, a final repayment date $f_i$ and an annual rate $r_i$ in basis points. We take the displayed rates as contractual, retaining the differences between advances made on the same day. The workbook's second sheet expressly allows partial repayments before $f_i$. Every $f_i$ in the file is later than $o_i$ and at or before scheduled maturity.
 
 Let $T_i$ consist of the business days $t$ with $o_i<t\le f_i$. We use weekdays other than the 21 holidays listed in the replication file, following the Reserve Bank calendar \cite{hol}. Every observed origination and final payment is on this calendar. A schedule satisfies
@@ -60,194 +109,1024 @@ Here $x_{it}$ is principal repaid on day $t$. The last inequality keeps the repo
 \[
  X_i(d)=\sum_{t\in T_i}x_{it}\one\{o_i\le d<t\}.
 \]
-An advance earns interest on its origination day. A repaid cent earns no further interest on the payment day. Weekend days count toward accrual.
+An advance earns interest on its origination day. A repaid cent earns no further interest on the payment day. Weekend days count toward accrual. For the reporting ledgers below we divide the cent balances by $K$.
 
-Write $B_d=\sum_i X_i(d)$, $s=$ May 1, 2023, and $F$ for the two transferred advances. Define
-\[
- P_d=\one\{d\ge s\}\sum_{i\in F}X_i(d),\qquad H_d=B_d-P_d .
-\]
-For each of the 105 Wednesdays from March 15, 2023 to March 12, 2025, the H.4.1 BTFP observations constrain $H_d$ and the mean of $H_{d-6},\ldots,H_d$, each within \$500,000 of the published million-dollar value. Before the first advance the balance is zero. For each of the 26 reports under section 13(3), the closing principal constrains $B_d$ within \$500 of the reported amount. These dates are March 15, 2023 and every month end from March 2023 through March 2025 \cite{reports}. We use closed bands, clipped at zero, and call these the \emph{principal restrictions}.
-
-The calculation concerns the disclosed national series. It imposes no ordering on intraday transactions, no restrictions from borrower balance sheets and no collateral constraints between observations. The transaction file reports par values pledged. Inferring a borrower's continuous collateral path from those figures would require additional timing assumptions. Our constructed schedules establish compatibility with the specified measurements.
-
-\subsection{The receipt clock}
-Write $b\ge0$ for the extra annual basis points during receivership and $D=365\cdot10{,}000$. The daily charge in cents on advance $i$ is
-\begin{equation}\label{eq:daily}
- J_i(d;b)=\operatorname{round}\left(
-       \frac{X_i(d)}{D}\bigl(r_i+b\,\one\{i\in F,\ d\ge s\}\bigr)\right).
+Let $B$ be the entire program balance and let $F$ count the two
+surviving First Republic advances from the May 1 close onward.
+Set $F=0$ beforehand. Denote the BTFP line in H.4.1 by $H$ and
+Other credit extensions by $C$. Let $U$ be the sum of the primary,
+secondary and seasonal lines in H.4.1. These three series are measured
+separately. The financial statements show program loans $B$ and loans
+to depository institutions $L$. Our reconciliation is
+\begin{equation}\label{eq:books}
+ H=B-F,\qquad C=S+V+R+F+O,\qquad
+ L=U+C-F .
 \end{equation}
-We use the Board's daily simple-interest convention \cite{faq}. The rounded witnesses have no half-cent ties. The bounds admit either choice at a tie. A transfer on May 1 changes the reporting line and the rate simultaneously. It creates no new principal.
+Here $S$ and $V$ are the long-lived advances to Signature Bridge Bank
+and Silicon Valley Bridge Bank, $R$ is the surviving First Republic
+discount advance \emph{from May 1 onward}, and $O$ consists of 13 short
+bridge loans. The bridge advances enter $C$ on origination.
+The First Republic window advance enters $U$ on origination and moves
+to $C$ on May 1. Before that day $R$ is zero in \eqref{eq:books}.
+Table~\ref{tab:loans} gives the input dates taken from the disclosures
+and the two timing choices tested in each case \cite{dw,book,other,fdicannual,fdic}.
 
-Let $R_j$ be cumulative receipts in cents in report $j$, dated $d_j$. The series covers interest, fees and other value on an accrual basis. The program FAQ says there was no participation fee and no prepayment penalty. Our \emph{receipt hypothesis} is that this series records only the interest in \eqref{eq:daily} through the preceding calendar day, so
+\needspace{11\baselineskip}
+\begin{center}
+\begin{tabular}{lrrrl}
+\toprule
+Row & Face & Draw & Final payment & Possible first premium day\\
+\midrule
+$S$ & 53,600 & Mar 17 & Oct 10 & Mar 19 or 20\\
+$V$ & 126,500 & Mar 24 & Nov 30 & Mar 26 or 27\\
+$R$ & 60,900 & Apr 21 & Sep 15 & May 1 or 2\\
+$F$ (first) & 5,723 & Mar 15 & Nov 30 & May 1 or 2\\
+$F$ (second) & 8,121.141 & Apr 5 & Nov 30 & same as first\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:loans}\par
+{\small Table \thetable. Surviving advances. Face amounts in millions, rounded for display.}
+\end{center}
+
+March 19 and March 26 are the Sunday agreement dates for the bridge
+sales. We test each date and its following day. The two First Republic
+books can have different effective dates. We keep the published
+100-basis-point rate on $S,V,R$ throughout. For $F$ alone we vary a
+common nonnegative spread $b$. Let $p_d$ denote the primary credit
+rate. Window loans in $C$ earn $p_d$ before the indicated change
+and $p_d+100$ from that day. The short loans $O$ turn over on the
+next business day, at the primary rate. Their last payment is March 24.
+
+\subsection{Balances, earnings and precision}\label{sec:bands}
+
+The bands below are closed. A published whole million permits half
+a million in either direction, truncated at zero for a nonnegative
+observation. A weekly average covers the seven closes from Thursday
+through Wednesday. We use the following observations.
+
+\begin{itemize}
+\item H.4.1 Wednesday levels and weekly means for $H$ cover 105 weeks
+from March 15, 2023 through March 12, 2025. For $C$ we use all 38 weeks
+from March 15 through November 29 and the subsequent zero. For each of
+the three ordinary lines we use 53 weeks ending January 4, 2023 through
+January 3, 2024 \cite{h41}.
+\item The 26 reports to Congress give closing $B$ and cumulative
+program revenue on March 15 and at every month end from March 2023
+through March 2025. Both series have a half-width of \$500
+\cite{reports,initial,may,final}.
+\item The first three quarterly reports supply closes, average
+balances and year-to-date income. We use the $B,L$ closes, both
+averages and the $L$ income in Table~\ref{tab:ytd}. For program income
+we use the higher precision series sent to Congress. Section~\ref{sec:limits}
+checks the combined income line and explains why imposing every
+income figure as a separately rounded measurement would fail.
+We also check the maturity columns as specified below \cite{quarterly}.
+\item For each of the twelve Reserve Banks and the combined accounts
+we use December 31 stocks of $L$ for 2022 and 2023, 2023 year-end
+stocks of $B$ and 2023 earnings on each book, in addition to the
+applicable maturity columns. The combined earnings are 6,284 on $L$
+and 4,128 on $B$ \cite{annual}.
+\end{itemize}
+
+\needspace{11\baselineskip}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+As of & $B$ close & $B$ mean & $L$ close & $L$ mean & $L$ income\\
+\midrule
+Mar 31 & 64,596 & 43,538 & 250,446 & 65,250 & 778\\
+Jun 30 & 115,630 & 87,691 & 157,373 & 134,664 & 3,836\\
+Sep 30 & 119,105 & 102,050 & 74,777 & 131,643 & 5,875\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:ytd}\par
+{\small Table \thetable. Quarterly controls, millions of dollars. Means and income are cumulative.}
+\end{center}
+
+For $L$ we average the calendar-year closes through the reporting
+day. For $B$ we use 19, 110 and 202 days starting on March 13,
+the first draw. The notes refer to commencement on March 12.
+The distinction can be tested. The first three weekly sums give
+$697{,}879\pm10.5$ through March 29. On March 31 the program close
+was $64{,}595.880\pm0.0005$. The March 30 close was at least the
+next close less 711.992944 of new advances and at most the March 29
+close plus 651.082 of new advances. The period total is therefore
+between 826,348 and 827,540 million-dollar days. The interval for
+$43{,}538$ times an integer day count intersects this range only
+for 19 days.
+
+\subsection{The income clock}
+
+The quarterly window figures and the annual income by Reserve Bank are calculated before cent rounding. For the congressional reports we impose loan-level rounding. On a program loan $i$ with contractual rate $r_i$, put $I_i=1$ for
+the two transferred advances and zero otherwise. Let $s$ denote May 1
+and $\delta\in\{0,1\}$. The daily amount in cents is
+\[
+ J_i(d)=\operatorname{round}\left(\frac{X_i(d)}{D}
+       \left(r_i+bI_i\one\{d\ge s+\delta\}\right)\right).
+\]
+The FAQ describes simple daily interest, no participation charge
+and no prepayment penalty \cite{faq}. The reports cover interest,
+fees and other value on an accrual basis. Our \emph{receipt hypothesis}
+treats this series as cumulative interest through the day before the
+report date. If the amount in report $j$ is $A_j$ cents on date $d_j$,
+we require
 \begin{equation}\label{eq:receipts}
-  \left|\sum_{d<d_j}\sum_i J_i(d;b)-R_j\right|\le 50{,}000.
+   \left|\sum_i\sum_{d<d_j}J_i(d)-A_j\right|\le 50{,}000 .
 \end{equation}
-The terminal report gives \$9,043,416,000 \cite{final}. The $R_j$ are accruals. Cash can be collected on a partial payment date or at maturity.
+At the last date the reported amount is \$9,043,416,000. Each schedule
+in the paper rounds each daily program charge at the loan level. The
+examples avoid all half-cent ties. The inequalities used to exclude
+rates allow either choice at a tie.
 
-The first report helps pin down timing. At the March 15 close at least \$11,942,527,500 was outstanding. All 41 advances through that date carried at least 439 basis points. That day's interest alone exceeded \$1.436 million after the most adverse rounding. The first report showed cumulative receipts of \$662,000 \cite{initial}. Including the full report day throughout is inconsistent with these data under the interest-only hypothesis. The preceding-day convention fits every report, as shown below. Other accounting lags or offsets remain possible. We quantify how much additional measurement error the rate result can absorb.
+The first report is instructive. The March 15 close was at least
+\$11,942,527,500. Each of the 41 draws through that date carried at
+least 439 basis points. That single day's interest would exceed
+\$1.436 million after rounding. The entire reported amount was
+\$662,000. This rules out including the full report day under the
+receipt hypothesis. The through-date is an assumption throughout.
 
-\section{Pricing the missing repayment dates}
-\subsection{Linear observations}
-For a single cent assigned to $(i,t)$, let $M_{it}(b)$ denote its vector of contributions to the measured quantities before daily rounding. The first 105 coordinates are its contributions to Wednesday $H_d$. The next 105 are contributions to the seven-day \emph{sums} of $H$, with both ends of the published average bands multiplied by seven. The next 26 are contributions to the $B_{d_j}$. For a cent on a transferred loan the weekly coordinates stop at $\min(t,s)$, while the program coordinates continue until $t$.
+In the financial statements we use simple interest before cent rounding.
+For each reporting period we multiply the preceding close by the
+rate applicable to \emph{that close} and sum. For example, earnings
+in the year to June 30 use December 31 through June 29. The distinction
+between this sum and the balance average is just one close at each
+end. The bank-level ledger assigns each advance to the Reserve Bank
+in the original file. Once the input convention has been specified,
+we can compare the possible surcharge dates.
 
-For each receipt coordinate multiply the observation by $D$. In these units the contribution is
-\begin{equation}\label{eq:income}
- r_i[\min(t,d_j)-o_i]_+
-  + b\,\one\{i\in F\}[\min(t,d_j)-s]_+ ,
+\subsection{Which maturities and borrowers are observed?}\label{sec:bucket}
+
+Six discount-window workbooks supply 13,345 advances with possible
+exposure from December 29, 2022 through January 3, 2024.
+Removing 15 bridge advances leaves 13,330 rows. For the long First
+Republic draw we end the ordinary segment on May 1 and carry its full
+opening amount into the transfer, allowing a repayment on May 1.
+The borrower's outstanding totals on April 26, 27 and 28 show
+60,900 still outstanding in addition to the respective new draws.
+After the April 28 close the next business day was May 1.
+That day's separate 18,500 payoff makes the distinction between the
+Friday and Monday balances particularly consequential.
+
+We match the reported total for a borrower on each new draw day
+in the observation window. This gives 13,071 borrower-date equalities.
+At 354 of them the reported total is below the sum of the faces
+still open according to final dates. At each equality with no such
+gap, all open draws must still be at face. This gives early restrictions
+on the first possible repayment of each advance. The ordinary table
+has 30,126 admissible row-date choices after this reduction.
+A payoff on January 4, 2024 in the truncated calculation represents all
+amounts left after January 3. The schedules extend to the actual final
+dates by retaining these amounts until then. Amounts paid before the
+opening of our window can be represented by a payment at its left end.
+
+The regular window and program loans still outstanding are classified
+by calendar days to original maturity, with boundaries at 15, 90 and
+365 days. There are two additional conventions for transferred balances.
+We assign the BTFP \emph{performing and past due} amounts in June
+and September to $F$, giving $13{,}761$ and $11{,}276$. We assign
+the corresponding window amounts $180{,}100$, $109{,}128$ and
+$70{,}608$ to $S+V$ at the three dates. The remaining transferred
+window balance in June goes into the within-15-day column. This last
+choice describes a feasible classification. The note to Table 2 of
+the quarterly reports uses inclusive language and gives no loan-level
+decomposition. In fact, putting \emph{every} surviving transferred
+window loan in the first column in June would fail. At June 30 the
+$C$ balance was at least the July 5 close of $164{,}775$ less 0.5,
+and $F$ could be at most its face of $13{,}844.141$. Their difference
+exceeds $150{,}930$, far above $109{,}128$.
+
+This specification lets us distinguish two claims. To exclude rates
+on $F$ we need at most one lower bound from these maturity columns.
+To demonstrate feasibility we ask for all the columns just described,
+including individual Reserve Bank figures at year end. The repayment
+schedules describe the public aggregates. They make no claims about
+intraday activity, continuous collateral sufficiency or the identities
+of customers who ultimately bore a loss.
+
+\section{Recovering a rate and a date}\label{sec:rate}
+
+\begin{theorem}\label{thm:rates}
+Use the accounts, calendar and bands of Section~\ref{sec:accounts}.
+Assume the receipt hypothesis, and allow the three window start dates
+to vary as in Table~\ref{tab:loans} together with the program date.
+The feasible pairs of program start and whole basis points are
+\[
+       (\mathrm{May}\ 1,99),\quad(\mathrm{May}\ 1,100),\quad
+       (\mathrm{May}\ 1,101),\quad(\mathrm{May}\ 2,104).
+\]
+For real spreads the May 1 set is contained in $(98,102)$ and the
+May 2 set in $(103,105)$. Even if we drop every maturity column,
+the published rate of 100 excludes May 2.
+\end{theorem}
+
+The reason a one-day change can be detected is particularly simple
+at the beginning of May. For the same outstanding principal and
+no intervening payments, replacing 31 days at 100 basis points by
+30 days requires $103\frac13$ basis points. The next interest report
+covers another month. A spread high enough to replace the missing
+day then earns too much unless other loans leave early. Those exits
+also affect the weekly and quarterly averages. We give the necessary
+inequalities first and then exhibit the schedules.
+
+\subsection{Prices on dates}
+
+Consider the finite moment problem \cite{bp} obtained by allowing
+each cent to choose its exit date. Stack the observation bands in
+vectors $\ell,u$, measuring stocks in cents and replacing averages
+by sums. Multiply each cumulative receipt band by $D$. For this
+calculation only, increase its half-width by
+\[
+       \frac D2 \sum_i[\min(d_j,f_i)-o_i]_+ ,
+       \qquad [v]_+=\max(v,0).
+\]
+Indeed, each possible daily charge can change by at most half a cent
+through rounding, regardless of earlier repayments. Truncate the
+lower bound at zero. Let $M_{it}$ be the vector of contributions
+of one cent paid at $t$. Its entries for closes are indicators as
+in \eqref{eq:plan}, with the appropriate ledger membership, and
+its entries for sums add these indicators. Its receipt entry is
+\[
+  r_i[\min(t,d_j)-o_i]_+
+        + b I_i[\min(t,d_j)-s-\delta]_+ .
+\]
+Both transferred advances were drawn before $s$.
+
+\begin{lemma}\label{lem:prices}
+For any vector of signed prices $\lambda$, feasibility requires
+\begin{equation}\label{eq:gap}
+ K G(\lambda)=
+ \sum_j\min(\lambda_j\ell_j,\lambda_j u_j)
+       -\sum_i V_i\max_{t\in T_i}\lambda^\top M_{it}\ \le\ 0 .
 \end{equation}
-where $[z]_+=\max(z,0)$ and a difference of dates counts days. Both transferred advances were originated before $s$. If $N_j=\sum_i[\min(f_i,d_j)-o_i]_+$, then \eqref{eq:receipts} implies a band centered at $D R_j$ with half-width
-\[
- D(50{,}000+N_j/2).
-\]
-Indeed each advance contributes at most half a cent of rounding discrepancy per day. The total count over the entire program is 981,402 advance-days. Keeping the rounding allowance outside the optimization permits a simple necessary condition. For sufficiency we compute every individual rounded charge.
-
-Let $[l,u]$ be the box of these bands and set $M_{it}(b)=a_{it}+b\,h_{it}$. A vector $p$ assigns signed weights to the coordinates. Define
-\[
- L(p)=\sum_k\min(p_k l_k,p_k u_k),\qquad
- G_p(b)=L(p)-\sum_i V_i\max_{t\in T_i}p^\top M_{it}(b).
-\]
-\begin{proposition}\label{prop:exclude}
-Every feasible $b$ satisfies $G_p(b)\le0$ for every $p$. Positive values at two rates exclude the entire closed interval between them. If
-\[
- -\sum_i V_i\max_{t\in T_i}p^\top h_{it}\ge0,
-\]
-a positive value at one rate excludes that rate and every larger rate.
-\end{proposition}
+If the score of every date is nondecreasing in $b$, a positive gap
+at $b_0$ rules out all $b\le b_0$. Nonincreasing scores exclude
+all $b\ge b_0$.
+\end{lemma}
 \begin{proof}
-The weighted total of the unrounded measurements must be at least $L(p)$. Assigning all cents in each row to its most valuable date gives an upper bound on that same total, even if the assignments violate other constraints. Subtraction gives the first claim. The maximum of affine functions is convex, so $G_p$ is concave. For a rate increase $\Delta>0$, the increase in each maximum is at most $\Delta\max_t p^\top h_{it}$. This gives the last claim.
+The first sum is the least price of a vector in the box.
+The second pays each cent the highest price it can fetch. Even the
+cent due on the final date receives that privilege. A feasible repayment
+table has a price between these two sums. For fixed $\delta$ each score
+is affine in $b$ with slope
+\[
+        I_i\sum_j \lambda^A_j[\min(t,d_j)-s-\delta]_+ ,
+\]
+where $\lambda^A$ denotes the receipt prices. A maximum preserves
+a common direction of monotonicity.
 \end{proof}
 
-This argument also supplies an exact test for the continuous outer model. If the compact sum of the scaled row convex hulls misses the measurement box, a strictly separating hyperplane supplies a $p$ with $G_p(b)>0$. The integer and daily-rounding requirements are stronger. A zero separation gap leaves those two requirements to be checked.
+\needspace{11\baselineskip}
+\begin{center}
+\begin{tabular}{lrllrr}
+\toprule
+Start & Trial & Excludes & Extra data & $G$ & Dollars\\
+\midrule
+May 1 & 98  & $\le98$  & Jun, floor     &5.797649 &39,966\\
+May 1 & 102 & $\ge102$ & Mar            &0.024492 &109\\
+May 2 & 103 & $\le103$ & Jun, floor     &0.544737 &2,697\\
+May 2 & 105 & $\ge105$ & Mar, Jun, floor&1.531604 &3,620\\
+May 2 & 100 & $\le100$ & Jun, Sep       &1.258438 &7,135\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:cuts}\par
+{\small Table \thetable. Five violations of \eqref{eq:gap}.
+Positive gaps and additional dollars of uniform receipt tolerance rounded down.}
+\end{center}
 
-\subsection{How the weights and schedules are found}
-For a fixed trial rate we first allow divisible principal. Put a slack of each sign on each measurement equation and minimize the sum of scaled slacks, keeping the row masses exact. Dual row prices from this auxiliary linear program suggest separating weights. For feasible trials, reserve a cent on each final date, solve for the remaining masses and round within each row. We accept a schedule only after replaying it against the original reporting units. The linear programs guide the search. The proofs below use integer arithmetic on the saved weights and allocations.
+Table~\ref{tab:cuts} reports five price vectors. The months in the
+fourth column mean year-to-date averages of $B$. The floor is just
+$F_{\rm Jun\,30}\ge 13{,}760.5$. The remaining inputs are the $H$
+series and the two congressional series. In particular the calculation
+uses neither $C$ nor any discount-window data. In the first four rows
+all prices on dates after July 5 vanish. For the first row the only
+receipt weights are $-19{,}871{,}498$ on April 30 and $19{,}871{,}498$
+on May 31, in trillionths. Their score is just a price on interest
+earned between reports. A larger spread adds to that score for every
+transferred cent held past May 1.
 
-A useful way to economize on columns is to difference stocks. If $L_w$ is Wednesday's close, $A_w$ the preceding seven-day sum and $h_w(t)$ the days remaining in the week including $t$, then
-\[
- \begin{aligned}
- L_w-L_{w-1}&=\sum_{t\in w}q_t,\\
- A_w-7L_{w-1}&=\sum_{t\in w}h_w(t)q_t ,
- \end{aligned}
-\]
-where $q_t$ is the day's net flow into the measured line. Moving a loan to another line is an exit from the first. A payment contributes to at most two such weekly equations. For receipts, take differences of successive average daily accruals. A constant daily charge beginning between two reporting dates contributes only to the two adjacent changes in averages, in proportion to the days on either side. The same rule with opposite sign handles a termination. We used restricted linear programs and added improving payment dates. The verifier returns to levels and examines every date, including dates absent from the restricted programs.
+The complete lists are the five short integer files in \texttt{certs}
+named for the lag and trial rate, with the last named
+\texttt{delay\_check}. Divide the entries by $10^{12}$. For each
+contract type accumulate daily scores from origination, recording
+the running sum at each permissible exit. After the last priced day
+all remaining exits tie. There are 32,797 scores to compare for each
+of the first four rows and 128,405 for the last. The replication
+checks the slope sign before taking maxima. Enlarging every
+receipt band by another $e$ dollars on either side costs at most
+$100D e\sum_j|\lambda^A_j|$ in the unscaled gap $KG$.
+The last column makes the asymmetry of the evidence visible.
+Distinguishing May 1 from May 2 at the published rate tolerates a
+much larger disturbance than excluding 102 on May 1.
 
-\section{The identified whole basis points}
-\begin{theorem}\label{thm:set}
-Under the principal restrictions, \eqref{eq:plan} and the receipt hypothesis \eqref{eq:daily}--\eqref{eq:receipts}, the feasible nonnegative integer spreads are exactly
-\[
- \{98,99,100,101,102\}\ \text{basis points}.
-\]
-Every feasible real spread lies strictly between $97.5$ and $102.6$ basis points. The integer set is unchanged if one allows up to \$11,000 of additional discrepancy, of either sign, in each cumulative receipt.
-\end{theorem}
-\begin{proof}
-The replication directory \texttt{prices} contains two vectors, one for each exclusion. Their entries are signed integers divided by $10^{15}$. Table~\ref{tab:gap} gives values of $G_p$ divided by $10^8$ under this normalization. These are weighted certificate units. The signs in the verification use exact integers.
+\needspace{13\baselineskip}
+\subsection{Four feasible ledgers}
 
 \begin{center}
 \begin{tabular}{lrrrr}
 \toprule
-Vector & $b_1$ & $G_p(b_1)/10^8$ & $b_2$ & $G_p(b_2)/10^8$\\
+Start & Spread & Largest stock error & Largest receipt error & Premium on $F$\\
 \midrule
-Lower & 0 & 787.883139 & 97.5 & 1.125340\\
-Upper & 102.6 & 1.128993 & 103 & 14.654528\\
-\bottomrule
-\end{tabular}
-\refstepcounter{table}\label{tab:gap}\par
-{\small Table \thetable. Two separating inequalities for the common premium.}
-\end{center}
-
-The lower vector excludes $[0,97.5]$ by concavity. The upper vector gives exactly zero for the slope bound in Proposition~\ref{prop:exclude}, excluding $[102.6,\infty)$. Neither vector uses the amount of other credit extensions.
-
-To reproduce the signs, for each vector form $L(p)$, then for each group of identical measurement columns scan the possible dates. Accumulate a cent's daily stock weights and its interest weight from all reports with cutoff later than that day. For each possible payment date take the sum accumulated through the previous day. Subtract the largest sum times the group principal from $L(p)$. Grouping by $(o_i,f_i,r_i)$ and the First Republic indicator leaves 3,486 groups and 325,581 group-date choices. This is the entire calculation implemented in \texttt{separate.py}.
-
-For the reverse inclusion, Table~\ref{tab:fit} gives the maximum error of each schedule across the 26 report dates. The replication archive stores the four schedules indexed by 98, 99, 101 and 102 and uses the lower premium witness for 100. Each schedule is a list of integer dates and payment amounts in cents for each group. To split it, reserve one cent per original row at its final date. Fill the remaining row masses in workbook order from the remaining payments in chronological order, splitting a payment when a row fills. All members of a group have the same admissible dates. This preserves the linear totals. Now compute daily interest \emph{after} splitting. The resulting individual schedules satisfy \eqref{eq:plan}, every weekly band, every program balance and \eqref{eq:receipts}. The check includes holdovers across weekends and leap day.
-
-\begin{center}
-\begin{tabular}{rrr}
-\toprule
-Premium (bp) & Largest balance error (\$) & Largest receipt error (\$)\\
-\midrule
-98 & 460.10 & 490.85\\
-99 & 460.53 & 499.53\\
-100 & 460.02 & 490.38\\
-101 & 462.43 & 497.70\\
-102 & 460.12 & 491.05\\
+May 1 & 99  & \$461.73 & \$480.00 & 74.3756\\
+May 1 & 100 & \$460.02 & \$499.55 & 75.1290\\
+May 1 & 101 & \$460.80 & \$494.14 & 75.8778\\
+May 2 & 104 & \$460.02 & \$489.96 & 77.7388\\
 \bottomrule
 \end{tabular}
 \refstepcounter{table}\label{tab:fit}\par
-{\small Table \thetable. Absolute deviations from rounded congressional reports.}
+{\small Table \thetable. Maximum absolute discrepancies across 26 reports.
+Last column in millions.}
 \end{center}
 
-Finally, widening each cumulative receipt band by $E$ dollars reduces the separation gap by at most
+For the converse, each row of Table~\ref{tab:fit} comes with a table
+of principal payments. The window starts in all four are March 19,
+March 27 and May 2, in the order $S,V,R$. Section~\ref{sec:clock}
+shows why. The following gives a reproducible finite check.
+
+Pool program advances with the same draw date, final date, rate and
+transfer indicator. For the price calculation this gives 3,486 pools.
+For a schedule also require a common Reserve Bank and the same
+maturity classification at the three quarters and year end.
+There are 6,110 such pools. In each pool set aside one cent per
+advance from the last payment. Take the remaining payment amounts
+in date order and fill each loan in workbook order up to face less
+one cent. Restore the cents set aside. This realizes every group
+total on its stated date with a positive final payment for every loan.
+
+Compute the closes of the individual loans, round $J_i(d)$ on each
+loan, and rebuild the program and window books separately.
+The four schedules satisfy every retained band, with no half-cent ties.
+In particular the reported receipt errors are computed after splitting
+the pools. Rounding once per pool would give a different check.
+The two separately written implementations of the schedule calculation are
+described in Section~\ref{sec:repro}. This proves feasibility and
+completes the proof of Theorem~\ref{thm:rates}.
+
+With May 1 fixed, $H$ and the congressional series alone admit
+exactly the five integers from 98 to 102. The replication retains
+the five schedules and two exclusions from \cite{firstversion}.
+Quarterly information removes both endpoints.
+
+\section{Dating the window surcharges}\label{sec:clock}
+
+\begin{theorem}\label{thm:clock}
+Within the choices in Table~\ref{tab:loans}, the only feasible first
+days at the higher discount-window rate are March 19 for Signature,
+March 27 for Silicon Valley and May 2 for First Republic.
+\end{theorem}
+
+A quarterly income number might seem too coarse to settle a question
+about one day. The useful observation is that one can value the
+\emph{entire} quarter at the rate on its final days. Correcting the
+earlier weeks then requires only their reported means. This avoids
+trying to guess daily paths for several thousand advances.
+
+Let $m_{kw}$ denote the mean balance in class $k$ during week $w$,
+and $r_{kw}$ its rate in basis points. Use $k=P,Q,Z$ for primary,
+secondary and seasonal. For $C$ we will specify a provisional rate.
+The rates used here are constant from Thursday through Wednesday
+within each week of the calculation. If $n$ is the number of days
+in the year to the close $e$, $\bar L_e$ is the corresponding
+reported average and $a$ is a reference rate, start with
+\begin{equation}\label{eq:change}
+ a(n\bar L_e-L_e+L_{\rm Dec\,31,2022})
+ +7\sum_{w,k}(r_{kw}-a)m_{kw}.
+\end{equation}
+We work in millions times basis-point days and divide by $D$ at
+the end. The first term uses exactly the earning dates. The second
+takes whole weeks from December 29, 2022 to the last Wednesday
+strictly before $e$. Thus it includes two extra December dates and
+omits the dates from that Wednesday's successor through $e-1$.
+We now account for these edges and for the composition of $C$.
+
+\subsection{Two March weekends}
+
+Take $a=500$ and give $C$ the primary rate for now. Here $F=0$.
+The first term is $500(90\cdot65{,}250-250{,}446+5{,}276)$.
+Adding the weekly corrections through March 29 gives
+$2{,}725{,}041{,}115\pm27{,}340$. The half-width is the sum
+of half the absolute coefficients of the rounded observations.
+
+On December 29 and 30 the three rates were 450, 500 and 440.
+Removing the two excess corrections adds between zero and
+1,730,785, using the full first week's nonnegative class totals as
+upper bounds. On March 30 the primary rate was 500. The other
+two rates were 550 and 480. Their weekly means ending April 5
+both round to zero, so each daily balance is at most 3.5.
+The omitted correction lies between $-20\cdot3.5$ and $50\cdot3.5$.
+
+It remains to add the premiums. Let $h_S,h_V$ be zero for Sunday
+and one for Monday. Charging on full faces would add
 \[
- 100 D E\sum_{k\in\mathcal R}|p_k|,
+ 100\{53{,}600(12-h_S)+126{,}500(5-h_V)\}.
 \]
-where $\mathcal R$ indexes the receipt coordinates. For the lower vector divide the smaller of $G_p(0)$ and $G_p(97)$ by the coefficient of $E$. For the upper vector use $G_p(103)$. The respective tolerances exceed \$24,485 and \$11,204. The same witnesses still fit when the bands widen. This proves the integer claim with additional error.
-\end{proof}
+The March 29 balance of 180,100 is the sum of both faces.
+Through March 29 at most 0.5 can have been repaid on either loan
+in total, affecting at most eleven dates. The March 30 balance is
+bounded below by the April 5 balance. Early payments can therefore
+reduce this calculation by at most
+$100(11\cdot0.5+180{,}100-174{,}609+0.5)$.
 
-The five schedules also satisfy a stricter check. After May 3, require the part of H.4.1 \emph{Other credit extensions} outside the two transferred loans to be nonnegative and weakly decreasing, with changes only on business days. We fit its sum with $P_d$ to 31 Wednesday closes from May 3 through November 29 and to the 30 intervening weekly averages. Each witness supplies a separate residual runoff schedule. Its remaining principal disappears on November 30, consistent with the Board's account \cite{other}. Imposing this check leaves the five integer possibilities intact, since the exclusions already hold without it.
-
-The granularity matters. If the candidate spreads were restricted in advance to multiples of five basis points, only 100 would survive. At one-basis-point resolution the records admit four alternatives to the disclosed rate. The real-valued statement in Theorem~\ref{thm:set} is an enclosure. We make no interpolation claim between integer witnesses, since rounding and the spread times the outstanding principal both enter the receipts.
-
-\section{How much interest was at stake?}
-\subsection{Information in balances alone}
-Fix the spread at 100 basis points. Define the base charge $C_0$ and the extra charge $S$ in dollars, before daily cent rounding, by
-\begin{equation}\label{eq:money}
- C_0=\frac{1}{100D}\sum_{d,i}r_i X_i(d),
- \qquad S=\frac{1}{D}\sum_d P_d.
-\end{equation}
-Thus $C_0+S$ is the full program coupon and $S$ is the effect of the rate change at fixed realized principal. For example, reducing the outstanding principal by \$1 billion one month earlier cuts the 100-basis-point increment by about \$822,000 over 30 days. The loan file leaves that margin open.
-
-We use a direct extension of the preceding bound. Let $c_{it}$ be an additive cost in cent-basis-point-days per assigned cent. For sign $\sigma\in\{-1,1\}$,
-\begin{equation}\label{eq:dual}
- \sigma\sum_{it}c_{it}x_{it}\ \ge\
- L(p)+\sum_i V_i\min_{t\in T_i}
-       \{\sigma c_{it}-p^\top M_{it}\}.
-\end{equation}
-To prove it, subtract the weighted observations from the signed cost, minimize within each row, and add back their lower bound $L(p)$. Taking $\sigma=-1$ gives an upper certificate. A feasible schedule on the other side of each bound measures the remaining numerical gap.
-
+\needspace{11\baselineskip}
 \begin{center}
-\begin{tabular}{lrrr}
+\begin{tabular}{llrr}
 \toprule
-Charge & All principal held to $f_i$ & Lower & Upper\\
+Signature & Silicon Valley & Lower & Upper\\
 \midrule
-Base $C_0$ & 9,363.368 & 8,885.692 & 8,991.440\\
-Increment $S$ & 80.789 & 63.343 & 76.264\\
-Total $C_0+S$ & 9,444.157 & 8,949.035 & 9,067.704\\
+Sunday & Sunday &781.379 &782.020\\
+Monday & Sunday &779.910 &780.551\\
+Sunday & Monday &777.913 &778.554\\
+Monday & Monday &776.444 &777.085\\
 \bottomrule
 \end{tabular}
-\refstepcounter{table}\label{tab:stock}\par
-{\small Table \thetable. Principal restrictions alone, millions of dollars, nearest thousand.}
+\refstepcounter{table}\label{tab:clock}\par
+{\small Table \thetable. Outer bounds on first-quarter window income, millions.}
 \end{center}
 
-Each endpoint in Table~\ref{tab:stock} has a feasible schedule and a bound from \eqref{eq:dual} less than \$1 apart. We optimize the total directly. Holding every cent to final repayment overstates even the maximum full coupon by more than \$376 million. Dropping the premium altogether leaves at most \$8,991,440,043 in base interest. Even after allowing \$4,907.01 of daily rounding and \$500 of final reporting uncertainty, this falls more than \$51.97 million short of the reported cumulative amount. With the premium, the terminal receipt lies inside the wider principal-only range. Theorem~\ref{thm:set} shows that the intervening receipts fit jointly as well.
+Only the third row intersects $[777.5,778.5]$. Notice how the two
+decisions have different effects. One day on the Silicon Valley face
+costs over twice as much as one day on the Signature face.
 
-\subsection{Information in the path of receipts}
-For the rest of this section apply the receipt hypothesis and the residual runoff check. Alongside $S$, consider total interest on the two transferred advances from May 1 until their respective payoffs, including their base coupons. We again report the unrounded economic amounts on principal paths consistent with rounded receipts.
+\subsection{The Monday transfer}
 
+For June 30, set $a=625$ and provisionally give $C$ the primary
+rate plus 100. First suppose that $R$ starts paying the premium
+on May 1. The short advances and the two intervals before the
+March premiums account for
+\[
+   E=1{,}458{,}500+2\cdot53{,}600+3\cdot126{,}500
+     =1{,}945{,}200
+\]
+million-dollar days. All of these are at the primary rate. The two
+long advances have no payment date during these initial spans under
+the business calendar. Subtract $100E$ from \eqref{eq:change},
+using $n=181$ and weeks through June 28. This gives
+$14{,}003{,}511{,}920\pm90{,}717.5$.
+
+Two corrections remain. For the ordinary balances reverse the excess
+December 29--30 terms and add June 29. A loan on a given day is
+zero outside its life, at face before its earliest possible payment,
+and between a cent and face afterwards until final payment.
+Use the borrower totals in Section~\ref{sec:bucket} to postpone
+the earliest possible payment where applicable. Taking the lower
+and upper values of each signed term separately gives
+$[1{,}147{,}409.16,1{,}669{,}343.37]$.
+For the other correction, $F$ is in $C$ but absent from $L$.
+The weekly sum has therefore added the wrong amount on $F$.
+We must add back
+\[
+  \sum_{d=s}^{\rm Jun\,29}(625-p_d-100)F_d
+          =25(F_{\rm May\,1}+F_{\rm May\,2}+F_{\rm May\,3}).
+\]
+The May 31 lower bound and the original face put this term in
+$[1{,}032{,}088.91,1{,}038{,}310.55]$. After division by $D$,
+income must lie in $[3{,}837.1508,3{,}837.3453]$, wholly above
+the reported upper limit of $3{,}836.5$.
+
+Write $R_1=R_{\rm May\,1}$. Moving the start to May 2 reduces
+income by $R_1/36{,}500$. To see how much this is, the week ending
+May 3 contains four closes before the transfer and three afterwards.
+The last three are each at least $228{,}216.5$. The first four
+each dominate the May 1 sum of the two older loans. Consequently
+\[
+ S_{\rm May\,1}+V_{\rm May\,1}
+ \le \frac{7\cdot192{,}066.5-3\cdot228{,}216.5}{4}=164{,}954 .
+\]
+Subtract this and the face of $F$ from the May 3 lower bound.
+It follows that
+\begin{equation}\label{eq:r1}
+ 49{,}418.35938022\le R_1\le60{,}900 .
+\end{equation}
+The May 2 interval is $[3{,}835.4823,3{,}835.9914]$.
+The same test at September 30 with reference rate 650 gives
+$[5{,}876.4674,5{,}877.2166]$ for May 1 and
+$[5{,}874.7989,5{,}875.8626]$ for May 2. The schedules of
+Table~\ref{tab:fit} attain all three reporting bands simultaneously.
+This proves Theorem~\ref{thm:clock}.
+
+\section{From a rate to a dollar amount}\label{sec:value}
+
+For the rest of the paper use the disclosed spread of 100 and the
+dates in Theorems~\ref{thm:rates} and~\ref{thm:clock}. Define the
+increment as the spread times the balance on each charged date,
+before cent rounding. Thus a million-dollar day contributes
+$1/36{,}500$ million dollars. This comparison keeps the path of
+principal unchanged.
+
+\begin{theorem}\label{thm:money}
+Every feasible schedule gives an aggregate increment across the three
+failures between \$915.76 million and \$916.09 million. The part due
+to First Republic's two program advances is between \$75.0747 million
+and \$75.1459 million.
+\end{theorem}
+
+\subsection{The entire portfolio}
+
+Start both bridge charges on Sunday for a moment. Through March 29
+use the two faces. Thereafter there are 35 whole weeks through
+November 29, with no further short loans. Every dollar in $C$ is
+then subject to the charge except for $R$ on May 1. Before adjusting
+for either start date, the reference exposure is
+\[
+ 11\cdot53{,}600+4\cdot126{,}500+
+       7\sum_{w=\rm Apr\,5}^{\rm Nov\,29}m_{Cw}=33{,}612{,}910 .
+\]
+The weekly error is at most $35\cdot3.5=122.5$, and at most
+$11\cdot0.5=5.5$ is lost to earlier payments. On March 26 the
+Silicon Valley balance is still at face. Subtract 126,500 for this
+day and $R_1$ for May 1. Inserting \eqref{eq:r1} and dividing by
+36,500 gives the first interval. For comparison, the replication
+contains feasible values of 915.7690 and 915.8802 to four decimals.
+We give enclosures throughout this section, with no claim that the
+outer endpoints are attained.
+
+\subsection{Separating the program from the window}
+
+To bound $F$ from below, consider the interest the window would have
+earned if \emph{all} of $C$ had remained in that book.
+Write $Y_L$ for reported annual window earnings before publication
+rounding and $Y_U$ for the earnings on the three ordinary lines.
+The identity behind the lower bound is
+\begin{equation}\label{eq:shadow}
+ \sum_d (p_d+100)F_d
+  = D(Y_U-Y_L)+\sum_d(p_d+100)C_d-100(E+R_1).
+\end{equation}
+Indeed, valuing $C$ at the higher window rate counts the short and
+initial exposures and May 1 on $R$ too generously. Correcting these
+terms leaves just the excess from including $F$, whose program earnings
+go to a separate account. We need a lower bound on the small residual
+$Y_U$ even though nearly all the attention is on the large loans.
+
+Here are details of that bound. For ordinary advance $i$, let $c_{it}$
+be the sum of its daily basis points on earning dates before exit $t$
+and let $N_{it}$ give its observation coefficients per cent.
+Use the borrower totals, weekly sums and Wednesday closes by class,
+and the combined, New York and San Francisco year-end balances
+on the two sides of 2023. Write $[\ell',u']$ for these bands in cents.
+Let $a_i$ be face in cents and $e_i$ the last admissible exit.
+For any signed prices $\mu$, put $z_{it}=c_{it}-\mu^\top N_{it}$.
+Then
+\begin{equation}\label{eq:ordinary}
+ KD Y_U\ \ge\
+ \sum_j\min(\mu_j\ell'_j,\mu_j u'_j)
+ + \sum_i\left((a_i-1)\min_t z_{it}+z_{i e_i}\right).
+\end{equation}
+This time we subtract prices and minimize what remains, retaining
+the compulsory cent on each final date. Adding the price of the
+observations back proves the inequality by summing over all cents.
+The file \texttt{certs/window.json} records prices on reductions
+from face. Negating them and dividing by $10^8$ gives the $\mu$
+on levels used here. The 30,126 choices give $Y_U\ge749.975767$.
+
+The weekly means give $22{,}152{,}038{,}650\pm83{,}825$ for the
+weighted sum on $C$ in \eqref{eq:shadow}. Using $Y_L\le6{,}284.5$
+and $R_1\le60{,}900$ shows that the left side is at least
+$1{,}750{,}331{,}374.55$. To convert to unweighted days, raise every
+rate to 650. The correction involves only dates through July 26.
+Lower bounds on $F$ at the ends of May, June and July are respectively
+\[
+       u_0=13{,}761.1855,\qquad u_1=13{,}760.5,\qquad
+       u_2=13{,}538.3995 .
+\]
+
+The first two bounds were obtained above. The last one illustrates
+how a Wednesday release can be useful even when the month ends on
+a Monday. Write $h$ for the July 31 value of $H$. Of the seven
+closes ending August 2, the first five have sum at least
+$5h-4\cdot90.751-457.05$. These deductions allow for the new loans
+on Monday and the previous Friday. The final two closes sum to
+at least $2(105{,}684-0.5)-324.401$, allowing for Wednesday draws.
+The sum of all seven is at most $7(105{,}452+0.5)$.
+Subtract the resulting upper bound on $h$ from the July 31 lower
+bound on $B$, namely $119{,}127.3905$, to obtain $u_2$.
+
+Since $F$ is nonincreasing after transfer, raising the rates adds at least
+\[
+ 50\cdot3u_0+25(28u_0+30u_1+26u_2)
+       =30{,}817{,}342.35 .
+\]
+Add this amount to the lower bound from \eqref{eq:shadow} and
+divide by $650\cdot36{,}500$. This gives 75.0747615 to seven decimals.
+
+For an upper bound, subtract the area under $H$ from that under $B$.
+Through September 30, the latter is at most $202(102{,}050+0.5)$.
+The first 29 weekly sums of $H$ total $18{,}224{,}941\pm101.5$.
+For the three remaining days the September 30 lower bound on $H$
+is $119{,}104.5725-11{,}276.5$. There were no new loans on Saturday,
+and Friday added 357.637003. The three closes therefore sum to at least
+\[
+       3(119{,}104.5725-11{,}276.5)-357.637003 .
+\]
+After September there are at most 60 more charges on a balance of
+at most 11,276.5. The resulting upper bound divided by 36,500 is
+75.1458882 to seven decimals. This proves Theorem~\ref{thm:money}.
+
+\section{Who paid most?}\label{sec:twins}
+
+\begin{proposition}\label{prop:twins}
+There are two feasible allocations with identical daily totals for
+each line of \eqref{eq:books}, identical daily aggregate interest by
+Reserve Bank and identical maturity figures at the observation dates.
+In one, Silicon Valley accounts for less than half the increment
+and First Republic pays more than Signature. In the other, Silicon
+Valley accounts for more than half and First Republic pays less
+than Signature.
+\end{proposition}
+
+\needspace{11\baselineskip}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Silicon Valley paid & $S$ & $V$ & $R$ & $F$ & $V$/total\\
+\midrule
+Earlier &204.9601&449.8849&185.7958&75.1290&49.13\%\\
+Later   &204.9601&512.0212&123.6596&75.1290&55.91\%\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:twins}\par
+{\small Table \thetable. Allocation of the same \$915.7699 million.
+First Republic's share in dollars is $R+F$.}
+\end{center}
+
+\begin{proof}
+Start with the May 1 schedule at 100 in Table~\ref{tab:fit}.
+Keep every payment through May 1. After that date change only the
+division of payments between $V$ and $R$. Both are on the San
+Francisco book and earn exactly the same rate each day from May 2.
+
+Cut the payment calendar at June 30. Within May 2--June 30 and
+July 1--November 30 separately, hold fixed each borrower's total
+payment and the sum of their payments on every day. Set aside one
+cent on each final payment date. After September 15 only $V$
+can pay. Assign these forced payments first. In each block distribute
+the remaining slots in date order, first to $V$ until its remaining
+amount is exhausted, then to $R$. For the second allocation reverse
+this priority. Restore the two cents. Both schedules have the
+required final dates and leave the June 30 split unchanged.
+At September 30 only $V$ remains of this pair. Thus all observed
+classifications are unchanged.
+
+A cent assigned to a later date contributes more charged days.
+If an earlier slot went to $R$ while a later unforced slot went to
+$V$, swapping the two would decrease $V$'s increment. This proves
+that the two orders give the exact extremes conditional on the fixed
+block totals and the fixed daily path. The replication gives the
+figures in Table~\ref{tab:twins}. The sum $R+F$ changes from
+260.9249 to 198.7886, crossing 204.9601. All comparisons hold
+before rounding.
+\end{proof}
+
+The difference for Silicon Valley exceeds \$62.13 million.
+The two values are conditional endpoints. Allowing a different
+aggregate path, the schedules \texttt{valley\_low} and
+\texttt{valley\_high} give 447.8234 and 512.9418. The information
+that would distinguish the two rows of Table~\ref{tab:twins} is
+a borrower-specific payment or exposure. Finer observation of the
+same aggregate leaves the two rows tied. The appendix asks exactly
+when such a sorting calculation survives restrictions on dates.
+
+\section{Where the reconciliation fails}\label{sec:limits}
+
+There are observations a richer schedule of partial payments cannot
+explain. We give the failures explicitly, since fitting inconsistent
+constraints by a least-squares criterion could turn a reporting
+difference into an apparent change in price.
+
+\subsection{A payoff footnote}
+
+The note to Table 1 of the September report \cite{quarterly} refers
+to a loan of \$54 billion at September 30 repaid in full on October 10.
+Even taking the lower rounding endpoint, the corresponding reduction
+would be at least 53,500. From September 27 to October 11 the entire
+line $C$ fell from 81,883 to 58,257. The largest drop permitted by the
+two rounding bands is 23,627. Reconciling the footnote literally
+requires inflows or reclassifications of at least 29,873 in the
+interval. There are none in the specified portfolio. We retain the
+weekly releases and final dates and leave the footnote out. This
+test is independent of every interest-rate assumption.
+
+\subsection{Income in components and in totals}
+
+The other-loans line in the quarterly financial statements combines
+the BTFP and the Paycheck Protection Program Liquidity Facility
+(PPPLF). A separate check is possible because the latter carries a
+fixed rate of 35 basis points \cite{ppp}. Let $J_e$ be its balance
+and $\bar J_e$ the average in the year to $e$. With the same income
+clock as before, its income is
+\[
+        35(n\bar J_e+11{,}450-J_e)/D .
+\]
+The averages are 10,884, 9,585 and 8,407 and the ending balances
+are 9,166, 7,219 and 4,993. For the sum in the next table, even
+including the congressional rounding band, the error is less than
+0.002 in each row.
+
+\needspace{11\baselineskip}
 \begin{center}
 \begin{tabular}{lrrrr}
 \toprule
- & Lower bound & Witness & Witness & Upper bound\\
+Through & Program receipts & PPPLF estimate & Sum & Printed total\\
 \midrule
-Increment & 73.7987 & 73.8008 & 75.3825 & 75.3835\\
-Transferred interest & 410.4756 & 410.4865 & 418.8584 & 418.8640\\
+March & 93.568 &9.41494&102.98294&103\\
+June &1,211.623&16.67645&1,228.29945&1,228\\
+September &2,645.685&22.06983&2,667.75483&2,668\\
 \bottomrule
 \end{tabular}
-\refstepcounter{table}\label{tab:money}\par
-{\small Table \thetable. Millions of dollars, displayed to the nearest \$100.}
+\refstepcounter{table}\label{tab:other}\par
+{\small Table \thetable. Cumulative other-loan income in millions.}
 \end{center}
 
-For \eqref{eq:dual} the residual runoff is one extra zero-cost row. Give it \$228,218 million of artificial mass, above the May 3 close even at its upper rounding limit. Allow a drawdown on May 3 so that its remaining amount equals the required outside balance, then allow further payments through November 30. Its only contributions are to the extra line's levels and day sums. This represents any permissible residual without fixing its initial value.
+The three sums agree with the printed totals. In June the printed
+program component is 1,211. Its upper rounding endpoint falls
+\$122,500 short of the lower limit on congressional receipts.
+For the third quarter alone, differencing the unrounded totals gives
+an interval contained in $[1{,}439.4521,1{,}439.4586]$. The printed
+increment of 1,440 agrees exactly with the difference of the two
+printed cumulative totals, $2{,}668-1{,}228$. It is outside the
+independently rounded interval. The window-income increments
+778, 3,058 and 2,039 likewise equal differences of published totals.
+For example, our 100-point schedule earns 3,057.412 in the second
+quarter, while both cumulative numbers match. We impose the cumulative
+window totals and the congressional program series. A requirement
+that every increment be a separately rounded measurement would
+change the experiment.
 
-The outer bounds in Table~\ref{tab:money} allow the full half-cent envelope in each receipt. Every witness instead uses individual daily cent rounding. The gaps are below \$2,032 for the increment and \$10,901 for transferred interest. In particular the incremental charge is between \$73,798,000 and \$75,384,000. The same-principal comparison does not describe what the receiver would have repaid at a different price. An assessment of losses to the FDIC or the Treasury would also require collateral proceeds, other claims, recoveries and a funding benchmark.
+At year end an independent PPPLF calculation uses 52 weekly sums
+totaling 2,695,693 before rounding adjustments. Allow $52\cdot3.5$
+on either side, remove the two extra December 2022 days and add
+December 28--30, 2023. The facility had stopped new lending. Bounding
+each edge by its adjacent Wednesday closes gives annual income
+between 25.7264 and 25.7316. Adding the program report of 4,127.895
+gives the reported total of 4,154 after rounding.
 
-\section{What a public reconciliation can establish}
-Kelly's same-day subtraction identifies one stock. It cannot determine the price of carrying that stock for the next six months. The weekly averages restrict how much principal could have disappeared early within each week. The receipt differences then restrict the mix of rates on the remaining principal. A premium outside the certified range would require the other advances to generate interest incompatible with at least one of these observations.
+These discrepancies matter for interpretation. The tests recover
+dates under a specified posting convention and a specified allocation
+of transferred balances. They do not establish the legal dates of
+amendments to contracts. The aggregate increment describes the
+price of credit for given balances. Measuring a loss to the Deposit
+Insurance Fund would also require alternative funding costs and
+the effect of those costs on the timing of asset sales and repayments.
 
-The accounting premise matters more than the final decimal places. The tolerance in Theorem~\ref{thm:set} applies to the discrepancy in each \emph{cumulative} observation, not to a new allowance that accumulates every month. A separate revenue stream, a different posting clock or an unrecorded change in another coupon could invalidate the receipt calculation. Table~\ref{tab:stock} remains available without it. A disclosure of cumulative interest separate from other receipts, with an explicit through-date, would remove the most consequential assumption. Publishing interim principal payments would address the remaining dispersion directly.
+\section{Replication}\label{sec:repro}
+
+The archive accompanying this version contains the complete
+observation tables, original source addresses and file digests,
+the payment schedules and the signed prices. The underlying Board
+releases are public. Borrower identifiers in the extracted files are
+local codes. We used linear programs to find candidates. The results
+use the candidates as finite certificates, so they can be reproduced
+with integer and rational arithmetic in the Python standard library.
+
+The main program \texttt{reproduce.py} checks the five exclusions,
+the three window dates, both dollar bounds and every repayment table.
+The separate program \texttt{crosscheck.py} reads the same inputs and
+payment files with its own date, allocation and interest routines.
+It checks the schedules including the maturity columns, with no
+imports from the first implementation. Both were written for this
+study. The optional extended tests also enumerate 3,060 patterns
+of four nonempty rows on four ordered dates up to row permutation,
+including 1,101 with an obstruction in the appendix. They check
+528,768 matching comparisons. The separate interval test covers
+715 patterns and 1,116,505 rankings with margins of total mass
+at most four. The enumeration checks code on small instances.
+The proof in the appendix covers arbitrary size.
+
+\appendix
+
+\section{When the ranking alone determines the allocation}\label{sec:order}
+
+A day on which a borrower is barred from repaying creates a hole in a calendar.
+For example, suppose a borrower can take either the first or the third
+of three repayment slots. Two other borrowers can take any slot.
+Give the restricted borrower the middle rank. Relative to the unconstrained
+assignment, one must interchange the middle borrower with a neighbor.
+Which neighbor depends on the sizes of the two gaps in the ranking.
+If the missing slot had been the first one, we could have filled it with
+the lower-ranked unrestricted borrower and then sorted the remaining pair.
+
+We give a criterion for arbitrary calendars. It also explains why sorting
+is justified in the two parts of the example in Section~\ref{sec:twins}.
+The result concerns the allocation after the observed daily totals and
+the quantities to be assigned have been fixed.
+
+\subsection{A test on the allowed cells}
+
+Let $G$ be a bipartite graph of rows $i$ and ordered dates $t$.
+An edge permits $x_{it}\geq 0$. Off the edges $x_{it}=0$.
+The row and column sums are fixed, feasible and nonnegative.
+An order of the rows is a strict priority ranking, with higher ranks
+coming later. A \emph{switch} takes an equal positive amount from
+$(i,u)$ and $(j,t)$ to $(i,t)$ and $(j,u)$, where $i<j$, $t<u$
+and all four cells are allowed. Call a table \emph{sorted} if no such
+switch is possible. A reward array $c$ has strictly increasing differences
+on the allowed rectangles if
+\[
+   c_{it}+c_{ju}>c_{iu}+c_{jt}
+   \qquad(i<j,\ t<u)
+\]
+whenever the four cells are allowed. This includes $c_{it}=w_i g_t$
+for strictly increasing $w$ and $g$.
+
+\begin{theorem}\label{thm:order}
+Fix the column order and any one strictly increasing vector $g$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item For every pair of feasible integer margins and every ranking of
+the rows, one table maximizes $\sum_{it}w_i g_t x_{it}$ simultaneously
+for all $w$ with that ranking.
+\item For every pair of feasible real margins and every ranking, there
+is exactly one sorted table. It is the unique maximizer for every reward
+array with strictly increasing differences on the allowed rectangles.
+\item The support has none of the following induced subgraphs.
+\begin{enumerate}
+\item A chordless cycle of length at least six.
+\item A domino, that is, a three-by-three array with two forbidden
+cells in different rows and different columns.
+\item A three-by-three array with just one forbidden cell, in the
+middle of its three selected columns.
+\end{enumerate}
+\end{enumerate}
+If each row is an interval of dates, only the domino test remains.
+\end{theorem}
+
+In the third condition the columns retain their original order.
+The two missing cells of a domino may occupy \emph{any} two columns.
+All three tests can be carried out before observing the margins.
+
+\begin{proof}
+First suppose the common optimum exists. We may put zero margins
+outside any selected submatrix. With unit margins any fractional table is a convex combination of matchings. Indeed the positive support satisfies Hall’s condition by summing the row demands \cite{hall}. Subtract the smallest entry on a supported matching and repeat after rescaling the remaining margins. On a chordless cycle, unit margins
+leave exactly two matchings. Subtract the assigned $g$ values row by
+row. The differences sum to zero, each is nonzero, and at least two
+have the same sign. Put these two rows first and last in the ranking.
+Making the first gap or the last gap sufficiently large gives opposite
+preferences between the matchings. A common shift of the weights leaves
+the comparison unchanged.
+
+For a domino let the three permitted sets be $\{p,q\}$,
+$\{q,r\}$ and $\{p,q,r\}$, in rows $A,B,C$. Starting from the assignment
+$(p,r,q)$, the gains of the other two matchings are
+\[
+       (w_A-w_C)(g_q-g_p),\qquad (w_B-w_C)(g_q-g_r).
+\]
+If $q$ is intermediate, both gains can be made positive and varied
+independently with $w_C$ between the other weights. If $q$ is extreme,
+put $w_A,w_B$ on the same side of $w_C$ to make both gains positive.
+Pair the smaller absolute date gap with the larger absolute weight gap.
+The ratio of the latter gap to the smaller weight gap can lie on either
+side of the ratio of the larger date gap to the smaller one while
+remaining greater than one. Thus either matching can win under a single
+strict ranking.
+
+In the last obstruction take columns $p<q<r$ and give the restricted
+row the middle weight $w_2$. The losses of the two best assignments
+relative to unrestricted sorting are
+\[
+        (w_2-w_1)(g_q-g_p),\qquad (w_3-w_2)(g_r-g_q).
+\]
+Again their order can be reversed. This proves necessity.
+
+For sufficiency, begin with integer tables. Use switches of one unit.
+Every switch strictly increases $\sum_{it}i\,t\,x_{it}$, with $i,t$
+now denoting ranks. The process terminates.
+
+\emph{First, the undirected switches connect each set of tables with the
+same margins.} The difference of two integer tables is a sum of unit
+alternating cycles, obtained by tracing a surplus cell, a deficit cell
+in its column, a surplus cell in that row, and so on. One can select a
+simple cycle at each step. A cycle of length four is a single switch in
+one of the two directions. A longer cycle has a chord by hypothesis.
+The chord splits the cycle into two shorter even cycles. First carry
+out the change that adds one unit to the chord, then the one that takes
+it away. All other withdrawals are from the original surplus cells.
+Induction on length proves the claim, including nonnegativity during
+the construction.
+
+\emph{Second, a table of at most three units has at most one sorted
+form.} If two such forms differed, their difference would contain a
+simple alternating cycle. Its two alternating matchings would both
+be sorted, since their positive entries occur in the respective forms.
+A four-cycle has only one sorted matching. A six-cycle lives on three
+rows and three columns. The nine cells comprise its six edges and
+zero, one, two or three additional edges. Zero and one are precisely
+the first two obstructions. With two additional edges the missing cell
+must be in an extreme column. For a missing cell in the first column,
+the lower of the two unrestricted rows must take that column. Otherwise
+those rows admit a switch. The other two rows can now be sorted freely.
+The last-column case is symmetric. With three additional edges the
+ordinary increasing matching is forced.
+
+\emph{Finally, two competing first moves can always be reconciled.}
+They can be performed in either order unless they need the same last
+unit in one of their source cells. In that event the two moves together
+involve at most three source units. Keep the rest of the table fixed.
+Either first move can be continued, on just these units, to the unique
+sorted form of that smaller table. This local argument is the reason
+three rows suffice once chordless cycles have been excluded.
+
+Induction on the maximum number of remaining steps now gives a unique
+terminal table from each starting table. Indeed, two possible first
+steps have a common descendant, so their terminal tables coincide.
+Adjacent tables in the undirected switch graph have the same terminal
+table. Connectivity gives uniqueness for the entire set of integer tables.
+
+For real margins a maximizer exists by compactness, and every maximizer
+must be sorted. If two sorted real tables differed, orient the cells of
+their difference according to sign. Flow balance gives a simple directed
+cycle. Its alternating unit matchings would be different sorted integer
+tables with the same margins, a contradiction. This proves the second
+condition, which implies the first. For integer margins the terminal
+table from the integer construction is also the real optimum.
+
+To finish, interval rows preclude a missing middle cell. In an induced
+cycle of length at least six, each selected row must join consecutive
+selected dates. Such pairs cannot form a simple cycle on three or more
+ordered dates. This proves the interval assertion.
+\end{proof}
+
+\subsection{Computing a sorted table for intervals}
+
+The proof by switches gives a particularly short algorithm when
+the rows are intervals and the margins are integers. Regard the
+capacity of date $x$ as a number of slots. A row has a first date,
+a deadline and a remaining demand. At the first date $x$ with capacity,
+let
+\[
+ s_h=\sum_{x\le t\le h}\text{remaining capacity at }t
+          -\sum_{i:\,\text{deadline of }i\le h}\text{remaining demand of }i .
+\]
+Let $H$ be the earliest $h\ge x$ with $s_h=0$. Such a date exists
+by equality of total demand and capacity. Among rows with positive
+demand eligible at $x$ and due by $H$, take the lowest-ranked row.
+If its deadline is $b$, assign to it the smallest of its remaining
+demand, the remaining capacity at $x$ and the slacks $s_h$ for
+$x\le h<b$. Recompute and continue.
+
+To see why this works, first truncate each remaining interval on
+the left at $x$. Feasibility is equivalent to the condition that on
+every interval of dates the demand of rows confined to that interval
+fits its capacity. Indeed, replace each unit by a vertex and each
+slot by a vertex. The neighborhood of any set of units is given by
+a union of date intervals. Apply the interval condition to its
+disjoint components and then use Hall's theorem \cite{hall}.
+Dates of zero capacity may be left in the order.
+
+In a feasible assignment all slots through $H$ must go to rows
+due by $H$, so there is a candidate. Every slack used in the minimum
+is positive. Assigning the resulting quantity preserves the interval
+condition. Only an interval containing $x$ can lose capacity.
+Such an interval is a prefix, and if it reaches $b$ it loses equal
+demand. Otherwise its slack covers the assignment. This proves
+feasibility at every step, including after dropping empty initial dates.
+
+Suppose the result admitted a switch. When the higher-ranked row
+took its earlier slot, its deadline was at most the then tight $H$.
+The lower-ranked row took a later slot no later than that deadline
+and was eligible at the earlier date. Saturation through $H$ forces
+its own deadline to be at most $H$ as well. It would have had priority,
+a contradiction. Thus the table is sorted. On a domino-free interval
+support it gives the common optimum in Theorem~\ref{thm:order}.
+
+For an interval implementation we can also test for a domino
+without constructing all submatrices. If two intervals $[a,b]$ and
+$[c,d]$ have $a<c\le b<d$, a third row starting before $c$ and
+ending after $b$ completes a domino on $c-1,c,b+1$ in the indexed
+calendar. Conversely in a domino the two restricted intervals
+must miss opposite ends of the three dates, giving exactly this
+test after relabeling.
+
+\subsection{Consequences for dollar bounds}
+
+Let $z_i=\sum_t g_t x_{it}$ and let $P$ be the convex hull of these
+vectors. For a subset $I$ of rows write $B(I)=\max_{z\in P}\sum_{i\in I}z_i$.
+Theorem~\ref{thm:order} gives all nested upper bounds in one computation.
+Rank the rows, find the sorted table, and consider each upper tail of
+the ranking. Approximating the indicator of that tail by strictly
+increasing weights shows that this one table attains every corresponding
+$B(I)$. Consequently
+\[
+ P=\left\{z:\ \sum_{i\in I}z_i\le B(I)\ \text{for all }I,\quad
+             \sum_i z_i=\sum_t g_t\sum_i x_{it}\right\},
+\]
+where the column sums on the right are the prescribed margins.
+Indeed every linear functional is a multiple of the total plus a
+nonnegative combination of upper-tail sums for an appropriate ranking.
+The two sets therefore have identical support functions. The argument
+concerns a convex hull. It makes no assertion about filling its lattice
+points. Extra observations on individual rows may change this hull.
+
+For context, Monge sequences prescribe an order of cells for a greedy
+transportation algorithm with forbidden arcs \cite{dietrich,shamir}.
+Quadratic moves and the chordal bipartite condition are classical
+\cite{oh,dyer}. The first two obstructions describe bipartite
+distance-hereditary graphs \cite{bdh}. Our test fixes the order of
+one side, allows every ranking of the other side and asks when the
+\emph{oriented} switches have a unique outcome. The middle position
+in the last obstruction matters even on a graph with just one missing
+edge. The step from local agreement to a common terminal table is the
+terminating case of the confluence argument of Newman \cite{newman}.
 
 \section*{Acknowledgment}
-Zirun Nie proposed a program of empirical finance research with public data and independent checks. Astra, an OpenAI Codex assistant, selected this question, identified the reporting distinction in the source materials, developed the argument, assembled the data, wrote and ran the numerical searches and certificate checks, and drafted the manuscript. Kelly's earlier explanation of the balance difference and the Board's published account of the surcharge motivated the reconciliation.
+Zirun Nie proposed a program of empirical finance research with public data and requested a deeper study of the original question. Astra, an OpenAI Codex assistant, selected the question, identified the reporting distinction, assembled the data, developed the arguments and proofs, wrote and ran the searches and both verification programs, and drafted the paper and its revision. Kelly's explanation of the balance difference and the Board's account of the surcharge motivated the initial study. Hill gives a useful benchmark for the comparison across the three failures.
 
 \begin{thebibliography}{99}
 \bibitem{feds}
@@ -305,5 +1184,65 @@ Yale Program on Financial Stability, August 20, 2024, discussion following Figur
 B. Nelson, P. Parkinson, L.~S. Plassman and F. Rosa.
 \href{https://bpi.com/bank-term-funding-program-experience-and-lessons-learned/}{Bank Term Funding Program: Experience and lessons learned}.
 Bank Policy Institute, April 1, 2025, section on First Republic Bank.
+
+\bibitem{hill}
+T. Hill.
+\href{https://www.fdic.gov/reflections-bank-regulatory-and-resolution-issues-vc-hill}{Reflections on bank regulatory and resolution issues}.
+Remarks at the American Enterprise Institute, July 24, 2024, p.~10 and note 56.
+\bibitem{fdicannual}
+Federal Deposit Insurance Corporation.
+\href{https://www.fdic.gov/system/files/2024-07/2023-arfinal.pdf}{2023 Annual Report}.
+Resolutions of Signature Bank and Silicon Valley Bank, p.~83.
+\bibitem{dw}
+Board of Governors.
+\href{https://www.federalreserve.gov/regreform/discount-window.htm}{Discount window lending}.
+Transactions and daily rates, fourth quarter of 2022 through first quarter of 2024.
+\bibitem{quarterly}
+Board of Governors.
+\href{https://www.federalreserve.gov/aboutthefed/combined-quarterly-financial-reports-unaudited.htm}{Federal Reserve Banks combined quarterly financial reports}.
+First three quarters of 2023 and comparative columns of 2024.
+See the statements of condition and operations, Tables 1 and 2 and the note on interest income.
+\bibitem{annual}
+Board of Governors.
+\href{https://www.federalreserve.gov/aboutthefed/fed-financial-statement-2023.htm}{Federal Reserve Banks financial statements for 2023}.
+Combined and individual Reserve Banks, balances, maturity schedules and interest income.
+\bibitem{ppp}
+Board of Governors.
+\href{https://www.federalreserve.gov/monetarypolicy/ppplf.htm}{Paycheck Protection Program Liquidity Facility}.
+Terms and termination of lending. See also the facility rates in \cite{quarterly}.
+\bibitem{firstversion}
+Z. Nie.
+\href{https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v1.0}{Recovering the interest premium on First Republic's emergency loans}.
+Version 1.0, December 16, 2026. Preprint and replication materials.
+
+\bibitem{dietrich}
+B.~L. Dietrich.
+\href{https://doi.org/10.1016/0024-3795(90)90393-Q}{Monge sequences, antimatroids, and the transportation problem with forbidden arcs}.
+Linear Algebra and its Applications 139 (1990), 133--145.
+\bibitem{shamir}
+R. Shamir.
+\href{https://doi.org/10.1016/0012-365X(93)90382-4}{A fast algorithm for constructing Monge sequences in transportation problems with forbidden arcs}.
+Discrete Mathematics 114 (1993), 435--444.
+\bibitem{oh}
+H. Ohsugi and T. Hibi.
+\href{https://doi.org/10.1006/aama.1998.0615}{Koszul bipartite graphs}.
+Advances in Applied Mathematics 22 (1999), 25--28.
+\bibitem{dyer}
+M. Dyer, M. Jerrum and H. M\"uller.
+\href{https://arxiv.org/abs/1501.07725}{On the switch Markov chain for perfect matchings}.
+arXiv:1501.07725.
+\bibitem{bdh}
+N. Apollonio, M. Caramia and P.~G. Franciosa.
+\href{https://arxiv.org/abs/1406.0154}{On the Galois lattice of bipartite distance hereditary graphs}.
+arXiv:1406.0154.
+\bibitem{newman}
+M.~H.~A. Newman.
+\href{https://doi.org/10.2307/1968867}{On theories with a combinatorial definition of “equivalence.”}
+Annals of Mathematics 43 (1942), 223--243.
+\bibitem{hall}
+P. Hall.
+\href{https://doi.org/10.1112/jlms/s1-10.37.26}{On representatives of subsets}.
+Journal of the London Mathematical Society 10 (1935), 26--30.
+
 \end{thebibliography}
 \end{document}

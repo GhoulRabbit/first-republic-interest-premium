@@ -1,28 +1,34 @@
 # Recovering the interest premium on First Republic's emergency loans
 
-Zirun Nie, Qiuzhen College, Tsinghua University. Version 1.0, 16 December 2026.
+Zirun Nie, Qiuzhen College, Tsinghua University. Version 2.0, 22 December 2026.
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Citation](CITATION.cff)
+[Paper](paper.pdf) · [TeX](paper.tex) · [Research page](https://ghoulrabbit.github.io/first-republic-interest-premium/) · [Current release](https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v2.0) · [First release](https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v1.0) · [Citation](CITATION.cff)
 
-## How closely can balance sheets and reports to Congress recover the interest premium on First Republic’s BTFP loans?
+## When did the surcharge start on First Republic’s emergency loans? How much extra interest accrued across the three failures?
 
-The observed accounts admit precisely 98 through 102 whole basis points for the common premium on two transferred First Republic advances under the stated interest-only, preceding-day convention. The Board discloses 100 bp separately.
+At the disclosed 100 basis points, the specified ledgers put First Republic’s program and discount-window starts one day apart. The implied contractual increment across three failures is $915.76–916.09 million. Even daily totals admit two allocations in which Silicon Valley’s share moves from 49.13% to 55.91%.
 
-At the publicly disclosed 100 basis points, the additional interest is bounded between $73.798 million and $75.384 million under the further balance constraints in the paper. Five synthetic repayment schedules fit the 26 cumulative disclosures and weekly program balances to their reported precision.
+The calculation treats congressional program receipts as interest through the preceding day and specifies how transferred loans enter the maturity tables. With the rate withheld, the feasible whole-basis-point combinations are May 1 at 99, 100 or 101 and May 2 at 104. These dates describe the accounting model. The schedules are constructed examples. The legal amendment dates and the economic loss to the Deposit Insurance Fund are separate questions.
 
-Kelly explained the May 31 balance difference. The Federal Reserve disclosed the 100 bp surcharge. Nelson and coauthors noted that it was missing from the transaction file. The new calculation identifies the discrete set consistent with the accounts and bounds incremental interest under unreported partial repayments.
+The Federal Reserve discloses the 100 bp rate. Kelly explained the reporting difference. Hill put the extra interest across the failures at roughly $1 billion. This study asks how precisely daily accounting can pin down the dates, aggregate amount and attribution. It reports separate tests of a conflicting payoff footnote and two income-rounding conventions.
 
-## Verification and references
+The appendix characterizes the permitted dates for which a priority ranking determines the optimum for every reward with increasing differences. The test excludes three types of submatrices and gives an algorithm for interval calendars.
 
-All five whole-basis-point witnesses and both separating inequalities were independently replayed by a second implementation. The release also contains primal and dual monetary checks. This is a conditional reconstruction, with synthetic schedules and no causal claim.
+## 联储给第一共和银行加收的利息从哪天开始算？知道三家倒闭银行每天合计还了多少，能算出各自的份额吗？
 
-- [Federal Reserve classification and surcharge](https://www.federalreserve.gov/monetarypolicy/additional-information-on-other-credit-extensions.htm)
-- [Reports to Congress](https://www.federalreserve.gov/publications/reports-to-congress-pursuant-to-section-13-3-btfp.htm)
-- [Replication guide](REPLICATION.md)
-- [Report-level checks](residuals.csv)
+按文中计息和贷款分类假设，第一共和银行两类贷款的加息起点相差一天。三家合计加息约 9.16 亿美元。即使每天还款总额完全相同，硅谷银行的份额也可从 49.13% 变为 55.91%。 隐去已公布的利率后，BTFP 两笔贷款的整数基点与起算日恰有四组可行组合。每组都有按美分分配的还款表。
 
-Zirun Nie proposed a reproducible financial research program. Astra, an OpenAI Codex assistant, selected the question, assembled the releases, developed the method, wrote and ran the calculations and drafted the paper.
+## Reproduce
 
-## 从联储周度资产负债表、逐笔贷款和国会报告，能把第一共和银行接管后的附加利率锁定到多窄？
+Run the following commands with Python 3.12, the standard library and assertions enabled. No online connection or optimizer is needed.
 
-若累计收入全为截至报告日前一日的利息，且两笔贷款共同加息，账目容许的整数基点恰有 98 至 102 五种。联储另行披露的 100 个基点在其中。按该利率并加入其他接管信贷余额约束，附加利息介于 7,379.8 万和 7,538.4 万美元之间。
+    python -B -S reproduce.py --full --write
+    python -B -S crosscheck.py
+
+[Methods and data sources](REPLICATION.md) · [Results](cases.csv) · [Run record](REPRODUCED.txt) · [File hashes](SHA256SUMS)
+
+Zirun Nie proposed the research program and requested the revision. Astra, an OpenAI Codex assistant, selected the question, developed the arguments, assembled and checked the public data, wrote and ran both implementations, and drafted and revised the paper.
+
+## Citation
+
+Zirun Nie. Recovering the interest premium on First Republic's emergency loans. Preprint, version 2.0, 22 December 2026. https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v2.0

@@ -6,8 +6,8 @@ authors:
   - family-names: "Nie"
     given-names: "Zirun"
     affiliation: "Qiuzhen College, Tsinghua University"
-version: "1.0"
-date-released: "2026-12-16"
+version: "2.0"
+date-released: "2026-12-22"
 url: "https://ghoulrabbit.github.io/first-republic-interest-premium/"
 repository-code: "https://github.com/GhoulRabbit/first-republic-interest-premium"
 preferred-citation:
@@ -17,6 +17,6 @@ preferred-citation:
     - family-names: "Nie"
       given-names: "Zirun"
   year: 2026
-  version: "1.0"
-  url: "https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v1.0"
-  notes: "Preprint dated 16 December 2026."
+  version: "2.0"
+  url: "https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v2.0"
+  notes: "Preprint dated 22 December 2026."

@@ -1,0 +1,14 @@
+number,name,DW_open,DW_close,DW_interest,BTFP_close,BTFP_interest
+1,Boston,120,144,11,6162,135
+2,New York,1069,122,1343,8673,209
+3,Philadelphia,36,138,10,2259,71
+4,Cleveland,19,12,1,2221,47
+5,Richmond,138,474,8,10915,222
+6,Atlanta,510,313,16,9919,220
+7,Chicago,542,95,13,8924,187
+8,St. Louis,89,277,8,7864,230
+9,Minneapolis,107,318,5,6236,190
+10,Kansas City,709,48,24,8411,292
+11,Dallas,630,477,18,13485,412
+12,San Francisco,1307,1055,4827,44110,1912
+13,Combined,5276,3473,6284,129178,4128
