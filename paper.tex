@@ -47,7 +47,7 @@ which a ranking alone suffices to compute extreme allocations.
 The identification statements are conditional on the reporting rules.
 We give separate tests for conflicting disclosures.
 
-\section{A loan on two ledgers}
+\section{Emergency borrowing across Federal Reserve accounts}
 On Wednesday, May 31, 2023, the Bank Term Funding Program (BTFP) had two published balances. The Federal Reserve's H.4.1 release put the figure at \$93.615 billion. Its report to Congress put it at \$107.376686 billion \cite{h41,may}. Kelly \cite{kelly} explained the difference. The Federal Deposit Insurance Corporation (FDIC) had become receiver for First Republic on May 1 \cite{fdic}. The Federal Reserve moved the surviving loans to \emph{Other credit extensions} in H.4.1. The program reports continued to count them.
 
 The loan file released later identifies two relevant advances. One began on March 15 at 4.39\% for \$5.723 billion. The other began on April 5 at 4.66\% for \$8,121,140,619.78. Both show November 30 as their final repayment date. Keeping their entire principal outstanding from May 1 through November 29, a span of 213 days, would put the extra charge at
@@ -89,8 +89,8 @@ information value of publishing additional balances. An extra aggregate
 can be enough to exclude a rate. Even publishing every day's aggregate
 can fail to identify who paid the most.
 
-\section{Following the principal}\label{sec:accounts}
-\subsection{Two reporting systems}
+\section{Principal balances and transfers}\label{sec:accounts}
+\subsection{Federal Reserve reporting systems}
 
 Let $K=10^8$ be the number of cents in a million dollars and
 $D=365\cdot 10{,}000$. A rate of $r$ annual basis points on a close of
@@ -215,7 +215,7 @@ between 826,348 and 827,540 million-dollar days. The interval for
 $43{,}538$ times an integer day count intersects this range only
 for 19 days.
 
-\subsection{The income clock}
+\subsection{Timing of interest recognition}
 
 The quarterly window figures and the annual income by Reserve Bank are calculated before cent rounding. For the congressional reports we impose loan-level rounding. On a program loan $i$ with contractual rate $r_i$, put $I_i=1$ for
 the two transferred advances and zero otherwise. Let $s$ denote May 1
@@ -254,7 +254,7 @@ end. The bank-level ledger assigns each advance to the Reserve Bank
 in the original file. Once the input convention has been specified,
 we can compare the possible surcharge dates.
 
-\subsection{Which maturities and borrowers are observed?}\label{sec:bucket}
+\subsection{Observed maturities and borrower identities}\label{sec:bucket}
 
 Six discount-window workbooks supply 13,345 advances with possible
 exposure from December 29, 2022 through January 3, 2024.
@@ -303,7 +303,7 @@ schedules describe the public aggregates. They make no claims about
 intraday activity, continuous collateral sufficiency or the identities
 of customers who ultimately bore a loss.
 
-\section{Recovering a rate and a date}\label{sec:rate}
+\section{Joint identification of rates and effective dates}\label{sec:rate}
 
 \begin{theorem}\label{thm:rates}
 Use the accounts, calendar and bands of Section~\ref{sec:accounts}.
@@ -328,7 +328,7 @@ day then earns too much unless other loans leave early. Those exits
 also affect the weekly and quarterly averages. We give the necessary
 inequalities first and then exhibit the schedules.
 
-\subsection{Prices on dates}
+\subsection{Date-specific prices}
 
 Consider the finite moment problem \cite{bp} obtained by allowing
 each cent to choose its exit date. Stack the observation bands in
@@ -419,7 +419,7 @@ Distinguishing May 1 from May 2 at the published rate tolerates a
 much larger disturbance than excluding 102 on May 1.
 
 \needspace{13\baselineskip}
-\subsection{Four feasible ledgers}
+\subsection{Four feasible account reconstructions}
 
 \begin{center}
 \begin{tabular}{lrrrr}
@@ -466,7 +466,7 @@ exactly the five integers from 98 to 102. The replication retains
 the five schedules and two exclusions from \cite{firstversion}.
 Quarterly information removes both endpoints.
 
-\section{Dating the window surcharges}\label{sec:clock}
+\section{Effective dates of discount window surcharges}\label{sec:clock}
 
 \begin{theorem}\label{thm:clock}
 Within the choices in Table~\ref{tab:loans}, the only feasible first
@@ -498,7 +498,7 @@ strictly before $e$. Thus it includes two extra December dates and
 omits the dates from that Wednesday's successor through $e-1$.
 We now account for these edges and for the composition of $C$.
 
-\subsection{Two March weekends}
+\subsection{March weekend accruals}
 
 Take $a=500$ and give $C$ the primary rate for now. Here $F=0$.
 The first term is $500(90\cdot65{,}250-250{,}446+5{,}276)$.
@@ -546,7 +546,7 @@ Only the third row intersects $[777.5,778.5]$. Notice how the two
 decisions have different effects. One day on the Silicon Valley face
 costs over twice as much as one day on the Signature face.
 
-\subsection{The Monday transfer}
+\subsection{Monday balance transfer}
 
 For June 30, set $a=625$ and provisionally give $C$ the primary
 rate plus 100. First suppose that $R$ starts paying the premium
@@ -603,7 +603,7 @@ $[5{,}874.7989,5{,}875.8626]$ for May 2. The schedules of
 Table~\ref{tab:fit} attain all three reporting bands simultaneously.
 This proves Theorem~\ref{thm:clock}.
 
-\section{From a rate to a dollar amount}\label{sec:value}
+\section{Dollar value of the surcharge}\label{sec:value}
 
 For the rest of the paper use the disclosed spread of 100 and the
 dates in Theorems~\ref{thm:rates} and~\ref{thm:clock}. Define the
@@ -619,7 +619,7 @@ to First Republic's two program advances is between \$75.0747 million
 and \$75.1459 million.
 \end{theorem}
 
-\subsection{The entire portfolio}
+\subsection{Portfolio totals}
 
 Start both bridge charges on Sunday for a moment. Through March 29
 use the two faces. Thereafter there are 35 whole weeks through
@@ -639,7 +639,7 @@ contains feasible values of 915.7690 and 915.8802 to four decimals.
 We give enclosures throughout this section, with no claim that the
 outer endpoints are attained.
 
-\subsection{Separating the program from the window}
+\subsection{Separation of program and discount window lending}
 
 To bound $F$ from below, consider the interest the window would have
 earned if \emph{all} of $C$ had remained in that book.
@@ -720,7 +720,7 @@ After September there are at most 60 more charges on a balance of
 at most 11,276.5. The resulting upper bound divided by 36,500 is
 75.1458882 to seven decimals. This proves Theorem~\ref{thm:money}.
 
-\section{Who paid most?}\label{sec:twins}
+\section{Ranking of borrower payments}\label{sec:twins}
 
 \begin{proposition}\label{prop:twins}
 There are two feasible allocations with identical daily totals for
@@ -784,14 +784,14 @@ a borrower-specific payment or exposure. Finer observation of the
 same aggregate leaves the two rows tied. The appendix asks exactly
 when such a sorting calculation survives restrictions on dates.
 
-\section{Where the reconciliation fails}\label{sec:limits}
+\section{Sources of discrepancies in the accounts}\label{sec:limits}
 
 There are observations a richer schedule of partial payments cannot
 explain. We give the failures explicitly, since fitting inconsistent
 constraints by a least-squares criterion could turn a reporting
 difference into an apparent change in price.
 
-\subsection{A payoff footnote}
+\subsection{Payoff disclosures in the footnotes}
 
 The note to Table 1 of the September report \cite{quarterly} refers
 to a loan of \$54 billion at September 30 repaid in full on October 10.
@@ -804,7 +804,7 @@ interval. There are none in the specified portfolio. We retain the
 weekly releases and final dates and leave the footnote out. This
 test is independent of every interest-rate assumption.
 
-\subsection{Income in components and in totals}
+\subsection{Component and aggregate income}
 
 The other-loans line in the quarterly financial statements combines
 the BTFP and the Paycheck Protection Program Liquidity Facility
@@ -892,7 +892,7 @@ The proof in the appendix covers arbitrary size.
 
 \appendix
 
-\section{When the ranking alone determines the allocation}\label{sec:order}
+\section{Identification of allocations from rankings}\label{sec:order}
 
 A day on which a borrower is barred from repaying creates a hole in a calendar.
 For example, suppose a borrower can take either the first or the third
@@ -908,7 +908,7 @@ is justified in the two parts of the example in Section~\ref{sec:twins}.
 The result concerns the allocation after the observed daily totals and
 the quantities to be assigned have been fixed.
 
-\subsection{A test on the allowed cells}
+\subsection{Feasibility on admissible cells}
 
 Let $G$ be a bipartite graph of rows $i$ and ordered dates $t$.
 An edge permits $x_{it}\geq 0$. Off the edges $x_{it}=0$.
@@ -1126,7 +1126,7 @@ edge. The step from local agreement to a common terminal table is the
 terminating case of the confluence argument of Newman \cite{newman}.
 
 \section*{Acknowledgment}
-Zirun Nie proposed a program of empirical finance research with public data and requested a deeper study of the original question. Astra, an OpenAI Codex assistant, selected the question, identified the reporting distinction, assembled the data, developed the arguments and proofs, wrote and ran the searches and both verification programs, and drafted the paper and its revision. Kelly's explanation of the balance difference and the Board's account of the surcharge motivated the initial study. Hill gives a useful benchmark for the comparison across the three failures.
+I proposed a program of empirical finance research with public data and requested a deeper study of the original question. Astra, an AI assistant from OpenAI, selected the question, identified the reporting distinction, assembled the data, developed the arguments and proofs, wrote and ran the searches and both verification programs, and drafted the paper and its revision. Kelly's explanation of the balance difference and the Board's account of the surcharge motivated the initial study. Hill gives a useful benchmark for the comparison across the three failures.
 
 \begin{thebibliography}{99}
 \bibitem{feds}
