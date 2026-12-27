@@ -1,0 +1,317 @@
+\section{Bounds for all issue sizes and start dates}\label{sec:frontier}
+
+For a fixed assignment define
+\[
+ g^-_t(n)=\min_{X\in\mathcal L_J}G_t(n;X),\qquad
+ g^+_t(n)=\max_{X\in\mathcal L_J}G_t(n;X).
+\]
+Here and below a schedule in an argument of $G$ stands for its
+three prefix balances. The lower endpoint is the gain one can
+guarantee. We use two sequences $\ell,u$ of bounds and two
+fully specified schedules $E,T$. The same four objects apply to
+all the decisions in the next theorem.
+
+\begin{theorem}\label{thm:front}
+Let $J=R$. For every business start $t$, $0\le n\le50{,}000$,
+$0\le\eta\le1$, any funding rate $b_*$ and $0\le a\le539$,
+\begin{align*}
+ G_t(n;\ell)&\le g^-_t(n)\le G_t(n;E)
+                     \le G_t(n;\ell)+0.8572,\\
+ G_t(n;u)-0.7842&\le G_t(n;T)\le g^+_t(n)\le G_t(n;u).
+\end{align*}
+For each fixed decision, every gain between those on $E$ and $T$
+is attainable to within 0.013 \emph{cent}.
+
+At $n=50{,}000$, $b_*=444.5$, $a=0$ and every
+$0.987\le\eta\le1$, the guarantee is strictly positive through
+July 3. Both signs are possible from July 5 onward.
+\end{theorem}
+
+\subsection{An ordering of daily balances}\label{sec:ordering}
+
+One cannot take a small principal for each day independently.
+A small Thursday balance constrains Friday and all later closes.
+The following comparison handles that dependence. The one-crossing
+argument is related to the convex order comparison in Ohlin
+\cite{ohlin}. We need it with changing weights, changing returns
+and a common comparison for every suffix of the dates.
+
+\begin{lemma}\label{lem:cross}
+Suppose $A_d$ is nonincreasing, $\lambda_d>0$, and $B_d-A_d$
+changes sign at most once, from positive to negative, ignoring zeros.
+Suppose
+\[
+        \sum_d\lambda_d B_d\le\sum_d\lambda_d A_d .
+\]
+Let $f_d$ be continuous, increasing in the weak sense, concave and
+piecewise linear on a common interval containing the entries.
+If the right slopes $f'_{d,+}(x)/\lambda_d$ are nondecreasing in
+$d$ at each fixed $x$, then for every $t$
+\begin{equation}\label{eq:suffix}
+         \sum_{d\ge t} f_d(B_d)\le\sum_{d\ge t}f_d(A_d).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Pair the positive weighted differences with negative ones of at
+least the same total mass. A positive difference on date $i$ is
+paired with a negative difference on a later date $j$. The interval
+$[A_i,B_i]$ is to the right of $[B_j,A_j]$ since $A_i\ge A_j$.
+The greatest normalized slope on the former is at most the least
+on the latter, by concavity and the date ordering. Thus the gain
+on the first interval is at most the paired loss on the second,
+per unit of weighted difference. Unpaired losses help the inequality.
+Passing to a suffix can remove gains without their losses. If it
+removes a loss, it also removes the corresponding gain.
+\end{proof}
+
+For a week ending on Wednesday write $c_0,c_7,m$ for the preceding
+Wednesday close, current close and current mean, as published.
+Set $U_w=c_0+0.5$ and $L_w=c_7-0.5$.
+Start the seven daily closes at $L_w$ and distribute
+\begin{equation}\label{eq:early}
+              \max\{0,7(m-0.5-L_w)\}
+\end{equation}
+additional dollar-days from the start of the week, up to $U_w$ on
+each day. Treat a business close and all following nonbusiness days
+as one block, splitting the amount evenly inside the last partially
+filled block. Denote this sequence by $\widehat C$. Every week used
+here starts on a business day. A feasible sequence is no larger
+than the full blocks, no smaller than the empty ones, and constant
+on the intervening block. Its sum is at least that of $\widehat C$.
+Apply Lemma~\ref{lem:cross} with $A=C$, $B=\widehat C$ and
+unit weights. For a common increasing concave return within a
+week, the construction lowers every suffix of that week's return.
+Applying it to the first, possibly incomplete week and to each
+subsequent week proves the comparison for the desired horizon.
+
+\subsection{Construction of the two bounds}
+
+Before June 30 set
+\[
+ r=43{,}926.981175,\qquad
+ \ell_d=(r,r+13{,}760.5-5{,}723,r+13{,}760.5).
+\]
+These are pointwise lower bounds by monotonicity and \eqref{eq:near}.
+From June 30 through September 13 set
+\begin{equation}\label{eq:lowpath}
+ z_d=\widehat C_d-109{,}128.5,\qquad
+ \ell_d=(z_d-13{,}761.5,z_d-5{,}723,z_d).
+\end{equation}
+Indeed $S+V$ cannot rise after June 30. Replacing $\widehat C$
+by the actual $C$ in \eqref{eq:lowpath} gives pointwise lower
+bounds on all three prefix balances. The subsequent replacement
+of $C$ by $\widehat C$ is valid in the \emph{sum}. Each term is
+a nonnegative weight times a minimum of two affine functions
+of $C$. The rate is constant from Thursday to Wednesday. This
+includes the week of June 29, where the calculation retains only
+the suffix beginning June 30. On September 14 take
+\[
+       \ell_d=(0,11{,}275.5-5{,}723,11{,}275.5).
+\]
+These bounds are pointwise by the September column. This proves
+the first inequality in Theorem~\ref{thm:front}.
+
+For $u$ take the first entry to be $60{,}900$ before June 30 and
+$44{,}240.34319971$ from June 30 onward by \eqref{eq:rhi}.
+Take both remaining entries to be 50,000. This last value bounds
+the truncated balances, since $q\le50{,}000$. It proves the outer
+upper inequality.
+
+\subsection{Two feasible schedules and a uniform error certificate}
+
+The lower and upper comparisons use respectively Envelope and Ceiling
+in Table~\ref{tab:classes}. We describe how we constructed them.
+Both start from the schedules used in Section~\ref{sec:twins}.
+They have the same ordinary and program books. In Envelope,
+for every complete week from July 6 through September 13, concentrate
+$R$ payments near their mean date while preserving their total and
+their first moment. For example, at mean Saturday, the adjacent
+business dates are Friday and Monday. One would move two thirds
+to Friday and the rest to Monday. If indivisibility intervenes,
+place at most two cents elsewhere to match the original moment,
+retaining the original week if needed. This makes the decline in
+$R$ abrupt, as in \eqref{eq:early}. In Ceiling, move 380 million of
+Signature's Friday payment to September 14, delay
+\$126,666,666.64 to September 18 and two cents to September 19.
+The change in weighted days is zero.
+
+In both schedules, move 190 million of the higher-rate program
+loan's payments from each of September 1 and 27 to September 14.
+Make the opposite moves in $V$ for Envelope and $S$ for Ceiling.
+This preserves the total line $C$ and the first moment of the
+September program payments. The archive verifies the remaining
+restrictions, including rounded daily receipts, directly on the
+resulting loans. A moment identity alone would leave the effects
+of rounding unchecked.
+
+For the lower error let $A=\ell,B=E$, and for the upper error
+let $A=T,B=u$. Form the finite grid consisting of $0$, $50{,}000$
+and all entries of $A,B$ in between. At every grid value $q$ and
+start $t$ compute
+\[
+   e_i(t,q)=\sum_{d\ge t}w_{di}(0)
+           \left(\min(q,B_{di})-\min(q,A_{di})\right),
+\]
+where $w(0)$ uses zero idle yield. Moving backward one date at
+a time requires a single addition per grid point and component.
+Each component sum is nonnegative at every grid point. In particular,
+increasing $a$ can only reduce the error in the third component,
+and the common cost cancels. Between grid points the differences
+are affine in $q$. The resulting maxima of $\sum_i e_i/D$, with
+amounts in millions and displayed to eight decimals, are
+\[
+\begin{array}{lrrrr}
+ \toprule
+     &\text{Grid size}& t &q &\text{Maximum gap}\\
+ \midrule
+ \text{Lower} &164&\text{May 2}&50{,}000&0.85716708\\
+ \text{Upper} &8&\text{June 21}&50{,}000&0.78418365\\
+ \bottomrule
+\end{array}
+\]
+At full face, the smallest value of $G_t(n;\ell)$ through July 3
+at $q=49{,}350$ exceeds 0.4229. For July 5 and later, the greatest
+value on $E$ even at $q=50{,}000$ is below $-1.7714$.
+Ceiling is positive throughout even at $q=49{,}350$.
+July 4 is a holiday.
+
+For the interpolation assertion, mix the daily closes of $S,V,R$
+in the two schedules with a common coefficient in $[0,1]$.
+Leave all other loans unchanged. Round each mixed close to the
+nearest cent with a common choice upward at ties. This preserves
+the order in each row, nonbusiness blocks, initial faces and final
+cents. Before rounding, every affected published level, mean and
+interest total lies at least 399 cents inside its allowed band.
+The minimum is checked at the endpoints and the constraints are
+affine there. Rounding changes a level or average by at most
+1.5 cents, and changes an interest figure by at most
+$3\cdot266\cdot650/(2D)<1$ cent. The rounded congressional
+receipts concern unchanged loans. The gain as a function of the
+mixing coefficient is continuous before rounding. After rounding,
+only $R$ enters its error, which is at most
+$136\cdot650/(2D)<0.013$ cent. This completes the proof of
+Theorem~\ref{thm:front}.
+
+\subsection{Choosing the amount}
+
+Let $n_t$ maximize the lower comparison $G_t(n;\ell)$ by
+Lemma~\ref{lem:priority}, then round the face to the nearest
+five dollars so that usable cash is an integer number of cents
+at \eqref{eq:terms}. The alternative of issuing nothing is included.
+The guarantee satisfies
+\begin{equation}\label{eq:decision}
+ G_t(n_t;\ell)\le g^-_t(n_t)\le\max_n g^-_t(n)
+                  \le\max_n G_t(n;E).
+\end{equation}
+The right side allows the decision maker to optimize for the single
+adverse schedule. At the reference terms the greatest gap between
+the two outer numbers in \eqref{eq:decision} over the 94 dates is
+0.749873 to six decimals, on July 6. This includes the effect of
+rounding. Thus the loss against an optimal guarantee is below
+\$750,000 for every date.
+
+\needspace{16\baselineskip}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+&\multicolumn{2}{c}{Full issue}&\multicolumn{3}{c}{Choice of size}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Start & Lower & Upper & Face $n_t$ & Lower & Upper \\
+\midrule
+\tabrows{funding/choice}
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:optimal}\par
+{\small Table \thetable. Bounds on the minimum net gain, in millions.
+The final column allows optimization over all sizes. Entries are rounded
+for display. The archive gives every date and the exact chosen face.}
+\end{center}
+
+The first row is informative about sizing. Issuing \$36,718,623,480
+guarantees at least 176.9878. Issuing the full face can guarantee
+at most 142.2750. The difference of over \$34.7 million is a
+comparison of two guarantees. A particular underlying schedule may
+favor full issuance. In the Ceiling schedule a full issue earns
+329.655 to three decimals.
+
+\subsection{The largest whole-billion issue protected on every date}
+
+\begin{theorem}\label{thm:size}
+At $b_*=444.5$, $a=0$ and $0.81\le\eta\le1$, the largest whole
+number of billions whose issuance guarantees a strictly positive
+gain on all 94 dates is 14. This holds even with unrestricted June
+assignments. The adverse example at 15 also satisfies $J=R$ and
+the gross expense restrictions in Section~\ref{sec:expenses}.
+For $n=50{,}000$ and $\eta=0.988$ the smallest nonnegative idle
+yield that guarantees a nonnegative gain throughout is between
+417.05 and 419.62 basis points.
+\end{theorem}
+\begin{proof}
+On every day $F\ge11{,}275.5$ and $H^-\le5{,}723$. At $n=14{,}000$
+there is enough usable cash for at least $11{,}275.5$. Hence
+the annualized interest avoided, in millions times basis points,
+is at least
+\[
+    W=566\cdot11{,}275.5-27\cdot5{,}723,\qquad
+    W/444.5=14{,}009.925759\ldots .
+\]
+Concavity and the zero payoff at zero cover all smaller positive
+amounts. In the schedule \emph{shortfall} the September 14
+balances, in millions, are
+\[
+ R=0.00000001,\qquad H^-=5{,}645.12264838,\qquad
+ H^+=6{,}270.23350312 .
+\]
+Here $5{,}723$ bounds the low-rate balance from above. The actual
+amount in this schedule is smaller. The total and its annualized
+interest in millions times basis points are
+\[
+\begin{aligned}
+ Z&=R+H^-+H^+=11{,}915.35615151 ,\\
+ W_*&=650R+539H^-+566H^+=6{,}591{,}673.27024924 .
+\end{aligned}
+\]
+Even paying off all three loans would cover a face of only
+$W_*/444.5=14{,}829.411182$ to six decimals.
+The issue loses for every face at least 15,000 on that date.
+
+With the full issue and idle yield $0\le a\le539$, the lower
+bound on annualized earnings becomes $W+a(49{,}400-11{,}275.5)$.
+For the adverse schedule on the last date the corresponding
+earnings are exactly $W_*+a(49{,}400-Z)$. The necessary and
+sufficient bounds on the critical yield are therefore, to six
+decimals,
+\[
+\begin{aligned}
+  a_{\rm nec}&=\frac{444.5\cdot50{,}000-W_*}{49{,}400-Z}
+                   \simeq417.059498,\\
+  a_{\rm suf}&=\frac{444.5\cdot50{,}000-W}{49{,}400-11{,}275.5}
+                   \simeq419.614369 .
+\end{aligned}
+\]
+\end{proof}
+
+The lower guarantee for \$14 billion has little room for a change
+in the terms. Its minimum daily margin from this calculation is
+only about \$1,209. It is a boundary of the stated experiment.
+To choose an amount when $J$ is unknown, one can improve on the
+constant floor. On each date $d$ subtract 164,954, the upper bound
+on $S+V$ from the week ending May 3 in Section~\ref{sec:clock},
+from the lower bound on the next Wednesday close of $C$ (including
+the current day if Wednesday). Take the larger of the result and
+the lower bound for $F$ at the end of the month, using $13{,}760.5$
+for both May and June, $13{,}538.3995$ for July,
+$13{,}274.7955$ for August and $11{,}275.5$ for September.
+The August value follows by subtracting the August 30 upper
+bound on $H$ and all new ordinary program advances on Thursday
+from the August 31 lower bound on $B$. The others are derived in
+Section~\ref{sec:value}. If this bound on $R+F$ is $z$, take
+prefixes
+\[
+     ((z-13{,}844.14061978)_+,\ z-5{,}723,\ z).
+\]
+The quantile rule at the reference terms then gives a May 2
+issue of \$13,436,027,835 and a guarantee of at least 55.8425.
+The Inactive schedule bounds the optimal guarantee by 62.8093.
+The price of losing the June assignment is therefore at least
+\$114.17 million in the best guarantee on May 2.

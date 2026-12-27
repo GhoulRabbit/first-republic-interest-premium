@@ -1,0 +1,260 @@
+\section{Information from receivership expenses}\label{sec:expenses}
+
+\subsection{Three operating statements}
+
+The FDIC's June 2024 statements of operations for the three funds
+show both year-to-date and inception-to-date amounts
+\cite{signature,svb,firstrep}. Subtracting the former from the latter
+gives the following 2023 entries on the line \emph{Penalties Interest
+and Termination Fees}. This table is in dollars.
+
+\needspace{10\baselineskip}
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Fund & Inception & 2024 to June & Since inception & Difference\\
+\midrule
+\tabrows{funding/accounts}
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:expense}\par
+{\small Table \thetable. Interest and associated expenses. Inception dates
+are in 2023. The funds are Signature, Silicon Valley and First Republic.}
+\end{center}
+
+The line combines several expenses. Note 1 describes cash recognition
+with provision for accruals. The first two funds report further
+expenses in 2024 after the loans have closed. We therefore introduce
+explicit coverage conditions. No equality between the line and
+accrued Federal Reserve interest is used.
+
+Allow one dollar for the difference of the two rounded amounts.
+For Silicon Valley let $M_V=3{,}042.842224$, in millions. Condition
+$V_0$ requires that interest on the long bridge advance from March
+27 onward be at most $M_V$. Condition $V_1$ counts all interest on
+this advance from March 24 against the same ceiling. The difference
+is fixed at $126{,}500\cdot3\cdot500/D=51.986301\ldots$.
+Condition $V_{50}$ instead allows 50 above the $V_0$ ceiling.
+For First Republic, condition $A_1$ requires that the interest on
+all three surviving advances from origination be at most
+$M_A=1{,}612.218718$. The analogous $A_0$ starts at May 1.
+We use $A_1$ only where specified. The shortfall example in
+Theorem~\ref{thm:size} meets both $V_1$ and $A_1$, as well as the
+Signature ceiling even from origination.
+
+\subsection{A restriction on the ranking of surcharges}
+
+Let $P_S,P_V,P_R,P_F$ denote the incremental interest due to the
+100 basis points, in millions. Each is the sum of the corresponding
+charged balances divided by 36,500.
+
+\begin{theorem}\label{thm:rank}
+For any June split, $V_0$ implies $P_R+P_F>222.97$ and $P_S<207.50$.
+The ranking survives any additional allowance of up to 96.75 in
+$V_0$. Condition $A_1$ alone implies $P_V>466.42$, hence a majority
+of the total surcharge. The majority survives up to 55.50 above
+$M_A$. In contrast, $A_0$ and $V_0$ together admit a schedule
+with $P_V$ below half.
+\end{theorem}
+
+\begin{proof}
+Use the San Francisco and New York annual window earnings, respectively
+$4{,}827$ and $1{,}343$, with the usual half-unit bands. The greatest
+ordinary interest obtained by leaving every advance at face until
+its last day is 617.948919 to six decimals in San Francisco.
+This includes the ordinary segment of $R$ before May 1.
+The analogous lower bound for New York, using the first permissible
+exit for every cent except the last, is 16.434116 to six decimals.
+The short bridge loans contribute 160.167123 and 30.504110
+respectively. These are sums of products of the draw amounts and
+the daily rates, divided by $D$. Denote the four exact figures by
+$U_{\rm SF},L_{\rm NY},B_V,B_S$.
+
+Under $V_0$, the window interest on $R$ from May 2 onward is at least
+\begin{align}
+ Y_R
+ &= 4{,}826.5-U_{\rm SF}-B_V-M_V
+    -\frac{126{,}500\cdot3\cdot500+60{,}900\cdot500}{D}
+    \notag\\
+ &>945.2129 .\label{eq:yr}
+\end{align}
+At most 50 days command more than 625 basis points. Raising the
+lower rates to 625 gives
+\[
+    P_R\ge\frac{Y_R-60{,}900\cdot50\cdot25/D}{6.25}
+            >147.8970 .
+\]
+On the New York side remove the two days at 475 on $S$, then
+raise every charged day through October 9 to 650, bounding the
+extra amount at face. This yields
+\[
+ \begin{aligned}
+  6.5 U_S &=
+   1{,}343.5-L_{\rm NY}-B_S-2\cdot53{,}600\cdot475/D\\
+  &\quad +53{,}600\sum_{d\in I_S}(650-\rho_d)/D,\\
+  P_S&\le U_S<207.4913 ,
+ \end{aligned}
+\]
+where $I_S$ runs from March 19 through October 9.
+The bound $P_F>75.0747$ from Theorem~\ref{thm:money} proves the
+first claim. Each extra million above $M_V$ reduces the lower
+bound by $1/6.25$. The exact arithmetic gives a margin of more
+than 96.7535 in the expense ceiling.
+
+For $A_1$, first bound the amount accrued before transfer.
+Put $h=8{,}121.14061978$ and $u_0=13{,}761.1855$.
+The long window advance remains at face for ten days. The
+program balances in place at the end of May had been outstanding
+from origination and total at least $u_0$. Of the 26 days at
+466 and 47 days at 439, the former is cheaper in total. Assigning
+as much principal as possible to it gives the lower bound
+\[
+       L_0=\frac{60{,}900\cdot10\cdot500+
+           26\cdot466h+47\cdot439(u_0-h)}{D}>142.2648 .
+\]
+The May 1 window charge is at least $L_1=500\underline R_1/D$
+with $\underline R_1$ from \eqref{eq:r1}. Write $I_R$ for
+May 2 through September 14. The discounts from pricing $R$ at
+650 and $F$ at 566 throughout their premium periods cannot exceed
+\[
+       d_R=60{,}900\sum_{d\in I_R}(650-\rho_d)/D,\qquad
+       d_F=5{,}723\cdot27\cdot213/D .
+\]
+Thus the interest bill is at least
+$L_0+L_1+6.5(P_R+P_F)-0.84P_F-d_R-d_F$.
+Inserting the exact upper bound on $P_F$ from Section~\ref{sec:value}
+gives $P_R+P_F<241.8510$.
+Subtract this and $U_S$ from the lower bound for the total in
+Theorem~\ref{thm:money}, using the unrounded endpoints. This gives
+$P_V>466.4217$. The same arithmetic with half the total on the
+left gives tolerance 55.5085 in $M_A$ to four decimals.
+
+Finally, the first 100-basis-point schedule used in
+Table~\ref{tab:twins} has post-inception interest of 2,818.0234
+on $V$ and 1,599.8362 on the First Republic loans, to four decimals.
+It satisfies $V_0$ and $A_0$. Its Silicon Valley share is 49.13\%.
+\end{proof}
+
+The majority result relies on charging enough earlier interest
+against the expense ceiling. In the displayed bound on $P_R+P_F$,
+one can replace $L_0$ by any covered amount of at least 86.76
+and still obtain a majority. The amount of interest recognized
+when the receiver takes over is therefore material to the ranking.
+
+A further consequence of $V_0$ concerns June. It rules out $J=SR$.
+In that assignment $V$ alone is at least 109,127.5 through June 30
+from March 27. At June 30 the rest of $C$ is at most
+$168{,}293.5-109{,}127.5=59{,}166$. Thereafter subtract 59,166
+from the next Wednesday's lower bound on $C$ to bound $V$ below.
+Keep the floor 46,980.5 through September. From October 10
+subtract just 11,276.5, since only $F$ remains beside $V$.
+Taking the maximum of these applicable bounds and zero on each day
+gives interest of at least 3,330.3969. The archive also gives a
+schedule for each of $J=R$ and $J=S$ satisfying both $V_1$ and $A_1$.
+
+\subsection{A common lower bound without the June assignment}
+
+Let $A_d=R_d+F_d$ and consider again the dates May 2 through
+September 14. The main restriction is that both $A$ and $C-A$
+are nonincreasing. The following result identifies a simultaneous
+minimizer when only the aggregate, an interest floor and monotonicity
+are imposed.
+
+\begin{proposition}\label{prop:clip}
+Let $C$ be nonincreasing, $m\le A_d\le U$, $0\le A_d\le C_d$,
+and $A,C-A$ nonincreasing. Let $\lambda_d>0$ and
+$\sum_d\lambda_d A_d\ge Y$. For $k\ge0$ define
+\[
+       B_d(k)=\max\{m,\min(U,C_d-k)\}.
+\]
+If $\sum_d\lambda_d B_d(k)\le Y$, all suffix comparisons
+\eqref{eq:suffix} hold for the returns of Lemma~\ref{lem:cross}.
+If the sum equals $Y$ and $m\ge0$, the path $B(k)$ attains the
+minimum simultaneously for all these comparisons in the stated
+class. Equality is possible for every
+$Y\in[m\sum_d\lambda_d,\sum_d\lambda_d\min(U,C_d)]$.
+\end{proposition}
+\begin{proof}
+The sign of $C_d-k-A_d$ changes at most once from positive to
+negative. Clipping to $[m,U]$ can erase signs but cannot reverse
+them. Apply Lemma~\ref{lem:cross}. Both $B$ and $C-B$ are
+nondecreasing functions of $C$, so they are nonincreasing in
+time. At equality $B$ is feasible. The sum varies continuously
+from its maximum at $k=0$ to its minimum for large $k$.
+\end{proof}
+
+We apply the proposition with
+\[
+  m=11{,}275.5,\quad f=13{,}844.14061978,\quad U=60{,}900+f,
+     \qquad \lambda_d=\rho_d/D.
+\]
+For an aggregate First Republic balance $z$ replace the three
+prefixes by $(z-f,z-5{,}723,z)$ in \eqref{eq:gain}.
+The first entry is allowed to be negative in this lower bound.
+It always lies below $R$ when $z=A$. Keeping the affine expression
+preserves concavity through $z=f$. The resulting return, excluding
+the constant issue cost and divided by $D$, has successive slopes
+after division by $\lambda_d$
+\[
+    1-a/\rho_d,\qquad 1-539/\rho_d,\qquad
+    1-566/\rho_d,\qquad 0 ,
+\]
+with breaks at $q,q+5{,}723,q+f$. These slopes are nondecreasing
+in the date, exactly as required.
+
+To obtain $Y$, use \eqref{eq:yr} and the weighted lower bound
+$1{,}750{,}331{,}374.55$ on $F$ in \eqref{eq:shadow}.
+Delete May 1 and bound the excluded tail by the June and September
+columns. The contribution of $F$ alone on the comparison dates is
+at least
+\[
+  Y_F=\frac{1{,}750{,}331{,}374.55-600f
+       -650(15\cdot13{,}761.5+61\cdot11{,}276.5)}{D}
+       >318.0101 .
+\]
+For $V_0$ set $Y=Y_R+Y_F$. For $V_1$ add the three days on $V$
+before March 27. For $V_{50}$ subtract 50.
+
+We can choose $k$ using the weekly means alone. May 2 and 3
+contribute at most $1{,}200U/D$. On each complete week through
+September 13, the lower Wednesday balance less $k$ exceeds $m$
+for all three choices in Table~\ref{tab:funding}. The function
+$C\mapsto\min(U,C-k)$ is concave there. Jensen's inequality bounds
+the week's contribution from above by
+$7\rho_w\min(U,m_w+0.5-k)/D$ using the published mean $m_w$.
+For September 14 apply $B(k)$ to the previous day's upper bound
+$133{,}369.5$. The sum of these upper bounds is below $Y$ in
+each row.
+
+\needspace{11\baselineskip}
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & $k$ & Upper sum & $Y$ & May 2 gain & Through\\
+\midrule
+\tabrows{funding/conditions}
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:funding}\par
+{\small Table \thetable. Sufficient conditions for a positive gain
+on the full issue at \eqref{eq:terms}. May 2 entries are lower bounds
+rounded to three decimals. Each condition is applied separately.}
+\end{center}
+
+It remains to evaluate the return, since the exact $C$ path is
+unknown. On May 2 and 3, $C-k>U$ by the May 3 close, so use $U$.
+Through September 13 insert $\widehat C$ from \eqref{eq:early}
+in $\min(U,C-k)$. The resulting lower comparison is valid by
+Lemma~\ref{lem:cross} applied within each week, since the increasing
+concave return is composed with an increasing concave function.
+For September 14 use $m$. At \eqref{eq:terms} and $n=50{,}000$
+the smallest gains through the indicated dates exceed 3.4120,
+1.2608 and 1.6802, respectively.
+
+These dates give sufficient guarantees. For $V_0$, the schedule
+\emph{post} has a negative gain on every start after July 14.
+For $V_1$, schedule \emph{cover} has a negative gain on every
+start after August 4. Schedule \emph{early} meets both gross ceilings
+and has a positive gain for every start. Thus the sign is genuinely
+open beyond the latter dates. The exact transition within each
+remaining interval is unresolved.

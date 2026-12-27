@@ -168,11 +168,12 @@ def two_rows(p,later):
     for date0 in (jun,sep,nov):
         assert sum(new[d] for d in new if d<=date0)==sum(b[d] for d in b if d<=date0)
     p[-2:]=[sorted(r.items()) for r in (other,new)]
-def witness(tag,base):
+def witness(tag,base,model=None,within15="R"):
     base,mm=base
     bt=Counter()
     twins=tag in ('valley_later','valley_earlier')
-    row=load('ledgers','may1_100' if twins else tag);p=row['payments']
+    row=load('ledgers','may1_100' if twins else tag) if model is None else model
+    p=row['payments']
     if twins:two_rows(p,tag=='valley_later')
     assert len(p)==6113 and row['lag']==1 and row['timing']=='SM'
     vals,costs=[{j:r.copy() for j,r in book.items()}for book in base]
@@ -243,7 +244,7 @@ def witness(tag,base):
         near(sum(costs[k][d] for k in ids for d in range(-1,364)),total,D)
         near(sum(bb[k] for k in ids),q);near(sum(yy[k] for k in ids),z,D)
     for t,(_,a1,a2,*tab) in zip(qs,rows('quarter_maturity')):
-        near(mm[13,t,1]+xtra['R'][t],a1)
+        near(mm[13,t,1]+(sum(xtra[c][t] for c in within15) if t==qs[1] else 0),a1)
         near(mm[13,t,2],a2)
         for q,number in enumerate(tab):near(bt[t,13,q],number)
     for i,_,_,_,_,*tab in rows('annual_maturity'):
@@ -252,7 +253,7 @@ def witness(tag,base):
     for t,u in zip(qs,rows('quarterly')):
         near(sum(vals[i][t] for i in vals),u[1])
         near(amount[t],u[2])
-        near(xtra['S'][t]+xtra['V'][t],u[4]);near(xtra['F'][t],u[5])
+        near(sum(xtra[c][t] for c in 'SVR' if t!=qs[1] or c not in within15),u[4]);near(xtra['F'][t],u[5])
         near(sum(costs[i][d] for i in costs for d in range(-1,t)),u[6],D)
         near(sum(vals[i][d] for i in vals for d in range(t+1)),u[9],t+1)
         near(sum(amount[d] for d in range(t+1)),u[10],t-day('2023-03-13')+1)

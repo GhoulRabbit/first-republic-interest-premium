@@ -1,0 +1,95 @@
+\section{The value of naming the borrower}\label{sec:disclos}
+
+The two schedules in Proposition~\ref{prop:class} agree on national
+totals. One might hope to recover the decision from daily data
+for each Reserve Bank. The distinction between the two San Francisco
+borrowers remains consequential even with those extra observations.
+
+\begin{theorem}\label{thm:paired}
+For $J=S$ there exist schedules agreeing on daily balances and
+interest by Reserve Bank, every program loan and every reported
+maturity column for which the May 2 gains on the full issue are
+$-384.8963$ and $326.6335$ to four decimals at \eqref{eq:terms}.
+The same schedules give opposite signs on every start date for
+$\eta\in[0.987,1]$ with zero idle yield at 444.5 basis points.
+
+More generally, fix all loans except $V,R$, their payments through
+May 1 and their combined payments thereafter. Additional disclosures
+may fix $R$ on any selected business dates. Two schedules attain
+the resulting lower and upper gains simultaneously for every
+start, size, usable fraction and idle yield in Theorem~\ref{thm:front}.
+For a specified underlying schedule, the smallest possible maximum
+width after $k$ such disclosures is the length of a shortest path
+with $k+1$ edges.
+\end{theorem}
+
+\begin{proof}
+Both borrowers pay San Francisco at precisely the same rate from
+May 2. Leave the total on each day unchanged. In June both are in
+the special column. In September only $V$ remains. The cash
+allocations we consider therefore leave every required account
+unchanged, including the proposed daily district accounts.
+This argument concerns the Federal Reserve controls alone.
+A separate expense restriction on $V$ would no longer be invariant.
+
+Reserve one cent for the last payment on $R$. For a day $d$
+through September 15, let $W_d$ be cumulative payments on $V,R$
+after May 1 through $d$, excluding that reserved cent. Let $r_d$
+be the close of $R$ less one cent before September 15 and zero
+on September 15. Always include May 1 and September 15 as known
+endpoints. On a block between consecutive disclosures $s,e$ the
+least and greatest possible free balances on each date are
+\begin{align}
+ r^-_d&=\max\{r_e,r_s-(W_d-W_s)\},\notag\\
+ r^+_d&=\min\{r_s,r_e+W_e-W_d\},\qquad s<d<e .
+ \label{eq:greedy}
+\end{align}
+The first policy pays $R$ as early as possible in the block and
+the second pays it as late as possible. Assign the remaining
+payments to $V$. Its payments after September 15 are fixed and
+include its final cent. These two orders attain all the pointwise
+bounds simultaneously. Restoring the reserved cent gives the true
+balance in \eqref{eq:gain}. Every prefix is increasing in that balance.
+
+For the numerical example we fix the combined payments and the
+Signature row in \texttt{certs/pair.json}. The two orders without
+additional disclosures give the stated endpoints. The lower order
+loses even at $\eta=1$ and the higher order gains even at $\eta=0.987$
+on each date, as checked directly. At \eqref{eq:terms} the resulting
+difference on May 2 is 711.529793 to six decimals.
+
+For any $x\le y$, the difference
+$\min(q,y)-\min(q,x)$ is nonnegative and nondecreasing in $q$.
+Consequently the greatest width over all experiments occurs at
+the earliest start, $q=50{,}000$ and $a=0$. The price of the note
+cancels. Give the directed edge $s\to e$ the sum over $s<d<e$
+of the resulting daily differences from \eqref{eq:greedy}, in
+interest units. A disclosed day adds zero width. The values $r_s,r_e$
+are those of the specified underlying schedule. For any disclosure
+set the maximum width is exactly the sum of its consecutive edge
+costs. Conversely each path with $k+1$ edges selects $k$ intervening
+business dates. Minimizing the sum over paths proves the claim.
+The same construction works for the reference full issue by taking
+$q=49{,}400$ throughout.
+\end{proof}
+
+For a reproducible illustration, allocate $R$ in proportion to
+the available payments by taking, in cents,
+\[
+ r_d=r_{\mathrm{May}\,1}-
+ \left\lfloor \frac{W_d r_{\mathrm{May}\,1}}{W_{\mathrm{Sep}\,15}}
+ \right\rfloor .
+\]
+The decline never exceeds the available payments, even after
+rounding, since the unrounded proportion is at most one. This is
+a constructed schedule consistent with the reported accounts.
+Its June split is unknown to the observer. With zero disclosures
+the conditional width at the reference terms is 711.530.
+Publishing its July 3 balance brings this down to 55.563.
+Adding June 1 brings it to 24.779. By contrast, for a pair of dates
+chosen to protect \emph{all} issue sizes, the optimum uses May 26
+and July 3 and gives width 26.340. Five disclosures suffice to
+bring the maximum below ten million and eleven below one million.
+The dates minimize width conditional on the specified true balances.
+The calculation neither estimates those balances nor optimizes
+a release calendar before the regulator knows them.

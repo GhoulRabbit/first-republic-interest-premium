@@ -1,0 +1,181 @@
+\section{Staged issuance and the cost of choosing the wrong size}
+\label{sec:regret}
+
+\subsection{Irrevocable drawdowns at a fixed price}
+
+A receiver could seek approval for the full amount and draw on it
+only as needed. We allow any number of issues on business days
+from $t$ onward with total face at most 50,000. Each tranche has
+the same terms and remains outstanding through September 14.
+Undrawn amounts carry no cost. Let $q_d$ be cumulative usable
+proceeds. The allocation of Lemma~\ref{lem:priority} still works,
+since $q_d$ can only increase.
+
+\begin{proposition}\label{prop:stage}
+If $\eta>0$ and $a\le b_*/\eta\le539$, for each fixed repayment
+schedule an optimal policy with perfect foresight issues once
+at $t$ or issues nothing. At the reference terms with $J=R$,
+the best guarantee attainable even with perfect foresight and
+staged issuance exceeds that of the single issue $n_t$ in
+\eqref{eq:decision} by less than \$750,000 on every start date.
+\end{proposition}
+\begin{proof}
+Index usable dollars by their rank $z$ in the cumulative draw.
+On a given day a dollar at rank $z$ saves the rate on the
+corresponding loan, or earns $a$ if $z>R_d+F_d$. Its funding
+cost is $b_*/\eta$. While deployed it has a nonnegative margin.
+After it becomes idle it has a nonpositive margin and stays idle.
+Consequently any suffix of its stream of margins is worth at most
+the larger of zero and the value of the entire stream. This bound
+can be attained for all ranks together. Daily returns decrease weakly
+with rank, so the ranks with positive total margin form an initial
+interval. Issue this interval on day $t$.
+
+For the guarantee, evaluate any policy on the single adverse
+schedule $E$. Its value is at most $\max_n G_t(n;E)$ by the
+first part. The two outer bounds in \eqref{eq:decision} still
+apply and give the stated gap.
+\end{proof}
+
+\subsection{Minimizing the loss relative to perfect foresight}
+
+A good guarantee can be expensive when credit remains outstanding
+for longer. On schedule $T$ a full issue on May 2 earns 329.655.
+Choosing the face that protects the guarantee in Table~\ref{tab:optimal}
+earns 248.616, a difference of 81.039. A second decision criterion
+is the largest loss relative to what the receiver could have earned
+knowing the path. For a single issue chosen in advance, define
+\[
+  L_t(n)=\max_{X\in\mathcal L_R}
+           \left(\max_{0\le m\le50{,}000}G_t(m;X)-G_t(n;X)\right).
+\]
+By Proposition~\ref{prop:stage}, at the reference terms the inner
+maximum also allows all staged policies with perfect foresight.
+
+\begin{theorem}\label{thm:regret}
+At \eqref{eq:terms} with $J=R$, the minimum of $L_t$ on May 2
+lies between 19.2131 and 19.7061. A face of \$46,212,399,290
+attains the latter bound or less, while still guaranteeing a gain
+above 157.95. For every admissible start, the archive gives a face
+and a lower bound on the minimum. The maximum loss at the chosen
+face is within \$872,000 of that lower bound.
+\end{theorem}
+
+\needspace{15\baselineskip}
+\begin{center}
+\input{funding/policies}
+\begin{tikzpicture}[font=\small]
+\begin{scope}[x=.115cm,y=.0128cm]
+\draw (0,355)--(0,0)--(50,0);
+\foreach \x in {0,10,20,30,40,50}
+  \draw (\x,0)--++(0,-.09cm) node[below]{\x};
+\foreach \y in {100,200,300}
+  \draw (0,\y)--++(-.09cm,0) node[left]{\y};
+\draw[line width=.85pt] plot coordinates {\curveEGain};
+\draw[dashed,line width=.75pt] plot coordinates {\curveTGain};
+\draw[densely dotted] (36.71862348,0)--(36.71862348,177.700788);
+\fill (36.71862348,177.700788) circle (1.6pt);
+\node[above] at (38,180) {$E$};
+\node[above left] at (42,280) {$T$};
+\node at (25,386) {Gain (millions)};
+\end{scope}
+\begin{scope}[shift={(7.8cm,0cm)},x=.41cm,y=.05cm]
+\draw (0,91)--(0,0)--(14,0);
+\foreach \x in {36,40,44,48,50}
+  \draw ({\x-36},0)--++(0,-.09cm) node[below]{\x};
+\foreach \y in {20,40,60,80}
+  \draw (0,\y)--++(-.09cm,0) node[left]{\y};
+\begin{scope}[shift={(-36,0)}]
+\draw[line width=.85pt] plot coordinates {\curveELoss};
+\draw[dashed,line width=.75pt] plot coordinates {\curveTLoss};
+\draw[densely dotted] (46.21239929,0)--(46.21239929,19.489918);
+\fill (46.21239929,19.489918) circle (1.6pt);
+\node[above] at (49.3,34) {$E$};
+\node[above right] at (40,59) {$T$};
+\end{scope}
+\node at (7,99) {Loss relative to the optimum (millions)};
+\end{scope}
+\end{tikzpicture}\par
+{\small Issue face in billions of dollars}\par
+\refstepcounter{figure}\label{fig:policy}
+{\small Figure \thefigure. May 2 decisions at the reference terms.
+The solid and dashed lines are the feasible schedules $E$ and $T$.
+The dots mark the sizes selected for the two criteria.}
+\end{center}
+
+\begin{proof}
+For the lower bound retain just $E$ and $T$. Write their respective
+losses as $L_E(n)$ and $L_T(n)$. On $T$ the second prefix always
+exceeds 49,400. The return on usable cash is at least 566 before
+cost, so $L_T$ is decreasing. By concavity of the gain, $L_E$
+is nondecreasing from its own optimal face onwards.
+Take adjacent five-dollar faces $n_1<n_2$ on this latter interval
+near the crossing of the losses. Then
+\[
+            \min_n L_t(n)\ \ge\ \min\{L_E(n_1),L_T(n_2)\}.
+\]
+Indeed, the first bound applies for $n\ge n_1$ and the second for
+$n\le n_2$. The test faces are supplied as exact usable cents.
+
+For the upper bound fix the proposed face $n$ and its cash $q$.
+If the competing issue is larger, the difference of two truncated
+balances is nondecreasing in the underlying balance.
+The pointwise upper comparison $u$ bounds the resulting loss by
+$G_t(50{,}000;u)-G_t(n;u)$. Full issuance maximizes the comparison
+by the same argument as for $T$.
+
+If the competing issue is smaller, write its cash as $v\le q$.
+Each prefix $x$ reduces the funding cost difference by its weight
+times
+\[
+         r(x)=\min(q,x)-\min(v,x)=(\min(q,x)-v)_+ .
+\]
+This function is increasing but loses concavity at $v$.
+We need a new lower bound on the sum of these reductions.
+Use the pointwise floors before June 30 and on September 14.
+In the intervening weeks use the pointwise version of
+\eqref{eq:lowpath}, with the actual $C$ in place of $\widehat C$.
+For each component the argument is $C$ less a fixed shift.
+
+Here are the details for a week with $k$ retained closes before
+Wednesday. Use the Wednesday lower bound $L_w$ separately.
+The sum of the $k$ other closes is at least
+\[
+  \max\{ kL_w,\ 7(m_w-0.5)-(6-k)U_w-L_w-1\}.
+\]
+The last term allows for Wednesday's full rounding interval.
+Subtract the component shift from both endpoints and $k$ times
+the shift from this sum. We now have $k\le6$ entries in $[L,U]$
+with sum at least $s$, all with a common weight. Omit empty blocks.
+If $q\le L$, their contribution before the weight is $k(q-v)$.
+If $q\ge U$, it is at least $k(s/k-v)_+$ by convexity.
+
+Otherwise suppose $h$ entries reach $q$. Each contributes $q-v$.
+The others have mean at least
+$z_h=\max\{L,(s-hU)/(k-h)\}$ if $h<k$.
+Entries below $q$ have return $(x-v)_+$. Hence the contribution
+of the block is at least
+\begin{equation}\label{eq:ramp}
+   \min_{0\le h\le k}
+   \{ h(q-v)+(k-h)(z_h-v)_+\},
+\end{equation}
+dropping the second term for $h=k$ and omitting choices with
+$z_h>q$. We may minimize separately for each prefix and week,
+which only weakens a lower bound.
+
+To maximize the resulting upper bound on the loss, subtract the
+weighted reductions from $(\mathrm{Sep}\,15-t)b_*(q-v)/\eta$
+and divide by $D$. Between successive positive-part breakpoints
+the minimum in \eqref{eq:ramp} is concave in $v$, as a minimum of
+affine functions. The upper loss bound is therefore convex there.
+Evaluate it at zero, $q$ and all the intervening breakpoints.
+A common denominator of 60 suffices in cents for the chosen issues.
+This gives a finite check for every continuous competing face.
+
+On May 2 the two upper bounds, for a smaller and a larger issue,
+are 19.70602107 and 19.70602105 to eight decimals. The two-schedule
+lower bound is 19.21313952. The greatest difference between the
+larger upper bound and the lower bound is 0.87162113 to eight
+decimals, on June 6. The floor at the May 2 face follows directly
+from $G_t(n;\ell)$.
+\end{proof}

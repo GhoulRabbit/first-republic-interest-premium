@@ -14,41 +14,137 @@
 \newcommand{\usd}{\mathrm{USD}}
 \newcommand{\bp}{\mathrm{bp}}
 \newcommand{\one}{\mathbf{1}}
-\hypersetup{pdftitle={Recovering the interest premium on First Republic's emergency loans},pdfauthor={Zirun Nie}}
+\hypersetup{pdftitle={Early refinancing of First Republic's emergency loans},pdfauthor={Zirun Nie}}
 \setlength{\parskip}{6bp}
 \setlength{\parindent}{1.15em}
 \raggedbottom
 \widowpenalty=6500
 \clubpenalty=6500
 \AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\makeatletter
+\newcommand{\tabrows}[1]{\@@input #1.tex }
+\makeatother
 \begin{document}
 \begin{center}
-{\fontsize{19bp}{23bp}\selectfont\bfseries Recovering the interest premium\\ on First Republic's emergency loans\par}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Early refinancing of First Republic's\\ emergency loans\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 22 December 2026
+\vspace{3pt}Version 3.0, 27 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
-First Republic's emergency loans remained on one Federal Reserve ledger
-when they moved to a different line on another. The Fed discloses a
-100-basis-point surcharge. Can the accounts distinguish the rate from
-the day it began? We treat reported cumulative program revenue as
-interest through the preceding day and allow partial repayments on
-9,812 advances. With the rate withheld, exactly four pairs of start
-date and whole basis points fit the specified accounts. They are
-May 1 at 99, 100 or 101, and May 2 at 104. At the disclosed rate,
-the discount-window accounts put the start for First Republic's
-other surviving loan one day later. The implied incremental interest
-across three failures is between \$915.76 million and \$916.09 million.
-Even the exact path of daily totals would leave open which failure
-accounted for a majority, if any. We exhibit two allocations with
-identical daily totals and characterize the repayment calendars on
-which a ranking alone suffices to compute extreme allocations.
-The identification statements are conditional on the reporting rules.
-We give separate tests for conflicting disclosures.
+At the Federal Financing Bank's September 2023 rate of 4.445\%,
+\$14 billion is the largest whole-billion issue guaranteed to
+reduce interest on First Republic's surviving emergency loans
+for every business day of issuance from May 2 through September 14.
+We fix repayment resources, give idle cash zero return and allow
+81--100\% of face for prepayment. At the full \$50 billion face
+and 98.8\% usable proceeds, two schedules identical in daily balances
+and interest by Reserve Bank give May 2 gains of opposite sign,
+\$711.53 million apart. Under one June maturity assignment we bound
+both extremes to within \$858,000 for all 94 dates and all issue
+sizes up to \$50 billion. A \$36.72 billion issue on May 2 improves
+the full-issue guarantee by over \$34.7 million. Allowing a receiver to split issuance and foresee repayments
+raises the best guarantee over our single issue by less than
+\$750,000 on every start date. With a dated price tied to the five-year Treasury yield,
+the last start guaranteeing a gain on a full issue moves from July 3 to July 19.
 
-\section{Emergency borrowing across Federal Reserve accounts}
-On Wednesday, May 31, 2023, the Bank Term Funding Program (BTFP) had two published balances. The Federal Reserve's H.4.1 release put the figure at \$93.615 billion. Its report to Congress put it at \$107.376686 billion \cite{h41,may}. Kelly \cite{kelly} explained the difference. The Federal Deposit Insurance Corporation (FDIC) had become receiver for First Republic on May 1 \cite{fdic}. The Federal Reserve moved the surviving loans to \emph{Other credit extensions} in H.4.1. The program reports continued to count them.
+\section{The decision to refinance}\label{sec:decision}
+
+In September 2023 the Federal Financing Bank (FFB) purchased a
+\$50 billion note backed by cash flows from the sale of First
+Republic Bank. Its annual rate was 4.445\% \cite{ffb,treasury}.
+First Republic had failed on May 1. On the next day the receiver's
+surviving Federal Reserve loans cost between 5.39\% and 6\%.
+Moving the financing forward by four and a half months appears
+attractive. A note, however, incurs interest on its entire face.
+The receiver saves interest only on principal that would still
+have been outstanding.
+
+At the American Enterprise Institute in July 2024, Travis Hill
+proposed preparing these transactions for execution over a resolution
+weekend or within days of failure \cite[pp.~9--10]{hill}.
+At the Single Resolution Mechanism's tenth anniversary conference
+on October 15, 2025, he reported that the Federal Deposit Insurance
+Corporation (FDIC) was working with the FFB on a faster process
+\cite[pp.~6--7, notes 13--17]{hill25}.
+Huther \cite{huther} estimated up to \$2.5 billion in excess costs
+across the failures under a different funding mix, including the use
+of Deposit Insurance Fund assets. Our question is narrower. At a
+given funding rate, how much could the receiver have issued on each
+business day and still reduced accrued interest on the First Republic
+loans under \emph{every} repayment schedule consistent with the accounts?
+
+The choice of date matters for a reason that the final payment dates
+conceal. Consider a dollar of a note issued on September 14, the last
+day in our comparison. The last recorded payment on the discount
+advance falls on September 15. The final payment could have been
+one cent. The two program loans have to account for at least
+\$11.2755 billion at the end of September. Their interest alone pays
+for a \$14 billion note for the day, including its idle portion.
+We construct a schedule in which all three loans together fail to
+pay for \$15 billion. The same schedule respects even the additional
+gross interest ceilings we examine below.
+
+For the full issue, the answer depends on a different piece of
+information. The June Federal Reserve statements put \$109.128 billion
+of discount credit in a special maturity column. They do not name
+the borrowers in that column. If it contains Signature and Silicon
+Valley, the remaining column forces at least \$43.926 billion of
+First Republic credit to survive through June. Under this assignment
+a May 2 issue of \$50 billion guarantees a gain between \$141.43
+million and \$142.28 million. A smaller issue increases the guarantee
+to at least \$176.98 million. A different objective, minimizing
+the largest loss relative to the best choice in hindsight, gives
+a near-optimal face of \$46.21 billion on the same date. If First Republic trades places with
+Signature in the June classification, even complete knowledge of
+daily aggregates can leave the sign open. We also examine what one
+can learn from the receivers' operating statements without making
+either assignment. If Silicon Valley's interest after transfer
+falls within its reported expense line, a full issue guarantees
+a gain through July 7 at the reference terms.
+
+The method has two parts. We first rank outstanding dollars by the
+cost of carrying them. This turns all issue sizes into a single
+family of truncated balances. We then order repayment schedules.
+Filling early dates first in each reporting week gives a lower bound
+for every start date, including a start in the middle of a week.
+A related ordering works when all that is known about one borrower's
+share is a bound on cumulative interest. Two explicit schedules let
+us measure the precision lost in the first construction. The maximum
+error is under \$858,000 for the lower endpoint and under \$785,000
+for the upper endpoint, simultaneously for all issue sizes and idle
+rates in our model. The schedules allocate principal in whole cents
+across the loan files. The proof of the error bounds uses no solver
+tolerance.
+
+Repricing each draw at a fixed spread to the Treasury five-year
+par yield moves the last guaranteed full-issue date from July 3
+to July 19 in the baseline classification. We also solve for
+the timing and size of multiple draws along that price path.
+
+We study a short interval of contractual accruals. We take the actual
+coupon as an experimental price, vary the usable amount separately,
+and stop the comparison at the actual issue date. Neither the supply
+of earlier financing at that price nor the feasibility of earlier
+closing is assumed as a historical fact. The experiment isolates
+one component of cost. Guarantee arrangements, execution costs,
+interest earned after September 14 and the ultimate loss of the
+Deposit Insurance Fund have different cash flows.
+
+Sections~\ref{sec:accounts}--\ref{sec:inputs} give the accounts,
+the policy and the June identification problem.
+Sections~\ref{sec:frontier}--\ref{sec:disclos} establish the bounds
+and evaluate issuance. Sections~\ref{sec:rate}--\ref{sec:limits}
+supply the underlying interest reconciliation and its checks.
+These sections retain the earlier comparison at unchanged principal
+\cite{secondversion}. The distinction matters. Adding 100 basis points
+to an existing balance produces a charge proportional to its size.
+Replacing it with a fixed issue creates a cost even on the day
+the original balance disappears.
+
+\subsection{Two records of the same loans}
+
+On Wednesday, May 31, 2023, the Bank Term Funding Program (BTFP) had two published balances. The Federal Reserve's H.4.1 release put the figure at \$93.615 billion. Its report to Congress put it at \$107.376686 billion \cite{h41,may}. Kelly \cite{kelly} explained the difference. The FDIC had become receiver for First Republic on May 1 \cite{fdic}. The Federal Reserve moved the surviving loans to \emph{Other credit extensions} in H.4.1. The program reports continued to count them.
 
 The loan file released later identifies two relevant advances. One began on March 15 at 4.39\% for \$5.723 billion. The other began on April 5 at 4.66\% for \$8,121,140,619.78. Both show November 30 as their final repayment date. Keeping their entire principal outstanding from May 1 through November 29, a span of 213 days, would put the extra charge at
 \[
@@ -59,7 +155,7 @@ Already on May 31, the difference between the two ledgers, allowing for both rou
 
 There is a second difficulty. The published rates in the transaction file are the initial rates. The Board separately reports that the loans in receivership accrued an additional 100 basis points until final repayment \cite{other}. Nelson, Parkinson, Plassman and Rosa \cite{nelson} emphasize the missing change of rate and obligor in the transaction data and discuss the collateral behind the loans. We use the FDIC closing date and the Board's classification. The numerical rate is known throughout this retrospective study. We remove it from the restrictions in one calculation to test the information content of the public accounts.
 
-Our question concerns the price charged on principal that remained outstanding. Arseneau, Klee, Kotidis and Siemer \cite{feds} document the scale of borrowing, the frequency of refinancing and the terms of the program. The distinction between an origination and an increment to outstanding credit matters just as much on the repayment side. When partial payments are missing on thousands of advances, a difference in aggregate interest could reflect which loans stayed outstanding. Inferring a rate on two loans requires allowing all the others to change their repayment dates within the evidence.
+Arseneau, Klee, Kotidis and Siemer \cite{feds} document the scale of borrowing, the frequency of refinancing and the terms of the program. The distinction between an origination and an increment to outstanding credit matters just as much on the repayment side. When partial payments are missing on thousands of advances, a difference in aggregate interest could reflect which loans stayed outstanding. Inferring a rate on two loans requires allowing all the others to change their repayment dates within the evidence.
 
 The same bank also borrowed at the discount window. Its last two
 window balances going into the weekend of April 29 were \$60.9 billion
@@ -69,25 +165,12 @@ to the extra interest. Changing the day the surcharge starts on the
 surviving amount can change the bill by more than \$1.3 million.
 The date question is economically meaningful even when the rate is public.
 
-The objective of this paper is to establish what a reconciliation can
-recover and where it stops. Three features of the data make this possible.
-First, quarterly \emph{average} program credit and weekly averages on
-the original line measure different sums of daily balances. Second, a
-change in the primary credit rate occurs at a boundary of the Fed's
-reporting week. A change of reference rate then puts a short block of
-missing dates under the control of a long accounting period. Third,
-two large borrowers pay the same floating rate to the same Reserve Bank.
-Reassigning their repayments can preserve the earnings of every
-Reserve Bank, even with separate maturity tables.
-
-Hill \cite{hill} put the extra interest from the three failures at
-roughly \$1 billion. We bound the contractual increment on the
-outstanding principal, holding repayment behavior fixed. How much the
-FDIC might have saved with a different source of funds is a separate
-counterfactual. The construction also gives a way to assess the
-information value of publishing additional balances. An extra aggregate
-can be enough to exclude a rate. Even publishing every day's aggregate
-can fail to identify who paid the most.
+Hill \cite{hill} put the extra interest from all three failures at
+roughly \$1 billion. Under the accounting conventions in the next
+section, we find \$915.76--916.09 million. At First Republic we
+place the first premium day on May 1 for the two program loans
+and May 2 for the surviving window loan. These prices and dates
+supply the baseline for early refinancing.
 
 \section{Principal balances and transfers}\label{sec:accounts}
 \subsection{Federal Reserve reporting systems}
@@ -283,7 +366,7 @@ The regular window and program loans still outstanding are classified
 by calendar days to original maturity, with boundaries at 15, 90 and
 365 days. There are two additional conventions for transferred balances.
 We assign the BTFP \emph{performing and past due} amounts in June
-and September to $F$, giving $13{,}761$ and $11{,}276$. We assign
+and September to $F$, giving $13{,}761$ and $11{,}276$. In the baseline assignment we put
 the corresponding window amounts $180{,}100$, $109{,}128$ and
 $70{,}608$ to $S+V$ at the three dates. The remaining transferred
 window balance in June goes into the within-15-day column. This last
@@ -303,7 +386,20 @@ schedules describe the public aggregates. They make no claims about
 intraday activity, continuous collateral sufficiency or the identities
 of customers who ultimately bore a loss.
 
+\input{financing}
+\input{frontier}
+\input{decisions}
+\input{repricing}
+\input{expenses}
+\input{disclosures}
+
 \section{Joint identification of rates and effective dates}\label{sec:rate}
+
+We now supply the reconciliation used in the financing experiment.
+For the schedules in the remaining sections use the baseline
+assignment $J=R$. The exclusion proofs and the dollar bounds below
+apply to all the alternative June assignments, since they use no
+borrower-specific assignment of the June window column. Only the exhibited schedules specify it.
 
 \begin{theorem}\label{thm:rates}
 Use the accounts, calendar and bands of Section~\ref{sec:accounts}.
@@ -418,7 +514,7 @@ The last column makes the asymmetry of the evidence visible.
 Distinguishing May 1 from May 2 at the published rate tolerates a
 much larger disturbance than excluding 102 on May 1.
 
-\needspace{13\baselineskip}
+\Needspace{12\baselineskip}
 \subsection{Four feasible account reconstructions}
 
 \begin{center}
@@ -876,8 +972,35 @@ local codes. We used linear programs to find candidates. The results
 use the candidates as finite certificates, so they can be reproduced
 with integer and rational arithmetic in the Python standard library.
 
-The main program \texttt{reproduce.py} checks the five exclusions,
-the three window dates, both dollar bounds and every repayment table.
+The financing calculations in \texttt{funding\_verify.py} replay
+fifteen schedules, verify the endpoint inequalities at every knot,
+and compute the guaranteed amounts and gains for 94 dates.
+The independent calculations in \texttt{funding\_audit.py} share the
+certificate decoder, use a separate loan repayment engine, allocate
+principal directly by priority, and search the entire finite set of
+breaks in the size objective. The two calculations agree on the
+valuations of every schedule, the uniform bounds and the optimal
+size checks for $J=R$. The program \texttt{disclosure.py} computes
+the disclosure dates and checks every choice of up to two
+dates by enumeration. The programs \texttt{regret.py} and
+\texttt{policy\_audit.py} separately verify the bounds on the
+loss relative to perfect foresight, including the maximization over
+all competing sizes. For the dated coupons, \texttt{staged.py}
+solves the two timing problems both by ranking dollars and by
+backward recursion in outstanding cash. The program \texttt{dated\_audit.py}
+values the released draw lists directly and verifies the bounds by
+differencing payoffs at adjacent cash levels. We reproduced the
+five-year yields from Treasury's CSV and XML files on all 95 dates.
+Separate programs generate the four financing tables and plot
+both schedules at their breakpoints. The final test compares
+numbers in the source text with the reconstructed accounts. In
+particular it checks the individual September 14 balances and
+the two yield calculations in Theorem~\ref{thm:size}.
+The archive includes directions
+for re-extracting the Federal Reserve, FDIC, Treasury and FFB data.
+
+For the earlier reconciliation \texttt{reproduce.py} checks the five exclusions,
+the three window dates, both dollar bounds and the original repayment tables.
 The separate program \texttt{crosscheck.py} reads the same inputs and
 payment files with its own date, allocation and interest routines.
 It checks the schedules including the maturity columns, with no
@@ -1126,9 +1249,62 @@ edge. The step from local agreement to a common terminal table is the
 terminating case of the confluence argument of Newman \cite{newman}.
 
 \section*{Acknowledgment}
-I proposed a program of empirical finance research with public data and requested a deeper study of the original question. Astra, an AI assistant from OpenAI, selected the question, identified the reporting distinction, assembled the data, developed the arguments and proofs, wrote and ran the searches and both verification programs, and drafted the paper and its revision. Kelly's explanation of the balance difference and the Board's account of the surcharge motivated the initial study. Hill gives a useful benchmark for the comparison across the three failures.
+
+I proposed a program of empirical finance research with public data
+and requested reproducible tests of the results. I chose to revisit
+existing studies when a stronger research question could be answered.
+That choice led to the extension of the original interest reconciliation
+to refinancing decisions. Astra, an AI assistant from OpenAI, selected
+the First Republic case and Hill's proposal, developed the proofs,
+assembled the public inputs and payment schedules, wrote and ran the
+search and verification programs, and drafted and revised the paper.
+Kelly's account of the reporting difference and the Board's disclosure
+of the surcharge motivated the original study.
 
 \begin{thebibliography}{99}
+\bibitem{ffb}
+Federal Financing Bank.
+\href{https://ffb.treasury.gov/assets/files/Monthly_Activity_Report_2023_October.pdf}{September 2023 activity}.
+Monthly report, file labeled October 2023, PDF p.~4.
+Government-guaranteed lending, FDIC 2023-G1 Trust.
+\bibitem{par}
+U.S. Department of the Treasury.
+\href{https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2023}{Daily Treasury par yield curve rates}.
+Five-year par yield, May 2 through September 15, 2023.
+The replication files contain the annual CSV and XML source addresses.
+\bibitem{treasury}
+J.~L. Yellen and S.~D. Young.
+\href{https://home.treasury.gov/news/press-releases/jy1829}{Joint statement on budget results for fiscal year 2023}.
+U.S. Department of the Treasury and Office of Management and Budget,
+October 20, 2023, section on FDIC outlays.
+\bibitem{hill25}
+T. Hill.
+\href{https://www.fdic.gov/fdic-acting-chairman-hill-srb-speech-final.pdf}{Resolution readiness and lessons learned from recent large bank failures}.
+Single Resolution Board, October 15, 2025, pp.~6--7, notes 13--17.
+\bibitem{huther}
+J. Huther.
+\href{https://bankingjournal.aba.com/2024/03/the-fdics-unusual-loan-from-the-federal-reserve/}{The FDIC's unusual loan from the Federal Reserve}.
+\emph{ABA Banking Journal}, March 5, 2024.
+\bibitem{signature}
+Federal Deposit Insurance Corporation.
+\href{https://www.fdic.gov/system/files/2024-08/10541-6-30-2024-income-statement.pdf}{Signature Bridge Bank, fund 10541, statement of operations}.
+June 30, 2024, p.~1 and note 1.
+\bibitem{svb}
+Federal Deposit Insurance Corporation.
+\href{https://www.fdic.gov/system/files/2024-08/10542-6-30-2024-income-statement.pdf}{Silicon Valley Bridge Bank, fund 10542, statement of operations}.
+June 30, 2024, p.~1 and note 1.
+\bibitem{firstrep}
+Federal Deposit Insurance Corporation.
+\href{https://www.fdic.gov/system/files/2024-08/10543-6-30-2024-income-statement.pdf}{First Republic Bank, fund 10543, statement of operations}.
+June 30, 2024, p.~1 and note 1.
+\bibitem{ohlin}
+J. Ohlin.
+\href{https://doi.org/10.1017/S0515036100008102}{On a class of measures of dispersion with application to optimal reinsurance}.
+\emph{ASTIN Bulletin} 5 (1969), 249--266.
+\bibitem{secondversion}
+Z. Nie.
+\href{https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v2.0}{Recovering the interest premium on First Republic's emergency loans}.
+Version 2.0, December 22, 2026. Preprint and replication materials.
 \bibitem{feds}
 D.~M. Arseneau, E. Klee, A. Kotidis and M. Siemer.
 \href{https://doi.org/10.17016/FEDS.2025.099}{The Federal Reserve's response to the 2023 banking turmoil: The Bank Term Funding Program}.
@@ -1188,11 +1364,11 @@ Bank Policy Institute, April 1, 2025, section on First Republic Bank.
 \bibitem{hill}
 T. Hill.
 \href{https://www.fdic.gov/reflections-bank-regulatory-and-resolution-issues-vc-hill}{Reflections on bank regulatory and resolution issues}.
-Remarks at the American Enterprise Institute, July 24, 2024, p.~10 and note 56.
+Remarks at the American Enterprise Institute, July 24, 2024, pp.~9--10 and note 56.
 \bibitem{fdicannual}
 Federal Deposit Insurance Corporation.
 \href{https://www.fdic.gov/system/files/2024-07/2023-arfinal.pdf}{2023 Annual Report}.
-Resolutions of Signature Bank and Silicon Valley Bank, p.~83.
+Resolutions of Signature Bank and Silicon Valley Bank, p.~83, and First Republic securitization, p.~141.
 \bibitem{dw}
 Board of Governors.
 \href{https://www.federalreserve.gov/regreform/discount-window.htm}{Discount window lending}.

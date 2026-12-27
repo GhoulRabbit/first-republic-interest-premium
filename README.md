@@ -1,38 +1,50 @@
-# Recovering the interest premium on First Republic's emergency loans
+# Early refinancing of First Republic's emergency loans
 
-Zirun Nie, Qiuzhen College, Tsinghua University. Version 2.0, 22 December 2026.
+Zirun Nie, Qiuzhen College, Tsinghua University. Version 3.0, 27 December 2026. First version 16 December 2026.
 
-[Paper](paper.pdf) · [TeX](paper.tex) · [Research page](https://ghoulrabbit.github.io/first-republic-interest-premium/) · [Current release](https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v2.0) · [First release](https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v1.0) · [Citation](CITATION.cff)
+[Paper (PDF)](paper.pdf) · [TeX](paper.tex) · [Replication](REPLICATION.md) · [Run record](REPRODUCED_V3.txt) · [Citation](CITATION.cff)
 
-## Emergency loan surcharges and accrued interest
+[Research page](https://ghoulrabbit.github.io/first-republic-interest-premium/) · [v1.0](https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v1.0) · [v2.0](https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v2.0) · [v3.0](https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v3.0)
 
-When did the surcharge start on First Republic’s emergency loans? How much extra interest accrued across the three failures?
+## Timing and size of a fixed-rate issue
 
-At the disclosed 100 basis points, the specified ledgers put First Republic’s program and discount-window starts one day apart. The implied contractual increment across three failures is $915.76–916.09 million. Even daily totals admit two allocations in which Silicon Valley’s share moves from 49.13% to 55.91%.
+How much could the FDIC have saved by refinancing First Republic’s Federal Reserve loans earlier, and how much could it have borrowed without losing money on idle proceeds?
 
-The calculation treats congressional program receipts as interest through the preceding day and specifies how transferred loans enter the maturity tables. With the rate withheld, the feasible whole-basis-point combinations are May 1 at 99, 100 or 101 and May 2 at 104. These dates describe the accounting model. The schedules are constructed examples. The legal amendment dates and the economic loss to the Deposit Insurance Fund are separate questions.
+At the September 2023 Federal Financing Bank rate, $14 billion is the largest whole-billion issue guaranteed to cut interest on First Republic’s emergency loans across 94 start dates. The experiment holds repayment resources fixed, assumes 81–100% of face is available and gives idle proceeds zero yield.
 
-The Federal Reserve discloses the 100 bp rate. Kelly explained the reporting difference. Hill put the extra interest across the failures at roughly $1 billion. This study asks how precisely daily accounting can pin down the dates, aggregate amount and attribution. It reports separate tests of a conflicting payoff footnote and two income-rounding conventions.
+Travis Hill proposed arranging financing within days of a bank failure in his July 2024 remarks at the American Enterprise Institute. At the Single Resolution Mechanism’s tenth anniversary conference on October 15, 2025, he reported work on a faster process with the Federal Financing Bank. Jeff Huther’s earlier comparison considered a different mix of funding sources across failures. See [the 2025 address, pp. 6–7, notes 13–17](https://www.fdic.gov/fdic-acting-chairman-hill-srb-speech-final.pdf#page=6) and [the earlier industry estimate](https://bankingjournal.aba.com/2024/03/the-fdics-unusual-loan-from-the-federal-reserve/).
 
-The appendix characterizes the permitted dates for which a priority ranking determines the optimum for every reward with increasing differences. The test excludes three types of submatrices and gives an algorithm for interval calendars.
+At 4.445% with 98.8% of face usable, two schedules identical in daily balances and interest by Reserve Bank give May 2 gains $711.53 million apart with opposite signs on a $50 billion issue. The repayment schedules are constructed examples consistent with the stated accounts.
 
-## 第一共和银行的利息加收日与三家银行的还款分摊
+Assigning First Republic’s June discount advance to the within-15-day column gives an error under $858,000 for each extreme over all dates and sizes up to $50 billion. On May 2 a $36.72 billion issue improves the guaranteed gain by over $34.7 million. Allowing staged issues and perfect foresight can improve the guarantee over the proposed single issue by less than $750,000 on every date. The separate criterion of minimizing the largest loss relative to hindsight gives a near-optimal May 2 face of $46.21 billion.
 
-联储给第一共和银行加收的利息从哪天开始算？知道三家倒闭银行每天合计还了多少，能算出各自的份额吗？
+Under the same June assignment, pricing each tranche half a basis point below the five-year Treasury par yield moves the last guaranteed full-issue date from July 3 to July 19. Beginning on May 2, a single draw on May 4 guarantees over $351.08 million in savings under this pricing rule. This calculation uses the full sequence of yields in choosing dates.
 
-按文中计息和贷款分类假设，第一共和银行两类贷款的加息起点相差一天。三家合计加息约 9.16 亿美元。即使每天还款总额完全相同，硅谷银行的份额也可从 49.13% 变为 55.91%。 隐去已公布的利率后，BTFP 两笔贷款的整数基点与起算日恰有四组可行组合。每组都有按美分分配的还款表。
+The comparison ends before the September 15 payments. The observed coupon and a Treasury disbursement calibrate a fixed-price experiment. An earlier offer and the amount available for prepayment are unobserved. The gain measures contractual accruals and excludes execution costs, guarantee fees and later funding costs.
 
-## Replication
+The earlier study, Recovering the interest premium on First Republic’s emergency loans, is retained. At the disclosed 100 basis points the accounts put the program and discount-window start dates one day apart. The three failures add $915.76–916.09 million of interest under the stated recognition rules.
 
-Run the following commands with Python 3.12, the standard library and assertions enabled. No online connection or optimizer is needed.
+## 第一共和银行提前再融资的时机与规模
 
-    python -B -S reproduce.py --full --write
-    python -B -S crosscheck.py
+第一共和银行被接管后，提前发行票据偿还美联储贷款，发多少最合适？Travis Hill 在 2024 年 7 月的报告中建议把证券化提前到银行倒闭后几天内，2025 年 10 月又在欧洲单一处置机制十周年会议上介绍推进情况。本文按 2023 年 9 月的年利率 4.445% 比较 94 个起始日。固定还款资源、可用资金为票面额的 81% 到 100%、闲置资金收益为零时，若按十亿美元为单位选择发行额，能让所有起始日都省息的最大金额是 140 亿美元。
 
-[Methods and data sources](REPLICATION.md) · [Results](cases.csv) · [Run record](REPRODUCED.txt) · [File hashes](SHA256SUMS)
+当可用比例取 98.8%，把第一共和银行的六月贴现贷款计入十五天以内一栏时，5 月 2 日把发行额从 500 亿美元降到约 367 亿美元，省息的保底值就提高了 3470 多万美元。若改为尽量缩小与事后最优选择的差距，接近最优的发行额约为 462 亿美元。改用随五年期美债收益率变动的假设利率，整笔发行仍保证省息的最后日期从 7 月 3 日推迟至 7 月 19 日。计算止于 9 月 14 日。还款安排按公开账目构造，提前融资的实际报价未知。
 
-I proposed the research program and requested the revision. Astra, an AI assistant from OpenAI, selected the question, developed the arguments, assembled and checked the public data, wrote and ran both implementations, and drafted and revised the paper.
+## Evidence and replication
+
+[94 dates](funding/frontier.csv) · [Dated coupons](funding/repriced.csv) · [Issue schedules](funding/draws.csv) · [Regret bounds](funding/regret.csv) · [15 schedules](funding/witnesses.csv) · [Disclosure dates](funding/disclosure.csv) · [Earlier comparisons](cases.csv) · [Checksums](SHA256SUMS)
+
+[Hill 2024, pp. 9–10](https://www.fdic.gov/reflections-bank-regulatory-and-resolution-issues-vc-hill) · [Hill 2025, pp. 6–7, notes 13–17](https://www.fdic.gov/fdic-acting-chairman-hill-srb-speech-final.pdf#page=6) · [Huther 2024](https://bankingjournal.aba.com/2024/03/the-fdics-unusual-loan-from-the-federal-reserve/) · [FFB, p. 4](https://ffb.treasury.gov/assets/files/Monthly_Activity_Report_2023_October.pdf#page=4) · [Treasury](https://home.treasury.gov/news/press-releases/jy1829) · [Treasury yields](funding/par.csv) · [Source manifest](funding/sources.csv)
+
+Python 3.12 with assertions enabled and the standard library is sufficient for the offline replication. The first command covers the financing extension and the earlier study. The second re-creates the generated tables and plot for the extension.
+
+    python -B -S replay_v3.py --baseline
+    python -B -S replay_v3.py --write
+
+## Acknowledgment
+
+I proposed a program of empirical finance research with public data, requested reproducible tests and chose to revisit earlier papers when a stronger question could be answered. Astra, an AI assistant from OpenAI, selected the First Republic case and the refinancing experiment, developed and verified the proofs, assembled the inputs, wrote and ran the programs, and drafted and revised the paper.
 
 ## Citation
 
-Zirun Nie. Recovering the interest premium on First Republic's emergency loans. Preprint, version 2.0, 22 December 2026. https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v2.0
+Zirun Nie. Early refinancing of First Republic's emergency loans. Preprint, version 3.0, 27 December 2026. https://github.com/GhoulRabbit/first-republic-interest-premium/tree/v3.0

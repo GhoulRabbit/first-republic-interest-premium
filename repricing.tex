@@ -1,0 +1,78 @@
+\subsection{A dated price for each draw}\label{sec:dated}
+
+The calculation at a common price leaves out the movement in
+interest rates during the summer. On May 2 the Treasury five-year
+par yield was 3.46\%. On May 4 it was 3.29\%, and on September 15
+it was 4.45\% \cite{par}. The FFB coupon was half a basis point
+below the last number. To measure sensitivity to the price path,
+let each new tranche lock in
+\begin{equation}\label{eq:repricing}
+        b_d=444.5+y_d-y_{\rm Sep\,15}
+\end{equation}
+through September 14, with $y_d$ the Treasury five-year par yield
+in basis points. Use $\eta=0.988$ and $a=0$. The term is close to
+the maturity of the September note. We use the same tenor at every
+date to isolate movements in a single public series. The fixed
+spread specifies an experiment. Earlier FFB offers are unobserved. In the timing
+comparison we allow knowledge of the entire price sequence.
+
+\begin{theorem}\label{thm:repricing}
+For $J=R$ under \eqref{eq:repricing}, immediate full issuance
+guarantees a gain for every start through July 19. Both signs
+are possible on each later date. If the first possible date is
+May 2, a single issue on May 4 guarantees at least 351.0865.
+No staged policy, even with perfect knowledge of repayments,
+guarantees more than 351.8224. For every first possible date we
+give a predetermined issue schedule within \$761,000 of the best
+such guarantee.
+\end{theorem}
+
+\begin{proof}
+In \eqref{eq:gain} replace $q$ by cumulative cash $q_d$ in the
+benefit terms. The total funding cost multiplied by $D$ becomes
+\[
+       \sum_{d=t}^{\rm Sep\,14}
+           (\mathrm{Sep}\,15-d)\frac{b_d}{\eta}(q_d-q_{d-1}),
+          \qquad q_{t-1}=0 .
+\]
+A predetermined nondecreasing cash path still admits the lower
+comparison $\ell$. Indeed, for any fixed shift $c$, the right
+slope in $C$ of $\min(q_d,C-c)$ is $\one\{C-c<q_d\}$,
+nondecreasing in the date within the week. Lemma~\ref{lem:cross}
+therefore still applies. An upper bound follows by optimizing
+for $E$ alone.
+
+To optimize either comparison, divide $[0,49{,}400]$ at every
+prefix balance in the interval. On each open subinterval the
+marginal return of a dollar of usable cash is constant in its
+rank $z$ on any given day $h$. Denote that return in basis
+points by $r_h(z)$. For each subinterval choose the earliest
+business date $d\ge t$ maximizing
+\[
+       \sum_{h=d}^{\rm Sep\,14}r_h(z)
+         -(\mathrm{Sep}\,15-d)b_d/\eta .
+\]
+Include September 15 as the choice to abstain with value zero.
+For $d<e$ the advantage of $d$ over $e$ is nonincreasing in
+rank, since each $r_h$ has that property. The maximizing dates
+are thus nondecreasing in rank. The separate choices implement
+one admissible sequence of issues and attain the integral of
+the pointwise maxima. An independent recursion over the same
+cumulative cash levels verifies the two optima. Round the
+cumulative face of the lower solution to five-dollar multiples
+and re-evaluate the resulting schedule.
+
+The least lower bound for a full immediate issue through July 19
+exceeds 1.1539. Thereafter the largest gain on $E$ is below
+$-4.2420$, while $T$ gives a gain above 2.62 throughout.
+For the timing comparison, the largest difference between
+the upper optimum and the rounded policy's lower bound is
+0.76017931 to eight decimals, on May 5.
+
+For a May 2 start the lower solution issues \$45,799,257,760
+on May 4. Even the best immediate May 2 issue has a guarantee
+of at most 329.6686. In 22 of the 94 comparisons the chosen
+policy strictly improves on the upper bound for immediate
+issuance. Only two chosen schedules split the issue. The benefits
+of flexibility here come mainly from the choice of date.
+\end{proof}

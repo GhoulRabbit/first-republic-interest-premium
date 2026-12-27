@@ -42,7 +42,7 @@ def within(x,y,multiple=1):
     assert 2*abs(x-y*multiple*K)<=multiple*K,(x/K/multiple,y)
 def monthly(x,y):
     assert abs(x-y*100)<=50000,(x,y)
-def recheck(rec,folder=Path('ledgers')):
+def recheck(rec,folder=Path('ledgers'),near='R'):
     assert rec['timing']=='SM' and rec['lag']==1 and rec['regional'] is True
     bps=rec['rate']; delay=rec.get('delay',0)
     assert type(bps)==int and ((99<=bps<=101 and delay==0) or (bps==104 and delay==1))
@@ -90,7 +90,7 @@ def recheck(rec,folder=Path('ledgers')):
                 hf['F'][d]+=b
                 fc['F']+=b*add
         assert b==pay[a.f]
-    check_maturities(breakdown,cashfile,hf)
+    check_maturities(breakdown,cashfile,hf,near)
     assert len(seen)==len(loans)
     assert ties==0,ties
     stock=[ledger[d]-x*100 for d,x,_ in reports]
@@ -122,7 +122,7 @@ def recheck(rec,folder=Path('ledgers')):
         avgs.append((F(ed,n*K),F(eb,nb*K)))
         if k:
             within(hf['F'][h],bf_acct[k])
-            within(hf['S'][h]+hf['V'][h],109128 if k==1 else 70608)
+            within(sum(hf[c][h] for c in 'SVR' if k!=1 or c not in near),109128 if k==1 else 70608)
             leftovers.append(tuple(F(hf[c][h],K) for c in 'SVRF'))
     fc['FR']=fc['F']+fc['R']
     fc['total']=fc['S']+fc['V']+fc['FR']

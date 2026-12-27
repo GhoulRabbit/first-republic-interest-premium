@@ -1,7 +1,7 @@
 """Check quarterly and district maturity columns directly against repayments.
 
 The original due date determines an ordinary row's bucket.  Transferred
-program credits and S,V use the first bucket.  R uses the within-15-day
+program credits and S,V use the first bucket.  By default, R uses the within-15-day
 bucket on June 30 as a feasible assignment, discussed in the text.
 """
 from benchmark import *
@@ -37,7 +37,9 @@ def program_row(a,i,pay,b):
         if q==3:
             assert w<3
             b[q,i,w]+=z
-def check_maturities(b,cashfile,h):
+def check_maturities(b,cashfile,h,near='R'):
+    # The funding experiment tests other entire-row assignments in June.
+    assert near in ('R','S','SR')
     disc=Counter()
     sub={int(j):v for j,v in json.loads(cashfile.read_bytes()).items()}
     for j,a in enumerate(ordinary):
@@ -51,10 +53,10 @@ def check_maturities(b,cashfile,h):
                 val=sum(v for d,v in moves if d>t)
                 disc[q,13,z]+=val
                 if q>=3:disc[q,a.district,z]+=val
-    disc[1,13,0]+=h['R'][dates[1]]
+    disc[1,13,0]+=sum(h[c][dates[1]] for c in near)
     for k,x in enumerate(quarters):
         close(h['F'][dates[k]],(0,13761,11276)[k])
-        close(h['S'][dates[k]]+h['V'][dates[k]],(180100,109128,70608)[k])
+        close(sum(h[c][dates[k]] for c in 'SVR' if k!=1 or c not in near),(180100,109128,70608)[k])
         for z,num in enumerate(x[1:3]):close(disc[k,13,z],num)
         for z,num in enumerate(x[3:]):close(b[k,13,z],num)
     for i,*x in years:
