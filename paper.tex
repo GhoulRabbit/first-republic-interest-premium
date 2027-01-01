@@ -29,24 +29,25 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries Early refinancing of First Republic's\\ emergency loans\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 3.0, 27 December 2026
+\vspace{3pt}Version 4.0, 1 January 2027
 \end{center}
 \noindent\textbf{Abstract.}
-At the Federal Financing Bank's September 2023 rate of 4.445\%,
-\$14 billion is the largest whole-billion issue guaranteed to
-reduce interest on First Republic's surviving emergency loans
-for every business day of issuance from May 2 through September 14.
-We fix repayment resources, give idle cash zero return and allow
-81--100\% of face for prepayment. At the full \$50 billion face
-and 98.8\% usable proceeds, two schedules identical in daily balances
-and interest by Reserve Bank give May 2 gains of opposite sign,
-\$711.53 million apart. Under one June maturity assignment we bound
-both extremes to within \$858,000 for all 94 dates and all issue
-sizes up to \$50 billion. A \$36.72 billion issue on May 2 improves
-the full-issue guarantee by over \$34.7 million. Allowing a receiver to split issuance and foresee repayments
-raises the best guarantee over our single issue by less than
-\$750,000 on every start date. With a dated price tied to the five-year Treasury yield,
-the last start guaranteeing a gain on a full issue moves from July 3 to July 19.
+A receiver who can return to the market faces less risk from
+borrowing just before a large repayment. We solve for the smallest
+worst-case shortfall against a borrower with perfect foresight,
+with a separate limit on outright losses. Each offer gives a target
+fraction of surviving debt. Locked charges remain payable even if
+the original loans disappear immediately. At the scale of First
+Republic's emergency financing, repeated access reduces worst-case
+shortfall by \$74.72 million under a stated range of integer rates.
+On a replay using lagged Treasury yields, the specified single
+placement instead improves the guaranteed saving by about \$12.5 million. We bound the
+minimum gain over repayment schedules consistent with the accounts.
+At the observed fixed coupon, \$14 billion is the largest whole-billion
+issue guaranteed to cut interest on every one of 94 dates across
+the stated range of usable proceeds. At full size on May 2, two
+schedules with identical daily balances and interest by Reserve
+Bank give gains of opposite sign, \$711.53 million apart.
 
 \section{The decision to refinance}\label{sec:decision}
 
@@ -74,6 +75,26 @@ given funding rate, how much could the receiver have issued on each
 business day and still reduced accrued interest on the First Republic
 loans under \emph{every} repayment schedule consistent with the accounts?
 
+Suppose instead that a receiver can secure authority to return
+to the market. A single placement might then seem unnecessarily
+restrictive. In fact, at a common price and under one June
+assignment, allowing multiple issues and perfect foresight adds
+less than \$750,000 to the guarantee from a well-chosen single
+placement on any start date. The answer changes when an offer
+can expire and a better one might arrive. The gain from waiting
+is then a different object from the gain on a known price path.
+
+We give a rule that needs only the current quote, the outstanding
+balance and the financed fraction. It raises that fraction until
+the risk of missing today's offer just covers the reserve needed
+for future price and repayment risk. In our main stress experiment,
+a single placement chosen with the same information has minimum
+worst-case regret of \$463.80 million. Repeated issuance reduces it
+to \$389.08 million. Just four successive quotes suffice to force
+the latter bound. On the calendar of the First Republic loans, the
+improvement persists when we allow every real rate above the
+specified floor. We also solve the limit as offers become frequent.
+
 The choice of date matters for a reason that the final payment dates
 conceal. Consider a dollar of a note issued on September 14, the last
 day in our comparison. The last recorded payment on the discount
@@ -93,7 +114,7 @@ Valley, the remaining column forces at least \$43.926 billion of
 First Republic credit to survive through June. Under this assignment
 a May 2 issue of \$50 billion guarantees a gain between \$141.43
 million and \$142.28 million. A smaller issue increases the guarantee
-to at least \$176.98 million. A different objective, minimizing
+to at least \$176.98 million. The selected May 2 issue of \$36.72 billion improves the full-size guarantee by over \$34.7 million. A different objective, minimizing
 the largest loss relative to the best choice in hindsight, gives
 a near-optimal face of \$46.21 billion on the same date. If First Republic trades places with
 Signature in the June classification, even complete knowledge of
@@ -103,7 +124,7 @@ either assignment. If Silicon Valley's interest after transfer
 falls within its reported expense line, a full issue guarantees
 a gain through July 7 at the reference terms.
 
-The method has two parts. We first rank outstanding dollars by the
+The accounting method has two parts. We first rank outstanding dollars by the
 cost of carrying them. This turns all issue sizes into a single
 family of truncated balances. We then order repayment schedules.
 Filling early dates first in each reporting week gives a lower bound
@@ -390,6 +411,7 @@ of customers who ultimately bore a loss.
 \input{frontier}
 \input{decisions}
 \input{repricing}
+\input{sequential}
 \input{expenses}
 \input{disclosures}
 
@@ -972,6 +994,17 @@ local codes. We used linear programs to find candidates. The results
 use the candidates as finite certificates, so they can be reproduced
 with integer and rational arithmetic in the Python standard library.
 
+The sequential comparison uses \texttt{sequential.py} for the
+two recursions, \texttt{causal.py} for stress cases and the
+historical replay, and \texttt{continuous.py} for real quotes.
+The four-date lower bound is independently reproducible from
+\texttt{adversary.py} and the short price file alone, with the
+common calendar. A separate calculation enumerates the information
+sets in 36 small games, introducing a binary restriction for the
+single placement. The resulting linear and mixed integer optima
+agree with the rational results within $10^{-7}$. That optional
+check uses SciPy. The reported bounds require no numerical solver.
+
 The financing calculations in \texttt{funding\_verify.py} replay
 fifteen schedules, verify the endpoint inequalities at every knot,
 and compute the guaranteed amounts and gains for 94 dates.
@@ -1254,8 +1287,8 @@ I proposed a program of empirical finance research with public data
 and requested reproducible tests of the results. I chose to revisit
 existing studies when a stronger research question could be answered.
 That choice led to the extension of the original interest reconciliation
-to refinancing decisions. Astra, an AI assistant from OpenAI, selected
-the First Republic case and Hill's proposal, developed the proofs,
+to refinancing decisions and then to decisions under unknown future prices. Astra, an AI assistant from OpenAI, selected
+the First Republic case and Hill's proposal, formulated the online financing problem, developed the proofs,
 assembled the public inputs and payment schedules, wrote and ran the
 search and verification programs, and drafted and revised the paper.
 Kelly's account of the reporting difference and the Board's disclosure
@@ -1267,10 +1300,23 @@ Federal Financing Bank.
 \href{https://ffb.treasury.gov/assets/files/Monthly_Activity_Report_2023_October.pdf}{September 2023 activity}.
 Monthly report, file labeled October 2023, PDF p.~4.
 Government-guaranteed lending, FDIC 2023-G1 Trust.
+\bibitem{ffbpolicy}
+Federal Financing Bank.
+\href{https://ffb.treasury.gov/assets/files/lendingpolicy.pdf}{Lending policy}.
+Objectives and interest rates, pp.~1--2.
+\bibitem{wangtrade}
+W. Wang, L. Wang, Y. Lan and J.~X. Zhang.
+\href{https://doi.org/10.1016/j.ejor.2016.01.031}{Competitive difference
+analysis of the one-way trading problem with limited information}.
+\emph{European Journal of Operational Research} 252 (2016), 879--887.
+\bibitem{lintrade}
+Q. Lin, H. Yi, J. Pang, M. Chen, A. Wierman, M. Honig and Y. Xiao.
+\href{https://arxiv.org/abs/1901.09161}{Competitive online optimization
+under inventory constraints}. arXiv:1901.09161, 2019.
 \bibitem{par}
 U.S. Department of the Treasury.
 \href{https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2023}{Daily Treasury par yield curve rates}.
-Five-year par yield, May 2 through September 15, 2023.
+Five-year par yield, May 1 through September 15, 2023.
 The replication files contain the annual CSV and XML source addresses.
 \bibitem{treasury}
 J.~L. Yellen and S.~D. Young.

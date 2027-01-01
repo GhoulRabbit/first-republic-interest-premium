@@ -1,8 +1,22 @@
 # Early refinancing of First Republic's emergency loans
 
-Version 3.0, 27 December 2026. Run commands in the repository root. Use Python 3.12 with assertions enabled. The offline calculations use the standard library, integers and fractions. Reported decimal values are rounded. The test environment and output are in [REPRODUCED_V3.txt](REPRODUCED_V3.txt).
+Version 4.0, 1 January 2027. Run commands in the repository root. Use Python 3.12 with assertions enabled. The offline calculations use the standard library, integers and fractions. Reported decimal values are rounded. The test environment and output are in [REPRODUCED_V4.txt](REPRODUCED_V4.txt).
 
-## Offline checks
+## Version 4 offline checks
+
+    python -B -S replay_v4.py
+    python -B -S replay_v4.py --new-only
+    python -B -S adversary.py
+
+The first call covers all four versions. The second covers just the new sequential calculations. The third checks the lower bound without constructing a policy. Add --write to either replay command to regenerate the corresponding output files in a working copy. The archived run used an isolated copy and compared all regenerated outputs byte for byte. The two annual Treasury files were checked separately against all 96 rows.
+
+* [sequential.py](sequential.py) constructs the affine reserve envelopes and single-issue controls. Quote inputs are bp per unit of face and charges are converted to usable proceeds. The integer scale is 247 times the number of ticks per bp. The lower offer grid, maximum surviving rate and minimum surviving rate are stress parameters. No price ceiling below the break-even charge is imposed.
+* [adversary.py](adversary.py) both extracts and checks the four-price sequence in [adversary.csv](funding/adversary.csv). The path need not have occurred. Its role is to prove the lower bound for all causal decisions.
+* [causal.py](causal.py) writes [the stress frontier](funding/causal_bounds.csv), [historical scenarios](funding/causal.csv) and [orders](funding/causal_orders.csv). Cash is in millions of dollars except rounded face in dollars. The replay joins [May 1](funding/first_par.csv) to [the original observations](funding/par.csv) and uses only the last available business close. The horizon and scale come from September. Bid spreads are scenarios. The ledger bounds condition on the explicitly stated assignment except for lower_all. The single rule minimizes the reserve conditional on each quote, waiting on ties. Worst-case optimal policies need not be unique.
+* [continuous.py](continuous.py) bounds [the real-price optimum](funding/continuous.csv) by interpolation. [sequential_audit.py](sequential_audit.py) checks the timing of all prices, values rounded orders by loan and day, and compares both printed tables. [sequential.tex](sequential.tex) contains the proofs.
+* Optionally run python -B tree_check.py with SciPy 1.15.3 and NumPy 2.3.5. This builds 36 independent small information trees with no envelope reduction. The single-issue tests use a binary indicator for each decision history. The reported optima use the rational expressions in the paper and do not depend on this external solver.
+
+## Earlier financing calculations
 
     python -B -S replay_v3.py --baseline
 
@@ -30,12 +44,12 @@ The issue date is a business day from 2 May to 14 September 2023. The base annua
 
 ## Re-extract the seven additional official files
 
-The [source manifest](funding/sources.csv) gives URLs and fingerprints for three FDIC operating statements, the Federal Financing Bank report and the Treasury release. The September activity appears in the file labeled October. The [Treasury yield importer](treasury_input.py) gives the annual CSV and XML URLs. Both series must agree on all 95 dates. The run record gives both source fingerprints. Poppler pdftotext must be on PATH for the PDFs.
+The [source manifest](funding/sources.csv) gives URLs and fingerprints for three FDIC operating statements, the Federal Financing Bank report and the Treasury release. The September activity appears in the file labeled October. The [Treasury yield importer](treasury_input.py) gives the annual CSV and XML URLs. Both series must agree on all 96 dates, including the preceding May 1 observation for the May 2 opening. The run record gives both source fingerprints. Poppler pdftotext must be on PATH for the PDFs.
 
     python -B -S funding_sources.py raw --fetch
     python -B -S treasury_input.py raw --fetch
 
-The commands download missing files and compare the extracted values with the released tables. If the Treasury release page has changed its HTML, review the new fingerprint and use --rolling-html with the first command to compare the relevant text and other file fingerprints. Omit --fetch to use existing files. In a clean copy containing the programs, TeX sources and reconstructed Federal Reserve data, use the following to generate the four input tables from a populated raw directory. The target tables must be absent.
+The commands download missing files and compare the extracted values with the released tables. If the Treasury release page has changed its HTML, review the new fingerprint and use --rolling-html with the first command to compare the relevant text and other file fingerprints. Omit --fetch to use existing files. In a clean copy containing the programs, TeX sources and reconstructed Federal Reserve data, use the following to generate the five input tables from a populated raw directory. The target tables must be absent.
 
     python -B -S funding_sources.py raw --initialize
     python -B -S treasury_input.py raw --initialize

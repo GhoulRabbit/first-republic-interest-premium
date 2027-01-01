@@ -1,0 +1,495 @@
+\section{Financing before the repayment date is known}\label{sec:seq}
+
+An offer on May 2 could expire that evening. A receiver who borrows
+faces the opposite risk. The loans could be repaid that very day
+while the note continues to accrue interest for 136 days. A second
+opportunity to borrow helps precisely when the first offer looks
+expensive and the original debt might soon disappear.
+
+We price the right to return by its reduction in worst-case regret,
+measured against a borrower who knows both the offers and the repayment
+schedule. We also allow a separate limit on the loss relative to
+abstention. We first solve a stress problem with no knowledge of the
+subsequent accounts. We then apply the resulting rules to a sequence
+of dated prices and use the accounts to evaluate their performance.
+The distinction is consequential. A single placement wins in the
+historical price experiment below, although the right to return
+strictly improves the worst-case guarantee.
+
+\subsection{Information and exposure}
+
+Take one dollar of outstanding principal. Dates $t=1,\ldots,T$
+are decision times. Every charge and saving in this subsection is
+in basis-point days per dollar of usable cash. Let $0\le m_t<u_t$
+and $V_t=\sum_{i=t}^T u_i$. Before the date's repayment, the
+borrower learns whether an offer is available and, if so, its
+total charge $c$ through the common horizon. A fraction $y-x$
+may be drawn at cost $c(y-x)$, where $x$ is the fraction already
+financed and $x\le y\le1$. The charge survives repayment. If the
+original debt survives the interval, the saving is $y r_t$ with
+$m_t\le r_t\le u_t$. Immediate repayment gives zero saving and ends
+the stream. Each new offer and each survival outcome can follow
+any surviving history. The sets of possible charges $\mathcal C_t$
+are known. Each contains finitely many nonnegative prices, and
+absence is always possible. A charge above $V_t$ can be discarded.
+We treat continuous prices below.
+
+Write $G$ for savings less charges. Write $G^*$ for the best
+gain on the realized path. On a dollar it is the maximum of zero
+and the net gains from financing it in full at each available date.
+For $d\ge0$ seek the smallest $B$ that allows both
+\begin{equation}\label{eq:budgets}
+             -G\le B,\qquad G^*-G\le B+d
+\end{equation}
+on every path. At $d=0$ the second inequality includes the first.
+A positive $d$ allows a tighter limit on outright loss at the cost
+of a weaker comparison with hindsight. We consider deterministic
+decisions, including when the number of placements is restricted.
+
+The additive comparison is related to one-way trading. Wang et
+al.~\cite{wangtrade} give a backward solution for the competitive
+difference in that problem. Lin et al.~\cite{lintrade} study
+competitive ratios with inventory constraints. Here a purchase
+locks in a liability. Its benefit can disappear after the purchase,
+even when every rate on surviving debt is high. That possibility
+imposes the first bound in \eqref{eq:budgets} at every trade.
+For example, a final offer costing $c<V_T$ requires balancing
+$cy$ upon repayment against $(V_T-c)(1-y)-d$ upon survival.
+Earlier offers require a further reserve for the next opportunity.
+
+\subsection{The optimal fraction and the reserve}
+
+Set $F_{T+1}=0$. Use the following recursion, working backward in
+the calendar. Write $[a]_+=\max(a,0)$ and put
+\[
+ H_t(y)=[F_{t+1}(y)-m_t y]_+,\qquad g_t(c)=V_t-c-d.
+\]
+When $g_t(c)\le H_t(0)$, or the market is closed, set $z_t(c)=0$.
+Otherwise solve the scalar equation
+\begin{equation}\label{eq:target}
+                H_t(z_t(c))+V_t z_t(c)=g_t(c).
+\end{equation}
+For the latter prices retain the lines
+\[
+ L_{tc}(x)=g_t(c)-(V_t-c)z_t(c)-cx,\qquad
+ F_t(x)=\max\bigl(\{H_t(x)\}\cup\{L_{tc}(x)\}\bigr).
+\]
+Here and below the maximum keeps its first entry if no line is
+retained. The reserve at a decision time is the allowance $B$
+plus net gain accrued to date, with all locked charges deducted
+in full at purchase.
+
+\begin{theorem}\label{thm:seq}
+The smallest allowance in \eqref{eq:budgets} is $F_1(0)$.
+At each live date raise the financed fraction to
+$\max(x,z_t(c))$. This rule uses the current quote and the amount
+already financed. It needs no forecast of repayments or of
+subsequent offers.
+\end{theorem}
+
+\begin{proof}
+First compare with abstention and with placements at or after
+$t$. The necessary opening reserve at fraction $x$ is at least
+\begin{equation}\label{eq:seqmin}
+\max\left\{H_t(x),\
+ \max_{c\in\mathcal C_t}\min_{x\le y\le1}
+ \bigl[c(y-x)+\max\{H_t(y),\,g_t(c)-V_t y\}\bigr]\right\}.
+\end{equation}
+Indeed, the charge must be covered if the loan disappears. If it
+survives at $m_t$, the next date's reserve has to be covered as
+well. These two tests give $H_t$. If instead the loan survives at
+the upper rates and offers cease, the rival can buy today and
+earn $V_t-c$. This gives the last entry. Market closure today
+requires $H_t(x)$.
+
+We verify the minimization. Inductively $F_t$ is convex,
+nonincreasing and piecewise affine, with $F_t(1)=0$. On any
+positive piece of slope $-b$ it satisfies
+\begin{equation}\label{eq:slope}
+             b\le V_t(1-x)-F_t(x)-d.
+\end{equation}
+The assertion is vacuous at the terminal zero function. If it
+holds at $t+1$, it holds for $H_t$ with $V_t$ in place of
+$V_{t+1}$, since $m_t(1-x)\le u_t(1-x)$. Hence $H_t(y)+V_t y$
+is strictly increasing. If $g_t(c)\le H_t(0)$, the choice $y=x$
+needs only $H_t(x)$, already required by closure. Otherwise the
+crossing $z=z_t(c)$ exists and is unique.
+
+Below $z$ the objective has slope $c-V_t\le0$. At $z$,
+\eqref{eq:slope} for $H_t$ bounds the magnitude of its negative
+right slope by $c$, also true on a zero piece. Convexity makes the
+objective nondecreasing above $z$. Thus the choice in the theorem
+attains the minimum for each retained price. The resulting line
+for $x\le z$ lies below $H_t$ to the right of $z$. On the part
+of this line that can raise the envelope, the right side of
+\eqref{eq:slope} minus $c$ is $(V_t-c)(z-x)\ge0$. This proves the
+induction and identifies \eqref{eq:seqmin} with $F_t(x)$.
+
+It remains to protect comparisons with offers already seen.
+For each such rival let $a$ be its past savings less its charge.
+If $Z$ is the current reserve, keep
+\begin{equation}\label{eq:past}
+                     Z+xV_t\ge a+V_t-d.
+\end{equation}
+An additional purchase raises the left side by
+$(V_t-c)(y-x)\ge0$. The last entry of \eqref{eq:seqmin} inserts
+today's rival with $a=-c$. When $r_t$ is realized the two sides
+fall by $y(u_t-r_t)$ and $u_t-r_t$, respectively. Immediate
+repayment removes the remaining upper benefits $yV_t$ and $V_t$
+in the same order. At all times the other entries in
+\eqref{eq:seqmin} keep the reserve nonnegative upon repayment and
+at least $F_{t+1}(y)$ upon survival. This proves sufficiency against
+all rivals, including on paths where the borrower observes each
+past saving before acting.
+\end{proof}
+
+\subsection{Several loans and a single placement}
+
+Let $Q$ be the limit on usable proceeds and let $L_t$ be the
+smaller of $Q$ and total original principal still alive at the
+opening. Assume $L_1=Q$, no new advances and the priority rule
+of Lemma~\ref{lem:priority}. Number the dollars from the highest
+current saving down. The surviving ranks form a decreasing
+sequence of initial intervals. All ranks still alive have followed
+the same fraction $x$ under common quotes. Draw $(y-x)L_t$ in
+usable cash, then apply priority to all proceeds.
+
+For comparison, allocate each purchase virtually across those
+ranks in equal fractions and leave the portions assigned to expired
+ranks idle. This never uses more than $Q$. Daily priority earns
+at least as much with the same cumulative cash and is feasible by
+the balance formula in Lemma~\ref{lem:priority} with nondecreasing
+$q$. Conversely, assign a hindsight policy's cumulative purchases
+to consecutive ranks in order of purchase. The integral of the
+individual hindsight maxima bounds its gain above. Integration of
+\eqref{eq:budgets} therefore gives the two allowances multiplied
+by $Q$. They are sharp over the stress class since the entire
+stock may have identical rates and disappear together. The same
+argument applies to a single placement. The stress class is wider
+than the set of histories consistent with the later accounts.
+
+For a fair comparison, allow a single placement to choose both
+its date and its size after seeing the price. Let $P_t$ be the
+least reserve with the opportunity still unused, excluding
+earlier rivals, and $W_t(y)$ the corresponding reserve if $y$
+has already been placed and no further purchases are possible.
+Both terminal functions vanish. For a nonempty price set write
+$\underline c_t=\min\mathcal C_t$ and put
+\begin{align}
+ K_t(y)&=[W_{t+1}(y)-m_t y]_+,\nonumber\\
+ W_t(y)&=\max\{K_t(y),\,V_t(1-y)-\underline c_t-d\},\nonumber\\
+ I_t(c)&=\min_{0\le y\le1}\{cy+\max(K_t(y),g_t(c)-V_ty)\},\nonumber\\
+ P_t&=\max\bigl\{P_{t+1},\
+  \max_{c\in\mathcal C_t}\min\{\max(P_{t+1},g_t(c)),I_t(c)\}\bigr\}.
+ \label{eq:single}
+\end{align}
+Omit the terms involving prices on dates without offers. The
+first two equations follow by testing future offers with a fixed
+position. On seeing $c$ the borrower can either wait and cover the
+foregone quote or issue and cover all remaining risks without
+further trades. This proves necessity. The same tests and
+\eqref{eq:past} prove sufficiency. A zero minimizer with the
+option surrendered is always weakly dominated by waiting.
+
+\subsection{The value of additional offers}
+
+A closed form isolates the roles of price and frequency. Suppose
+every $c\ge(1-h)V_t$ can be quoted, $0<h\le1$. Normalize all
+quantities by $V_1$ and set $e=d/V_1$. A quote's potential margin
+as a fraction of the remaining maximum saving is $p=1-c/V_t$.
+If $e\ge h$, abstention needs zero downside allowance. Hence
+assume $0\le e<h$.
+
+\begin{theorem}\label{thm:dense}
+With at most $n$ offers before any saving accrues, followed by
+either repayment or the remaining service, the normalized optimal
+allowance for repeated issuance is
+\[
+ b_n=p_n\left(1-\frac{p_n-e}{n}\right)^n-e,
+ \qquad p_n=\min\left(h,\frac{n+e}{n+1}\right).
+\]
+Each offer can be the last, with repayment immediately after it.
+With only one purchase permitted and at least two possible offers
+the value is
+\[
+                     b_{\rm one}=\frac{(1-e)(h-e)}{1+h-e}.
+\]
+Both expressions are upper bounds on any calendar with at most
+$n$ offers. As calendar intervals shrink, with
+$\max_t u_t/V_1\to0$, the two calendar values converge to
+$h\exp(-(h-e))-e$ and $b_{\rm one}$, respectively.
+\end{theorem}
+
+\begin{proof}
+First take all quotes before service and normalize $V_1=1$.
+For each prefix let $K$ be cumulative charges and $D'$ cumulative
+potential profit, so a purchase $\Delta$ at $p$ adds
+$(1-p)\Delta$ and $p\Delta$, respectively. With budget $b$,
+repayment and survival require $K\le b$ and
+$D'\ge p-b-e$ for every price seen. Write $p_0=b+e$. For record
+margins $p_0<p_1<\cdots<p_k$, buy
+$\Delta_i=1-p_{i-1}/p_i$. This attains each profit requirement
+with equality. Earlier purchases have weakly higher cost per
+unit of profit, $(1-p_i)/p_i$. More explicitly, writing cumulative
+profit as $D'_i$, summation by parts in
+$\sum_i(1/p_i-1)(D'_i-D'_{i-1})$ gives nonnegative coefficients
+on each $D'_i$. Thus no rule meeting the prefix tests incurs
+less cost on that increasing path.
+
+At a record $p=p_k$, total quantity equals $K+p-b-e$. Therefore
+the cost constraint is exactly that total quantity be at most
+$p-e$, which also enforces capacity. Pad the list of ratios
+$p_{i-1}/p_i$ with ones to length $n$. The largest possible
+quantity is $n[1-(p_0/p)^{1/n}]$ by the arithmetic--geometric
+mean inequality, with equality on a geometric sequence. Thus
+$b+e$ must dominate $p(1-(p-e)/n)^n$ on $[e,h]$. Points below
+$p_0$ require nothing further. Differentiation gives $p_n$.
+The zero initial threshold follows by a limit, or by taking the
+first positive record directly.
+
+With one placement wait for the first
+$p\ge p^*=h/(1+h-e)$ and buy $h-e$. Cost is at most
+$(1-p^*)(h-e)=p^*-e$. Potential profit covers even a subsequent
+margin $h$, since $h-p^*(h-e)=p^*$. For the converse offer $p^*$
+first. Waiting loses $p^*$ if quotes cease and all benefits accrue.
+Buying $y$ requires a reserve of at least
+$\max\{(1-p^*)y,h-e-p^*y\}$ by immediate repayment or a second
+offer at $h$. Its minimum is $p^*-e$.
+
+To transfer the upper bounds to any calendar, run these rules
+on the normalized quotes. Decompose each purchase charge
+$(1-p_i)V_i$ into flows $(1-p_i)u_s$ for $s\ge i$. At time $s$
+let $Y_s$, $K_s$ and $D'_s$ be the quantity, normalized cost and
+potential profit of the prefix. Against a rival entering at $j$,
+the loss in interval $s<j$ is at most $K_s u_s$. For $s\ge j$,
+using $0\le Y_s\le1$, it is at most
+\[
+    (1-Y_s)u_s+(K_s-1+p_j)u_s=(p_j-D'_s)u_s .
+\]
+Use zero realized service after repayment. The two prefix tests
+bound the sums as required. The first bound also covers abstention.
+
+Finally use the first $k$ calendar dates for the increasing-price
+test. Let $\epsilon=1-V_k/V_1$. Immediate repayment on any such
+date gives normalized loss at least $K_s-\epsilon$. For each
+unit bought, the reduction in charge before its purchase and the
+benefit up to repayment together are at most $\epsilon$.
+If quotes cease and service is maximal, the rival earns at least
+$p_s-\epsilon$ and the buyer at most $D'_s$. Hence the calendar
+value is at least $b_k-\epsilon$, with the analogous two-date test
+for a single purchase. Take the mesh to zero for fixed $k$, then
+$k$ to infinity. The upper bound has the same limit.
+\end{proof}
+
+For $e=0$ the proportional reduction in worst-case regret in the
+dense limit is $1-(1+h)\exp(-h)$. It is strictly increasing in
+$h$. The right to return is especially valuable when a future
+offer could have a large margin relative to the cost of carrying
+the original loans.
+
+\subsection{The 94-date comparison}
+
+Use the 136 calendar days in the financing experiment. Put
+$Q=49{,}400$, $a=0$ and $\eta=0.988$. For each business date let
+$k_t$ count the days to the next decision, or to September 15
+for the last date. Set $u_t=700k_t$, $m_t=500k_t$ and let the
+face rate be any integer $b\ge300$ in basis points. The charge
+is $c=b\sum_{s\ge t}k_s/\eta$. These round bounds are stress
+parameters, chosen to contain the rates on surviving loans and
+the dated scenarios below. The horizon, capacity and conversion
+use terms of the September transaction. The rule is causal
+conditional on those design choices. It does not infer the
+receiver's information about future terms in May.
+
+\begin{theorem}\label{thm:quotes}
+With no separate downside limit, the minimum worst-case regret
+in millions of dollars is between 389.08280 and 389.08281 with
+repeated placement and between 463.80371 and 463.80372 with
+one placement. If every real face rate of at least 300 is allowed,
+the improvement lies between 75.148 and 75.155.
+\end{theorem}
+
+\begin{proof}
+For integer quotes apply Theorem~\ref{thm:seq} and
+\eqref{eq:single}, multiplying by $Q/D$. The reserve is the upper
+envelope of affine functions. Intersecting their segments with
+\eqref{eq:target} and retaining the upper envelope uses rational
+arithmetic throughout. A short lower certificate uses only four
+offers. In chronological order their face rates are 447, 405, 356
+and 300 on May 2--5. Beginning with $a=b=0$ after the fourth,
+work back through these dates. If $a>0$, first replace $b$ by
+$b+m_t$. The continuation test is then at least $a-by$.
+Form the weight $\lambda=(c-b)/(V_t-b)$ and update
+\[
+            (a,b)\ \longleftarrow\
+          \bigl(\lambda(V_t-c)+(1-\lambda)a,\ c\bigr).
+\]
+At each step $0\le b\le c<V_t$ before the update. This mixture
+of the current rival and continuation tests cancels $y$ after
+adding $c(y-x)$, proving the lower line $a-bx$ for any choice.
+At the opening $aQ/D=389.08280942\ldots$. An adversary needs
+only the right to stop the sequence at any prefix, with the
+corresponding repayment or survival decision.
+
+For a single placement at $d=0$, put
+$f=V_{t+1}-\underline c_{t+1}$ and $M=V_{t+1}+m_t$ on each
+nonterminal date. Here $K_t(y)=[f-My]_+$ because both the
+minimum charge and maximum benefit decline in proportion to
+remaining days. At the last date take $K_t=0$. The minimum in
+\eqref{eq:single} occurs at an endpoint or an intersection of
+the three lines $0,f-My,V_t(1-y)-c$. The worst initial integer
+quote is 442. For real prices, issuing
+$\max(f/M,1-c/V_t)$ when $c\le V_t$ and retaining the option
+to wait gives the bound
+\[
+       P_t\le\max\{P_{t+1},\,V_t/4,\,V_tf/(M+f)\},
+\]
+omitting the last term on the final date. Indeed the two
+costs are $c(1-c/V_t)$ and $cf/M$, and the latter can be capped
+by waiting when $V_t-c$ is lower, subject to $P_{t+1}$.
+The maximum over dates is the last term on May 2. Equality
+follows by quoting $c=V_1M/(M+f)\le M$ on that date. Waiting
+requires $V_1-c$, while issuing requires at least
+$cy+[f-My]_+\ge cf/M$. This gives 464.23770050\ldots\ million.
+
+To enclose the repeated-placement value for real prices, use the
+quarter-basis-point grid. Hold its continuation $H_t$ fixed.
+Let $b_{\max,t}$ be the largest magnitude of a slope of $H_t$
+and $\Delta_t$ the spacing in total charge. For a fixed incoming
+$x$ use the quote-specific requirement
+\[
+ J(c)=
+ \begin{cases}
+    g_t(c)-(V_t-c)z_t(c)-cx,&g_t(c)>H_t(x)+V_tx,\\
+    H_t(x),&\text{otherwise}.
+ \end{cases}
+\]
+On any segment with $H_t(z)=a-bz$ the active expression has
+second derivative $-2/(V_t-b)$. At a change of segment the
+derivative jumps upward, since it equals
+$-1+z+(V_t-c)/(V_t-b)-x$ and $b$ increases as $z$ falls.
+At the switch to the constant branch, $z=x$ and $b\le c$, so
+the derivative again increases weakly. Adding
+$c^2/(V_t-b_{\max,t})$ therefore gives a convex function.
+Between grid points the excess over their linear interpolation
+is at most $\Delta_t^2/[4(V_t-b_{\max,t})]$ for $J$.
+The grid can be continued above $V_t$, where no trade is needed.
+A uniform error in the future reserve increases today's
+requirement by at most that error, directly from
+\eqref{eq:seqmin}. The sum of the interpolation allowances,
+multiplied by $Q/D$, is under 0.005676. The quarter-point grid
+gives 389.08354627\ldots\ as a lower bound. Subtraction from the
+single-placement value gives the stated interval.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\multicolumn{1}{c}{$d$}&\multicolumn{2}{c}{Repeated placement}
+ &\multicolumn{2}{c}{Single placement}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+bp-days & Loss & Regret & Loss & Regret\\
+\midrule
+0       &389.08&389.08&463.80&463.80\\
+5,000   &346.13&413.80&412.24&479.91\\
+10,000  &304.33&439.67&361.77&497.11\\
+20,000  &224.38&495.06&265.12&535.80\\
+30,000  &150.42&556.45&174.72&580.75\\
+40,000  & 83.18&624.55& 92.98&634.35\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\small Optimal pairs of allowances in millions at integer quotes.
+\end{center}
+
+The first row prices flexibility when the regret limit also sets
+the loss limit. By the last row most of the
+benefit has disappeared. Under the original objective, lowering
+the price floor from 300 to 250 raises the improvement from
+74.72 to 97.38. Allowing a surviving balance to earn zero rather
+than at least 500 lowers it to 67.44. Taking the observed range
+of rates on the loans, 539 to 650, gives 61.16. These are
+comparisons of worst cases across stress classes.
+
+\subsection{Replay at the preceding business day's yield}
+
+For each opening take the five-year Treasury par yield at the
+previous business close \cite{par} plus a fixed spread of 0, 25
+or 50 basis points. The first four observations are 364, 346,
+337 and 329 basis points. The FFB's lending policy discusses
+comparable Treasury yields, fees and contractual terms
+\cite[pp.~1--2]{ffbpolicy}. These series are pricing scenarios.
+We have no earlier offer, commitment or negotiated spread.
+In particular we use neither the September yield to determine
+a May spread nor tomorrow's close to select today's order.
+
+For repeated placement use \eqref{eq:target}. With one placement
+wait when the waiting entry in \eqref{eq:single} is weakly
+smaller. Otherwise choose the smallest minimizer of $I_t(c)$.
+All orders under these rules occur by May 5. For $J=R$ the entire
+cash limit is covered by outstanding loans at each of the four
+openings, by the bound of $43{,}926.981175+13{,}760.5$ before June 30 in Section~\ref{sec:frontier} and
+monotonicity. Hence the realized orders for these quotes are
+common to all those ledgers. At zero spread the four face amounts
+are 20,280.89, 2,400.82, 1,155.22 and 1,544.31 million. Rounding
+cumulative face to multiples of five dollars changes either
+reported endpoint by less than one dollar.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Spread & Face & Repeated & Single & Known prices\\
+\midrule
+0  &25.38&239.10--239.72&251.59--252.34&346.64--347.39\\
+25 &22.15&191.73--192.07&225.35--226.11&305.79--306.56\\
+50 &18.70&147.48--147.79&199.12--199.88&265.75--266.48\\
+\bottomrule
+\end{tabular}\par
+\smallskip
+\small Spread in basis points, total repeated face in billions,
+gains in millions.\\
+Each pair encloses a minimum over ledgers for $J=R$, rounded
+outward to 0.01.
+\end{center}
+
+For each policy the lower endpoint evaluates its orders on the
+comparison path of Section~\ref{sec:frontier}. The upper endpoint
+evaluates them on the feasible ledger $E$. The final column
+optimizes over schedules with the whole sequence of lagged prices
+available at the outset, by the argument of
+Theorem~\ref{thm:repricing}. A predetermined schedule attains
+the lower guarantee and even foresight of repayments cannot
+exceed the upper guarantee. The specified single rule issues 28.16 billion
+on May 2 in all three cases. In the absence of rapid repayment,
+that larger initial position proves valuable.
+
+The rule matters even conditional on optimal worst-case regret.
+At the first quote of 364, waiting violates the single-placement
+bound. Writing $P=P_1$ in the units of \eqref{eq:single}, the
+admissible immediate fraction satisfies exactly
+\[
+ \max\left\{0,\frac{V_1-c-P}{V_1-c},
+              \frac{f-P}{M-c}\right\}
+ \le y\le\min\{1,P/c\}.
+\]
+These are the three inequalities in $I_1(c)$ with $d=0$ and
+$c<M$. They allow between 21.427 and 34.197 billion in face,
+rounding outward. Thus the comparison of the two specified
+rules on the historical price sequence would be ambiguous
+without the selection convention.
+
+Finally drop the June assignment. At each purchase use the
+preceding close's common lower bound from
+Section~\ref{sec:expenses}, capped at $Q$, and use $Q$ itself
+as the upper bound. The May 2 opening is covered even at the
+May 2 closing floor. Multiplying the limits by each increase
+in target fraction gives a box containing every possible order
+sequence. The common lower comparison for the gain is concave
+in orders by \eqref{eq:gain}, so its minimum over the box is
+attained at a vertex. For the three spreads this gives at least
+5.43, 15.60 and 30.25 million, respectively, under the repeated
+rule. These conservative bounds rise as the rule borrows less.
+They do not order the actual gains across spreads. Widening the
+stress range to a 200 price floor and 400--800 service rates
+lowers the zero-spread bound to $-6.26$ million, leaving its
+sign unresolved by this test.

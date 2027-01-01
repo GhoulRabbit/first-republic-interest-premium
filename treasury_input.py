@@ -1,4 +1,4 @@
-"""Rebuild the 95 five-year par yields from Treasury's CSV and XML."""
+"""Rebuild the 96 five-year par yields from Treasury's CSV and XML."""
 from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
@@ -18,6 +18,15 @@ def run(folder):
         a={datetime.strptime(r['Date'],'%m/%d/%Y').date().isoformat():Fraction(r['5 Yr'])*100 for r in csv.DictReader(f)}
     b={r.find('{*}NEW_DATE').text[:10]:Fraction(r.find('{*}BC_5YEAR').text)*100
        for r in ET.parse(folder/'tsy2.xml').findall('.//{*}properties')}
+    first='2023-05-01'
+    assert a[first]==b[first]==364
+    prev=Path('funding/first_par.csv')
+    row=f'date,par_5y_bp\n{first},{int(a[first])}\n'.encode()
+    if '--initialize' in sys.argv:
+        assert not prev.exists() and not Path('funding/par.csv').exists()
+        prev.write_bytes(row)
+    assert prev.read_bytes()==row
+    assert sorted(t for t in a if first<=t<str(day(plausible[0])))==[first]
     dates=[str(day(t)) for t in (*plausible,stop)]
     assert len(dates)==95 and all(a[t]==b[t] and a[t].denominator==1 for t in dates)
     assert sorted(t for t in a if dates[0]<=t<=dates[-1])==dates
@@ -27,7 +36,7 @@ def run(folder):
         assert not target.exists()
         target.write_bytes(out.encode())
     else:assert target.read_bytes()==out.encode()
-    print('Treasury CSV and XML agree on all 95 dates.')
+    print('Treasury CSV and XML agree on all 96 dates.')
 if __name__=='__main__':
     if not __debug__:raise SystemExit('Enable assertions.')
     run(Path(sys.argv[1]))
